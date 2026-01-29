@@ -48,4 +48,6 @@ Within Unity:
   - bugfix/player-movement
 ### Merging
 - Open a PR into <mark>main</mark> when your change runs and the project opens cleanly.
-- Pull latest <mark>main</mark> before you start work and before opening a PR. 
+- Pull latest <mark>main</mark> before you start work and before opening a PR.
+### Features
+- Any worked on or planned feature(s) should be either modified|added in _Issues_ or _Projects_
