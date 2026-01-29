@@ -1,30 +1,43 @@
 _TeamTactics_
 
-## Prerequisites 
-### 1.) Install Git
+## Setup
+### 1.) Install Prerequisites
+Git
 - Mac OS: Can be installed in the terminal via <mark>brew install git</mark>
 - Windows: Install from [git-scm](https://git-scm.com/install/windows)
-	
-### 2.) Install Git LFS (Large File Storage)
-Used for binary assets (audio, source art files, etc.) to keep repo manageable. 
-- Mac: Can be installed in the terminal via <mark>brew install git-lfs</mark>
-- Windows: Install from [git-lfs](https://github.com/git-lfs/git-lfs?tab=readme-ov-file#installing)
-- Once installed run : <mark>git lfs install</mark>
-	- After cloning the repo, if assets don't appear correctly run : <mark>git lfs pull</mark>
-	- Note: If you add new binary file types for images/music files, update .gitattributes. Currently Supported: Audio(.wav .mp3 .ogg) Image(.psd .aseprite)
- 
-### 3.) To ensure .meta files are tracked correctly  and assets are merge friendly
-	Should be on by default but just in case. 
-	
-	Within Unity Editor Settings
-	Edit -> Project Settings -> Editor: Asset Serialization: Force Text
-	Edit -> Project Settings -> Version Control: Visible Meta Files (Required for Git)
-	Edit -> Project Settings -> Version Control -> Unity Version Control: Disable Unity Version Control
+Git LFS (Large File Storage)
+- Used for binary assets (audio, source art files, etc.) to keep repo manageable. 
+	- Mac: Can be installed in the terminal via <mark>brew install git-lfs</mark>
+	- Windows: Install from [git-lfs](https://github.com/git-lfs/git-lfs?tab=readme-ov-file#installing)
 
-### Recommended
-GitHub Desktop:
-  [download](https://desktop.github.com/download/)
-  - Once installed, clone respository 'TeamTactics'
+### 2.) Clone Repository
+Recommended: GitHub Desktop -> [download](https://desktop.github.com/download/)
+- Clone repository TeamTactics
+
+### 3.) Initialize Git LFS (one-time per)
+From the repo root:
+- <mark>git lfs install</mark>
+
+If assets don't appear correctly after cloning:
+- <mark> git lfs pull</mark>
+
+Note: If you add new binary file types (images/music), update <mark>.gitattributes</mark>.
+Currently supported: Audio (<mark>.wav .mp3 .ogg</mark>), Image source files (<mark>.psd .aseprite</mark>)
+
+### 4.) Open the Unity Project
+In Unity Hub, open the project folder:
+- TeamTactics/ (the folder that contains Assets/, Packages/, ProjectSettings/)
+- Library/, Temp/, and Logs/ will be generated locally and should **never** be committed.
+- Note: If Unity Hub asks for a project path, choose the inner TeamTactics/ folder—not the repo root.
+ 
+### 5.) Unity settings (required)
+Within Unity:
+- Edit -> Project Settings -> Editor
+	- Asset Serialization: Force Text
+- Edit -> Project Settings -> Version Control
+	- Version Control: Visible Meta Files (required for Git)
+	- Unity Version Control: Disabled
+
  
 ## Workflow Rules:
 ### Branching
