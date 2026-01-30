@@ -5,6 +5,7 @@ _TeamTactics_
 Git
 - Mac OS: Can be installed in the terminal via <mark>brew install git</mark>
 - Windows: Install from [git-scm](https://git-scm.com/install/windows)
+
 Git LFS (Large File Storage)
 - Used for binary assets (audio, source art files, etc.) to keep repo manageable. 
 	- Mac: Can be installed in the terminal via <mark>brew install git-lfs</mark>
