@@ -26,9 +26,8 @@ Currently supported: Audio (<mark>.wav .mp3 .ogg</mark>), Image source files (<m
 
 ### 4.) Open the Unity Project
 In Unity Hub, open the project folder:
-- TeamTactics/ (the folder that contains Assets/, Packages/, ProjectSettings/)
+- the-cartographers-curse/ (the folder that contains Assets/, Packages/, ProjectSettings/)
 - Library/, Temp/, and Logs/ will be generated locally and should **never** be committed.
-- Note: If Unity Hub asks for a project path, choose the inner TeamTactics/ folder—not the repo root.
  
 ### 5.) Unity settings (required)
 Within Unity:
