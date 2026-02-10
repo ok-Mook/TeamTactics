@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Tilemaps;
 
 public class PlayerController : MonoBehaviour
 {
@@ -10,6 +11,7 @@ public class PlayerController : MonoBehaviour
     public float threshold = 0.5f;
     private bool isSelected = false;
     private GameObject selectedObj;
+    public Tilemap tilemap;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -22,6 +24,8 @@ public class PlayerController : MonoBehaviour
     {
         if(selectAction.WasPressedThisFrame()) {
             Debug.Log("Mouse clicked");
+            Debug.Log(globalCam.ScreenToWorldPoint(Mouse.current.position.ReadValue()));
+            Debug.Log(tilemap.WorldToCell(globalCam.ScreenToWorldPoint(Mouse.current.position.ReadValue())));
             if(!isSelected)
             {
                 HandleSelection();    
@@ -38,20 +42,11 @@ public class PlayerController : MonoBehaviour
         {
             return;
         }
+        Vector3Int selectedCell = tilemap.WorldToCell(globalCam.ScreenToWorldPoint(Mouse.current.position.ReadValue()));
         Vector3 endPosition = globalCam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
         if(Vector2.Distance(endPosition, selectedObj.transform.position) > threshold)
         {
-            Vector2 direction = (endPosition - selectedObj.transform.position);
-            if(Mathf.Abs(direction.x) > MathF.Abs(direction.y))
-            {
-                float sign = Mathf.Sign(direction.x);
-                direction = Vector2.right * sign;
-            } else
-            {
-                float sign = Mathf.Sign(direction.y);
-                direction = Vector2.up * sign;
-            }
-            selectedObj.transform.position += (Vector3)direction;
+            selectedObj.transform.position = tilemap.CellToWorld(selectedCell);
             isSelected = false;
         }
     }
