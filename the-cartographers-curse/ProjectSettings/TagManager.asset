@@ -44,5 +44,11 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Player
+    uniqueID: 1501275689
+    locked: 0
+  - name: Overlay
+    uniqueID: 2640445389
+    locked: 0
   m_RenderingLayers:
   - Default

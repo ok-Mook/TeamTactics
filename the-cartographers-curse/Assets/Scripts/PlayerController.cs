@@ -14,6 +14,8 @@ public class PlayerController : MonoBehaviour
     private bool isSelected = false;
     private GameObject selectedObj;
     public Tilemap tilemap;
+    public Tilemap overlayMap;
+    public Tile overlayTile;
     public int movementRange;
     private List<Vector3Int> validTiles = new();
 
@@ -21,6 +23,7 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         selectAction = InputSystem.actions.FindAction("Interact");
+        HideTiles();
     }
 
     // Update is called once per frame
@@ -58,6 +61,7 @@ public class PlayerController : MonoBehaviour
         {
             // TODO: BFS traverse for nearby tiles to move to
             selectedObj.transform.position = tilemap.CellToWorld(selectedCell);
+            HideTiles();
             isSelected = false;
         } else
         {
@@ -113,8 +117,18 @@ public class PlayerController : MonoBehaviour
                     distanceSoFar.Add(tile, currentDist + 1);
                     queue.Enqueue(tile);
                     validTiles.Add(tile);
+                    overlayMap.SetTile(tile, overlayTile);
                 }
             }
+        }
+    }
+
+    // Function to hide all overlay tiles
+    private void HideTiles()
+    {
+        foreach(var tile in overlayMap.cellBounds.allPositionsWithin)
+        {
+            overlayMap.SetTile(tile, null);
         }
     }
 }
