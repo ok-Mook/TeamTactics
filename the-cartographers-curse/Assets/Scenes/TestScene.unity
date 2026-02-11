@@ -129,6 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 79131157}
   - component: {fileID: 79131156}
+  - component: {fileID: 79131158}
   m_Layer: 0
   m_Name: MainUnit
   m_TagString: Player
@@ -170,7 +171,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.5, y: 0.5}
+  m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -191,13 +192,29 @@ Transform:
   m_GameObject: {fileID: 79131155}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0.5, y: 0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1902273782}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &79131158
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 79131155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 083ce20fe5b8b4b6b81ef6c56de62fac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Unit
+  team: 0
+  maxHP: 10
+  hp: 10
+  deathSprite: {fileID: 0}
 --- !u!1 &322665172
 GameObject:
   m_ObjectHideFlags: 0
@@ -5983,6 +6000,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1734953415}
   - component: {fileID: 1734953414}
+  - component: {fileID: 1734953416}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -5997,7 +6015,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1734953413}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf10e7f65b9a7dc0c8de7cb8bf68d718, type: 3}
   m_Name: 
@@ -6011,6 +6029,10 @@ MonoBehaviour:
   overlayMap: {fileID: 845330212}
   overlayTile: {fileID: 11400000, guid: 88cbb9dd17896a4d68765e37a7c32ff2, type: 2}
   movementRange: 3
+  attackDamage: 2
+  unitLayerMask:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!4 &1734953415
 Transform:
   m_ObjectHideFlags: 0
@@ -6026,6 +6048,31 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1734953416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1734953413}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c1a43e3cc5d84de0bd7e825ea98c1b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModifiedPlayerController
+  globalCam: {fileID: 538411743}
+  layerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  threshold: 0.5
+  tilemap: {fileID: 1255547518}
+  overlayMap: {fileID: 845330212}
+  overlayTile: {fileID: 11400000, guid: 88cbb9dd17896a4d68765e37a7c32ff2, type: 2}
+  movementRange: 3
+  attackDamage: 2
+  unitLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &1902273781
 GameObject:
   m_ObjectHideFlags: 0
@@ -6052,7 +6099,7 @@ Transform:
   m_GameObject: {fileID: 1902273781}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.5, y: 0.5, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

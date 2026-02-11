@@ -16,6 +16,9 @@ public class ModifiedPlayerController : MonoBehaviour
     private bool isSelected = false;
     private GameObject selectedObj;
     public Tilemap tilemap;
+    public Tilemap overlayMap;
+    public Tile overlayTile;
+
     public int movementRange;
     private List<Vector3Int> validTiles = new();
     public int attackDamage = 2;
@@ -26,6 +29,7 @@ public class ModifiedPlayerController : MonoBehaviour
     void Start()
     {
         selectAction = InputSystem.actions.FindAction("Interact");
+        HideTiles();
     }
 
     // Update is called once per frame
@@ -97,6 +101,7 @@ public class ModifiedPlayerController : MonoBehaviour
                 Debug.Log($"{attacker.name} attacks {defender.name}!");
                 defender.TakeDamage(attackDamage);
 
+                HideTiles();
                 isSelected = false;
                 playerTurn = false;
                 StartCoroutine(EnemyTurnCoroutine());
@@ -109,6 +114,7 @@ public class ModifiedPlayerController : MonoBehaviour
 
         // Otherwise move
         selectedObj.transform.position = targetCenter;
+        HideTiles();
 
         isSelected = false;
         playerTurn = false;
@@ -179,8 +185,17 @@ public class ModifiedPlayerController : MonoBehaviour
                     distanceSoFar.Add(tile, currentDist + 1);
                     queue.Enqueue(tile);
                     validTiles.Add(tile);
+                    overlayMap.SetTile(tile, overlayTile);
                 }
             }
+        }
+    }
+    // Function to hide all overlay tiles
+    private void HideTiles()
+    {
+        foreach(var tile in overlayMap.cellBounds.allPositionsWithin)
+        {
+            overlayMap.SetTile(tile, null);
         }
     }
 }
