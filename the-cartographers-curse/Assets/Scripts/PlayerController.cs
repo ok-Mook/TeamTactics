@@ -16,6 +16,8 @@ public class PlayerController : MonoBehaviour
     public Tilemap tilemap;
     public int movementRange;
     private List<Vector3Int> validTiles = new();
+    public int attackDamage = 2;
+    public LayerMask unitLayerMask;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -42,10 +44,7 @@ public class PlayerController : MonoBehaviour
 
     private void HandleMovement()
     {
-        if(selectedObj == null)
-        {
-            return;
-        }
+        if(selectedObj == null) { return; }
         Vector3Int selectedCell = tilemap.WorldToCell(globalCam.ScreenToWorldPoint(Mouse.current.position.ReadValue()));
         bool tileInRange = false;
         for(int i = 0; i < validTiles.Count; i++)
@@ -57,7 +56,7 @@ public class PlayerController : MonoBehaviour
         if(Vector2.Distance(endPosition, selectedObj.transform.position) > threshold && tileInRange)
         {
             // TODO: BFS traverse for nearby tiles to move to
-            selectedObj.transform.position = tilemap.CellToWorld(selectedCell);
+            selectedObj.transform.position = tilemap.GetCellCenterWorld(selectedCell);
             isSelected = false;
         } else
         {
