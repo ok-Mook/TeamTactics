@@ -28,8 +28,9 @@ public class ModifiedPlayerController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        selectAction = InputSystem.actions.FindAction("Interact");
-        HideTiles();
+         selectAction = InputSystem.actions.FindAction("Interact");
+         Debug.Log(selectAction != null ? $"Found action: {selectAction.name}" : "Interact action NOT found");
+         HideTiles();
     }
 
     // Update is called once per frame
@@ -37,7 +38,7 @@ public class ModifiedPlayerController : MonoBehaviour
     {
         if (!playerTurn) return;
         if(selectAction.WasPressedThisFrame()) {
-            Vector3 worldClick = GetMouseWorldOnZ0();
+            Vector3 worldClick = GetMouseWorldOnTilemapPlane();
             Debug.Log(worldClick);
             Debug.Log(tilemap.WorldToCell(worldClick));
             if(!isSelected)
@@ -59,15 +60,20 @@ public class ModifiedPlayerController : MonoBehaviour
         // For now just end turn:
         playerTurn = true;
     }
-    
-    private Vector3 GetMouseWorldOnZ0()
+        
+    private Vector3 GetMouseWorldOnTilemapPlane()
     {
         Vector2 mouse = Mouse.current.position.ReadValue();
-        Vector3 screen = new Vector3(mouse.x, mouse.y, -globalCam.transform.position.z);
-        Vector3 world = globalCam.ScreenToWorldPoint(screen);
-        world.z = 0f;
-        return world;
+        Ray ray = globalCam.ScreenPointToRay(mouse);
+    
+        Plane p = new Plane(tilemap.transform.forward, tilemap.transform.position);
+    
+        if (p.Raycast(ray, out float enter))
+            return ray.GetPoint(enter);
+    
+        return Vector3.zero;
     }
+
 
     
     private void HandleMovement()
@@ -75,7 +81,7 @@ public class ModifiedPlayerController : MonoBehaviour
         if (selectedObj == null) return;
 
         // Get world click on Z=0 plane
-        Vector3 worldClick = GetMouseWorldOnZ0();
+        Vector3 worldClick = GetMouseWorldOnTilemapPlane();
         Vector3Int targetCell = tilemap.WorldToCell(worldClick);
 
         // Must be in movement range
@@ -87,6 +93,8 @@ public class ModifiedPlayerController : MonoBehaviour
 
         // Get center of tile
         Vector3 targetCenter = tilemap.GetCellCenterWorld(targetCell);
+        targetCenter.z = selectedObj.transform.position.z;
+        selectedObj.transform.position = targetCenter;
 
         // Unit occupied tile?
         Collider2D hit = Physics2D.OverlapPoint(targetCenter, unitLayerMask);
@@ -125,13 +133,14 @@ public class ModifiedPlayerController : MonoBehaviour
 
     private void HandleSelection()
     {
-        Vector3 mouseInput = GetMouseWorldOnZ0();
+        Vector3 mouseInput = GetMouseWorldOnTilemapPlane();
+        Vector2 mouse2D = new Vector2(mouseInput.x, mouseInput.y);
 
         // Mouse Select Unit
-        Collider2D collider = Physics2D.OverlapPoint(mouseInput, layerMask);
+        Collider2D collider = Physics2D.OverlapPoint(mouse2D, layerMask);
         selectedObj = collider ? collider.gameObject : null;
 
-        Debug.Log(selectedObj ? $"Selected: {selectedObj.name}" : "Selected: NONE");
+        Debug.Log($"Click world: {mouseInput} | Selected: {(selectedObj ? selectedObj.name : "NONE")}");
 
         if (selectedObj != null)
         {
