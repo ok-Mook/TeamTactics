@@ -5,6 +5,7 @@ using UnityEngine.Tilemaps;
 public class MoveRangeOverlay : MonoBehaviour
 {
     [SerializeField] private Tilemap groundMap;
+    [SerializeField] private Tilemap wallMap;
     [SerializeField] private Tilemap overlayMap;
     [SerializeField] private Tile overlayTile;
 
@@ -41,6 +42,7 @@ public class MoveRangeOverlay : MonoBehaviour
             {
                 if (!groundMap.HasTile(cell)) continue;
                 if (dist.ContainsKey(cell)) continue;
+                if (wallMap.HasTile(cell)) continue;
 
                 dist[cell] = d + 1;
                 queue.Enqueue(cell);

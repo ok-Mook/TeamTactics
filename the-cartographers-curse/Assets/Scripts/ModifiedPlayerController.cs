@@ -16,6 +16,7 @@ public class ModifiedPlayerController : MonoBehaviour
     private bool isSelected = false;
     private GameObject selectedObj;
     public Tilemap tilemap;
+    public Tilemap wallMap;
     public Tilemap overlayMap;
     public Tile overlayTile;
     private List<Vector3Int> validTiles = new();
@@ -220,7 +221,7 @@ public class ModifiedPlayerController : MonoBehaviour
 
             foreach(Vector3Int tile in adjacent)
             {
-                if(tilemap.HasTile(tile) && !distanceSoFar.ContainsKey(tile))
+                if(tilemap.HasTile(tile) && !distanceSoFar.ContainsKey(tile) && !wallMap.HasTile(tile))
                 {
                     distanceSoFar.Add(tile, currentDist + 1);
                     queue.Enqueue(tile);

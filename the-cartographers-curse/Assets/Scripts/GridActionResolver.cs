@@ -4,6 +4,7 @@ using UnityEngine.Tilemaps;
 public class GridActionResolver : MonoBehaviour
 {
     [SerializeField] private Tilemap groundMap;
+    [SerializeField] private Tilemap wallMap;
     [SerializeField] private LayerMask unitLayerMask;
     [SerializeField] private int attackDamage = 2;
 

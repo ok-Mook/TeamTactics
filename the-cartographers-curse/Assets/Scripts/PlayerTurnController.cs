@@ -14,6 +14,7 @@ public class PlayerTurnController : MonoBehaviour
     [SerializeField] private MoveRangeOverlay moveOverlay;
     [SerializeField] private GridActionResolver actionResolver;
     [SerializeField] private Tilemap groundMap;
+    [SerializeField] private Tilemap wallMap;
 
     [Header("Tuning")]
     [SerializeField] private int movementRange = 3;
