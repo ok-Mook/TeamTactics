@@ -18,10 +18,7 @@ public class ModifiedPlayerController : MonoBehaviour
     public Tilemap tilemap;
     public Tilemap overlayMap;
     public Tile overlayTile;
-
-    public int movementRange;
     private List<Vector3Int> validTiles = new();
-    public int attackDamage = 2;
     public LayerMask unitLayerMask;
     private bool playerTurn = true;
 
@@ -75,7 +72,7 @@ public class ModifiedPlayerController : MonoBehaviour
     }
 
 
-    
+    // TODO : Be able to attack diagonally
     private void HandleMovement()
     {
         if (selectedObj == null) return;
@@ -90,24 +87,57 @@ public class ModifiedPlayerController : MonoBehaviour
             Debug.Log("Tile Out Of Range");
             return;
         }
-
-        // Get center of tile
+        
+        // Attacker Select
+        Unit attacker = selectedObj.GetComponent<Unit>();
+        if (attacker == null) return;
+        Vector3Int attackerCell = tilemap.WorldToCell(selectedObj.transform.position); // Home cell for calc
+        
+        // Get Center Tle
         Vector3 targetCenter = tilemap.GetCellCenterWorld(targetCell);
         targetCenter.z = selectedObj.transform.position.z;
-        selectedObj.transform.position = targetCenter;
-
+        
         // Unit occupied tile?
-        Collider2D hit = Physics2D.OverlapPoint(targetCenter, unitLayerMask);
-
+        Collider2D hit = Physics2D.OverlapPoint((Vector2)targetCenter, unitLayerMask);
+        
+        
         if (hit != null && hit.gameObject != selectedObj)
         {
-            Unit attacker = selectedObj.GetComponent<Unit>();
             Unit defender = hit.GetComponent<Unit>();
-
-            if (attacker != null && defender != null && attacker.team != defender.team)
+            if (defender != null && attacker.team != defender.team)
             {
+                //
+                // Movement Logic - If attacking from multiple tiles away - stop at tile BEFORE defender
+                Vector3Int defenderCell = tilemap.WorldToCell(defender.transform.position);
+                
+                // Direction attacker -> defender
+                Vector3Int delta = defenderCell - attackerCell;
+                Vector3Int stepDir;
+                
+                if (Mathf.Abs(delta.x) > Mathf.Abs(delta.y))
+                    stepDir = new Vector3Int((int)Mathf.Sign(delta.x), 0, 0);
+                else
+                    stepDir = new Vector3Int(0, (int)Mathf.Sign(delta.y), 0);
+                
+                // Adjacent cell to Defender
+                Vector3Int stopCell = defenderCell - stepDir;
+                
+                // Move attacker to Adjacent cell. 
+                Vector3 stopPos = tilemap.GetCellCenterWorld(stopCell);
+                stopPos.z = attacker.transform.position.z;
+                attacker.transform.position = stopPos;
+            
+                /* Debug
+                Debug.Log($"Attacker: {attacker} -- attackerCell: {attackerCell}");
+                Debug.Log($"Defender: {defender} -- defenderCell: {defenderCell}");
+                Debug.Log($"stopCell: {stopCell} -- stopPos: {stopPos}");
+                Debug */
+                
+                // Movement Logic - If attacking from multiple tiles away - stop at tile BEFORE defender
+                //
+                
                 Debug.Log($"{attacker.name} attacks {defender.name}!");
-                defender.TakeDamage(attackDamage);
+                defender.TakeDamage(attacker.AttackDamage);
 
                 HideTiles();
                 isSelected = false;
@@ -122,11 +152,12 @@ public class ModifiedPlayerController : MonoBehaviour
 
         // Otherwise move
         selectedObj.transform.position = targetCenter;
+        
         HideTiles();
-
         isSelected = false;
         playerTurn = false;
         StartCoroutine(EnemyTurnCoroutine());
+        return;
     }
 
 
@@ -153,7 +184,7 @@ public class ModifiedPlayerController : MonoBehaviour
 
             // Unit Position
             Vector3Int currentCell = tilemap.WorldToCell(selectedObj.transform.position);
-            FindPath(currentCell);
+            FindPath(currentCell, u.MovementRange);
 
             isSelected = true;
             Debug.Log("John Testman selected");
@@ -162,7 +193,7 @@ public class ModifiedPlayerController : MonoBehaviour
 
 
 
-    private void FindPath(Vector3Int currentCell)
+    private void FindPath(Vector3Int currentCell, int moveRange)
     {
         validTiles.Clear();
         Queue<Vector3Int> queue = new();
@@ -175,7 +206,7 @@ public class ModifiedPlayerController : MonoBehaviour
         {
             Vector3Int current = queue.Dequeue();
             int currentDist = distanceSoFar[current];
-            if(currentDist >= movementRange)
+            if(currentDist >= moveRange)
             {
                 continue;
             }
@@ -199,6 +230,7 @@ public class ModifiedPlayerController : MonoBehaviour
             }
         }
     }
+    
     // Function to hide all overlay tiles
     private void HideTiles()
     {
