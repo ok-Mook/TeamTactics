@@ -1,3 +1,4 @@
+/*
 using System;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -136,7 +137,7 @@ public class ModifiedPlayerController : MonoBehaviour
                 
                 // Movement Logic - If attacking from multiple tiles away - stop at tile BEFORE defender
                 //
-                
+                /*
                 Debug.Log($"{attacker.name} attacks {defender.name}!");
                 defender.TakeDamage(attacker.AttackDamage);
 
@@ -241,3 +242,4 @@ public class ModifiedPlayerController : MonoBehaviour
         }
     }
 }
+*/
