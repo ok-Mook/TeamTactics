@@ -1,10 +1,12 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using Combat;
 
 public class GridActionResolver : MonoBehaviour
 {
     [SerializeField] private Tilemap tilemap;
     [SerializeField] private LayerMask unitLayerMask;
+	[SerializeField] private DamageType damageType;
 
     public bool TryResolveMoveOrAttack(GameObject selectedObj, Vector3Int targetCell, MoveRangeOverlay moveOverlay)
     {
@@ -31,6 +33,7 @@ public class GridActionResolver : MonoBehaviour
 
         // Occupied -> attack if enemy unit
         Unit defender = hit.GetComponent<Unit>();
+		
         if (!defender.IsAlive) mover.MoveTo(targetCell); // If Defender dead -> move
         
         if (defender != null && defender.Team != attacker.Team && defender.IsAlive)
@@ -57,7 +60,7 @@ public class GridActionResolver : MonoBehaviour
             mover.MoveTo(stopCell);
 
             // Damage
-            defender.TakeDamage(attacker.AttackDamage);
+            defender.TakeDamage(attacker.AttackDamage, attacker.damageType);
             return true;
         }
 

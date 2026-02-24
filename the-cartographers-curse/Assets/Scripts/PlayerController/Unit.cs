@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using Combat;
 
 public enum Team
 {
@@ -15,7 +16,9 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
     [Min(1)] public int end = 1;
     [Min(1)] public int agi = 1;
     [Min(1)] public int dex = 1;
-
+    [SerializeField] private DamageType DamageType = DamageType.Melee; // Default to Melee for now
+    public DamageType damageType => DamageType;
+    
     [SerializeField] private Tilemap groundMap;
     [SerializeField] private Team team = Team.Player;
     public Team Team => team;
@@ -45,13 +48,13 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
         hp = MaxHP;
     }
 
-    public void TakeDamage(int amount)
+    public void TakeDamage(int amount, DamageType type)
     {
         if (!IsAlive) return;
         if (amount <= 0) return;
 
         hp = Mathf.Max(0, hp - amount);
-        Debug.Log($"{name} took {amount} damage. HP now {hp}/{MaxHP}");
+        Debug.Log($"{name} took {amount} damage of type {type}. HP now {hp}/{MaxHP}");
 
         if (hp == 0) Die();
     }
