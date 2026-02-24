@@ -57,7 +57,6 @@ public class MoveRangeOverlay : MonoBehaviour
                 dist[cell] = d + 1;
 
                 // includes enemies
-                // Todo : display overlay once defenders are dead. 
                 inRange.Add(cell);
 
                 // Can't path through occupied tiles [except starting cell]

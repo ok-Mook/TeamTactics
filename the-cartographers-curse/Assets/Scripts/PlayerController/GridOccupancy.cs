@@ -9,7 +9,6 @@ public class GridOccupancy : MonoBehaviour
     private readonly HashSet<Vector3Int> occupiedCells = new();
     private readonly Dictionary<Vector3Int, Unit> unitByCell = new();
 
-    // Expose as HashSet so other systems can use O(1) Contains.
     public HashSet<Vector3Int> OccupiedCells => occupiedCells;
 
     public void Rebuild()
@@ -22,6 +21,7 @@ public class GridOccupancy : MonoBehaviour
         foreach (var u in units)
         {
             if (u == null) continue;
+			if (!u.IsAlive) continue;
 
             Vector3Int cell = groundMap.WorldToCell(u.transform.position);
             occupiedCells.Add(cell);
