@@ -21,11 +21,11 @@ public class GridOccupancy : MonoBehaviour
         foreach (var u in units)
         {
             if (u == null) continue;
-			if (!u.IsAlive) continue;
+			if (!u.IsAlive) continue; // If unit dead, ignore. 
 
             Vector3Int cell = groundMap.WorldToCell(u.transform.position);
             occupiedCells.Add(cell);
-            unitByCell[cell] = u; // if two units overlap, last wins (shouldn't happen)
+            unitByCell[cell] = u; // If two units overlap, last wins (shouldn't happen)
         }
     }
 

@@ -11,26 +11,45 @@ public enum Team
 
 public class Unit : MonoBehaviour, IMovable, IDamageable
 {
+    
+    // Base Stats
     [Header("Base Stats")]
     [Min(1)] public int str = 1;
     [Min(1)] public int end = 1;
     [Min(1)] public int agi = 1;
     [Min(1)] public int dex = 1;
-    [SerializeField] private DamageType DamageType = DamageType.Melee; // Default to Melee for now
-    public DamageType damageType => DamageType;
+    
+    // Attack Data
+    [SerializeField] private AttackData[] attacks;
+    public AttackData[] Attacks => attacks;
+    public AttackData DefaultAttack => (attacks != null && attacks.Length > 0) ? attacks[0] : null;
+    // Damage Data
+    [SerializeField] private DamageType damageType = DamageType.Melee; // Default to Melee for now
+    public DamageType DamageType => damageType;
+    
     
     [SerializeField] private Tilemap groundMap;
     [SerializeField] private Team team = Team.Player;
     public Team Team => team;
-
+    
+    // HP
     private int hp;
-
     public int MaxHP => end * 3;
     public int CurrentHP => hp;
     public bool IsAlive => hp > 0;
 
+    // Stat
     public int MovementRange => agi;
-    public int AttackDamage => str;
+    public int Strength => str;
+    public int StrengthDamageBonus
+    {
+        get
+        {
+            // +1 per 2 strength
+            return str / 2;
+        }
+    }
+    
     public int Initiative => dex;
 
     // TODO : Has moved this turn?

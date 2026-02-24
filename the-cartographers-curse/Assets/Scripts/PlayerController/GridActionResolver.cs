@@ -7,6 +7,7 @@ public class GridActionResolver : MonoBehaviour
     [SerializeField] private Tilemap tilemap;
     [SerializeField] private LayerMask unitLayerMask;
 	[SerializeField] private DamageType damageType;
+	[SerializeField] private CombatSystem Combat;
 
     public bool TryResolveMoveOrAttack(GameObject selectedObj, Vector3Int targetCell, MoveRangeOverlay moveOverlay)
     {
@@ -33,8 +34,16 @@ public class GridActionResolver : MonoBehaviour
 
         // Occupied -> attack if enemy unit
         Unit defender = hit.GetComponent<Unit>();
+
+		if (defender == null) {
+			Debug.Log("Tile is occupied by non-unit");
+			return false;
+		}
 		
-        if (!defender.IsAlive) mover.MoveTo(targetCell); // If Defender dead -> move
+        if (!defender.IsAlive) { // If Defender dead -> 
+			mover.MoveTo(targetCell); 
+			return true;
+		}
         
         if (defender != null && defender.Team != attacker.Team && defender.IsAlive)
         {
@@ -60,7 +69,7 @@ public class GridActionResolver : MonoBehaviour
             mover.MoveTo(stopCell);
 
             // Damage
-            defender.TakeDamage(attacker.AttackDamage, attacker.damageType);
+            Combat.Resolve(attacker, defender, attacker.DefaultAttack); // Default for now
             return true;
         }
 
