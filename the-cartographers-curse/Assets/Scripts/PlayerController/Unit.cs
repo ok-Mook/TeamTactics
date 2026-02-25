@@ -11,7 +11,8 @@ public enum Team
 
 public class Unit : MonoBehaviour, IMovable, IDamageable
 {
-    
+    public bool hasMoved = false;
+
     // Base Stats
     [Header("Base Stats")]
     [Min(1)] public int str = 1;
@@ -37,6 +38,7 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
     public int MaxHP => end * 3;
     public int CurrentHP => hp;
     public bool IsAlive => hp > 0;
+
 
     // Stat
     public int MovementRange => agi;

@@ -16,11 +16,13 @@ public class PlayerTurnController : MonoBehaviour
     [SerializeField] private GridOccupancy occupancy;
     [SerializeField] private Tilemap groundMap;
     [SerializeField] private TurnController turnController;
+    [SerializeField] private GameObject playerList;
 
     [Header("Fallback Tuning (if Unit missing)")]
     [SerializeField, Min(1)] private int movementRange = 3;
 
     private bool hasSelection = false;
+    private bool allMoved = true;
     private GameObject selectedObj;
 
     private void Awake()
@@ -35,7 +37,24 @@ public class PlayerTurnController : MonoBehaviour
     }
 
     private void Update()
-    {
+    {  
+        allMoved = true;
+        foreach(Transform unit in playerList.transform)
+        {
+            if(!unit.GetComponent<Unit>().hasMoved)
+            {
+                allMoved = false;
+            }
+        }
+        if(allMoved)
+        {
+            foreach(Transform unit in playerList.transform)
+            {
+                unit.GetComponent<Unit>().hasMoved = false;
+            }
+            turnController.turn = Turn.Enemy;
+        }
+
         if (turnController.turn == Turn.Enemy) return;
         if (interact == null || !interact.WasPressedThisFrame()) return;
 
@@ -88,10 +107,11 @@ public class PlayerTurnController : MonoBehaviour
         if (!acted) return;
 
         // Successful action ends selection and ends player turn.
+        selectedObj.GetComponent<Unit>().hasMoved = true;
         moveOverlay.HideTiles();
         ClearSelection();
 
-        turnController.turn = Turn.Enemy;
+        
     }
 
     private void ClearSelection()

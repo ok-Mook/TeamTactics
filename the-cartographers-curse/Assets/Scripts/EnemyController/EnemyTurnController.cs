@@ -42,6 +42,7 @@ public class EnemyTurnController : MonoBehaviour
                 int randomPos = Random.Range(0, moveOverlay.MoveCells.Count);
                 Debug.Log("New Position: " + moveOverlay.MoveCells.ElementAt(randomPos));
                 enemy.GetComponent<Unit>().MoveTo(moveOverlay.MoveCells.ElementAt(randomPos));
+                occupancy.Rebuild();
                 yield return new WaitForSeconds(1f);   
             }
         }
