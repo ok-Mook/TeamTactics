@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Combat;
+using UnityEngine.SceneManagement;
 
 public class GridActionResolver : MonoBehaviour
 {
@@ -30,6 +31,12 @@ public class GridActionResolver : MonoBehaviour
         {
             mover.MoveTo(targetCell);
             return true;
+        }
+
+        // Is it a staircase? We must find out
+        if (hit.GetComponent<Staircase>())
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
         }
 
         // Occupied -> attack if enemy unit
