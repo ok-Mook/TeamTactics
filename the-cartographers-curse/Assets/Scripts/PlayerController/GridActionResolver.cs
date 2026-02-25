@@ -10,6 +10,9 @@ public class GridActionResolver : MonoBehaviour
 	[SerializeField] private DamageType damageType;
 	[SerializeField] private CombatSystem Combat;
 
+    // implement this a bit more professionally later
+    private bool keyCollected = false;
+
     public bool TryResolveMoveOrAttack(GameObject selectedObj, Vector3Int targetCell, MoveRangeOverlay moveOverlay)
     {
         if (selectedObj == null) return false;
@@ -33,10 +36,22 @@ public class GridActionResolver : MonoBehaviour
             return true;
         }
 
+        if (hit.GetComponent<Key>())
+        {
+            Debug.Log("Key found!");
+            keyCollected = true;
+            Key key = hit.GetComponent<Key>();
+            key.collect();
+            mover.MoveTo(targetCell);
+            return true;
+        }
         // Is it a staircase? We must find out
         if (hit.GetComponent<Staircase>())
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+            if (keyCollected)
+            {
+                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);   
+            }
         }
 
         // Occupied -> attack if enemy unit
