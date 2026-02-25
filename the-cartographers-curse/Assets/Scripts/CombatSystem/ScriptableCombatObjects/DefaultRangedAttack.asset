@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: DefaultRangedAttack
   m_EditorClassIdentifier: Assembly-CSharp::AttackData
   attackName: 
-  attackDamage: 0
-  attackRange: 0
-  type: 0
+  attackDamage: 3
+  type: 2
+  isRanged: 1
+  requiresLineOfSight: 0
+  minRange: 2
+  maxRange: 3
