@@ -95,9 +95,10 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
             Debug.LogError($"{name} has no groundMap assigned.");
             return;
         }
-
+        
         Vector3 pos = groundMap.GetCellCenterWorld(cell);
         pos.z = transform.position.z;
         transform.position = pos;
+        Debug.Log($"{name} moved to {pos}");
     }
 }

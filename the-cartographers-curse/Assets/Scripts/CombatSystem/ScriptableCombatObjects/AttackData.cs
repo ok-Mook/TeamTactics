@@ -14,7 +14,7 @@ public class AttackData : ScriptableObject
     public bool requiresLineOfSight; // Cant shoot through walls or units
     public int minRange; // i.e. Bows cant shoot adjacent
     public int maxRange;
-    s
+    
 
     public static bool InRange(Vector3Int from, Vector3Int to, int range)
     {
