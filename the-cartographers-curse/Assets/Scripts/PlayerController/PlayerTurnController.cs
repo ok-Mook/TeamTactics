@@ -11,6 +11,7 @@ public class PlayerTurnController : MonoBehaviour
     [SerializeField] private MouseWorld mouseWorld;
     [SerializeField] private UnitSelector selector;
     [SerializeField] private MoveRangeOverlay moveOverlay;
+    [SerializeField] private MouseOverlay mouseOverlay;
     [SerializeField] private GridActionResolver actionResolver;
     [SerializeField] private GridOccupancy occupancy;
     [SerializeField] private Tilemap groundMap;
@@ -40,6 +41,7 @@ public class PlayerTurnController : MonoBehaviour
         if (interact == null || !interact.WasPressedThisFrame()) return;
 
         Vector3 worldClick = mouseWorld.GetMouseWorldOnTilemapPlane();
+
 
         // Always keep occupancy fresh before selection/range/action.
         occupancy.Rebuild();
