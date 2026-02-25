@@ -40,7 +40,7 @@ public class GridActionResolver : MonoBehaviour
 			return false;
 		}
 		
-        if (!defender.IsAlive) { // If Defender dead -> 
+        if (!defender.IsAlive) { // If Defender dead -> can move
 			mover.MoveTo(targetCell); 
 			return true;
 		}

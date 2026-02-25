@@ -49,7 +49,6 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
             return str / 2;
         }
     }
-    
     public int Initiative => dex;
 
     // TODO : Has moved this turn?
