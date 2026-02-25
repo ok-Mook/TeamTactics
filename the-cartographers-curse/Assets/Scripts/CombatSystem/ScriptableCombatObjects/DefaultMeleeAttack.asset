@@ -12,7 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 342bc890d2e574067a9ad0de08b7e70c, type: 3}
   m_Name: DefaultMeleeAttack
   m_EditorClassIdentifier: Assembly-CSharp::AttackData
+  isMelee: 1
   attackName: DefaultMeleeAttack
   attackDamage: 3
-  attackRange: 1
   type: 1
+  isRanged: 0
+  requiresLineOfSight: 0
+  minRange: 1
+  maxRange: 1
