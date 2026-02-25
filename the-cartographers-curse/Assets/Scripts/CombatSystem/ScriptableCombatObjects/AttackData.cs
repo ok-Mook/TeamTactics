@@ -6,7 +6,6 @@ public class AttackData : ScriptableObject
 {
     public string attackName;
     public int attackDamage;
-    public int attackRange;
     public DamageType type;
 
     // Ranged Attacks
@@ -16,10 +15,10 @@ public class AttackData : ScriptableObject
     public int maxRange;
     
 
-    public static bool InRange(Vector3Int from, Vector3Int to, int range)
+    public bool InRange(Vector3Int from, Vector3Int to, int range)
     {
         int dist = Mathf.Abs(from.x - to.x) + Mathf.Abs(from.y - to.y);
-        return dist <= range;
+        return dist >= minRange && dist <= maxRange;
     }
     
     // Add other prefabs later -- sfx, vfx, etc. 
