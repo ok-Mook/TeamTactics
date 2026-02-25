@@ -15,11 +15,10 @@ public class PlayerTurnController : MonoBehaviour
     [SerializeField] private GridActionResolver actionResolver;
     [SerializeField] private GridOccupancy occupancy;
     [SerializeField] private Tilemap groundMap;
+    [SerializeField] private TurnController turnController;
 
     [Header("Fallback Tuning (if Unit missing)")]
     [SerializeField, Min(1)] private int movementRange = 3;
-
-    private bool playerTurn = true;
 
     private bool hasSelection = false;
     private GameObject selectedObj;
@@ -37,7 +36,7 @@ public class PlayerTurnController : MonoBehaviour
 
     private void Update()
     {
-        if (!playerTurn) return;
+        if (turnController.turn == Turn.Enemy) return;
         if (interact == null || !interact.WasPressedThisFrame()) return;
 
         Vector3 worldClick = mouseWorld.GetMouseWorldOnTilemapPlane();
@@ -92,8 +91,7 @@ public class PlayerTurnController : MonoBehaviour
         moveOverlay.HideTiles();
         ClearSelection();
 
-        playerTurn = false;
-        StartCoroutine(EnemyTurnCoroutine());
+        turnController.turn = Turn.Enemy;
     }
 
     private void ClearSelection()
@@ -102,10 +100,4 @@ public class PlayerTurnController : MonoBehaviour
         selectedObj = null;
     }
 
-    private IEnumerator EnemyTurnCoroutine()
-    {
-        // Todo : It
-        yield return new WaitForSeconds(0.25f);
-        playerTurn = true;
-    }
 }
