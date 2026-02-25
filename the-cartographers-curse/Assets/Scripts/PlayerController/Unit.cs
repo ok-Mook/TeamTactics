@@ -45,7 +45,7 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
     {
         get
         {
-            // +1 per 2 strength
+            // +1 attackdamage per 2 strength
             return str / 2;
         }
     }
