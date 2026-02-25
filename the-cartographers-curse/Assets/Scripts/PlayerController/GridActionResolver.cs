@@ -40,7 +40,7 @@ public class GridActionResolver : MonoBehaviour
 			return false;
 		}
 		
-        if (!defender.IsAlive) { // If Defender dead -> 
+        if (!defender.IsAlive) { // If Defender dead -> can move
 			mover.MoveTo(targetCell); 
 			return true;
 		}
@@ -49,7 +49,24 @@ public class GridActionResolver : MonoBehaviour
         {
             Vector3Int attackerCell = tilemap.WorldToCell(attacker.transform.position);
             Vector3Int defenderCell = tilemap.WorldToCell(defender.transform.position);
+			AttackData attack = attacker.DefaultAttack;
+			
+			// Ranged Attack
+			if (attack.isRanged) {
+				if (attack.InRange(attackerCell, defenderCell, attack.maxRange))
+				{
+					Combat.Resolve(attacker, defender, attack);
+					Debug.Log("$Attacked attacked from {attackerCell} to {defenderCell} and did {attack.attackDamage}.");
+					return true;
+				}
+				else
+				{
+					Debug.Log("Attacker is not in attack range.");
+					return false;
+				}
+			}
 
+			// Melee Attack
             Vector3Int delta = defenderCell - attackerCell;
             Vector3Int stepDir;
 
@@ -67,9 +84,8 @@ public class GridActionResolver : MonoBehaviour
             }
 
             mover.MoveTo(stopCell);
-
-            // Damage
-            Combat.Resolve(attacker, defender, attacker.DefaultAttack); // Default for now
+            
+            Combat.Resolve(attacker, defender, attack); // Default for now
             return true;
         }
 

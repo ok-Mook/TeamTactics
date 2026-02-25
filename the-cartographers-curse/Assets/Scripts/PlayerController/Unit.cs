@@ -45,11 +45,10 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
     {
         get
         {
-            // +1 per 2 strength
+            // +1 attackdamage per 2 strength
             return str / 2;
         }
     }
-    
     public int Initiative => dex;
 
     // TODO : Has moved this turn?
@@ -96,9 +95,10 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
             Debug.LogError($"{name} has no groundMap assigned.");
             return;
         }
-
+        
         Vector3 pos = groundMap.GetCellCenterWorld(cell);
         pos.z = transform.position.z;
         transform.position = pos;
+        Debug.Log($"{name} moved to {pos}");
     }
 }
