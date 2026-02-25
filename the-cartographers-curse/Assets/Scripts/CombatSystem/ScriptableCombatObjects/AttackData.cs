@@ -4,6 +4,7 @@ using Combat;
 [CreateAssetMenu(fileName = "AttackData", menuName = "Scriptable Objects/AttackData")]
 public class AttackData : ScriptableObject
 {
+    public bool isMelee;
     public string attackName;
     public int attackDamage;
     public DamageType type;

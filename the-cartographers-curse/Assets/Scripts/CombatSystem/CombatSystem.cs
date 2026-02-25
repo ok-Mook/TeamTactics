@@ -8,8 +8,17 @@ public class CombatSystem : MonoBehaviour
         if (attacker == null || defender == null || attack == null) return;
         if (!attacker.IsAlive || !defender.IsAlive) return;
 
-        int damage = Mathf.Max(0, attack.attackDamage + attacker.StrengthDamageBonus);
-        defender.TakeDamage(damage, attack.type);
+        if (attack.isMelee)
+        {
+            int damage = Mathf.Max(0, attack.attackDamage + attacker.StrengthDamageBonus);
+            defender.TakeDamage(damage, attack.type);
+        }
+        
+        if (attack.isRanged)
+        {
+            int damage = Mathf.Max(0, attack.attackDamage);
+            defender.TakeDamage(damage, attack.type);
+        }
 
         // TODO : Resistances, Type Modifiers, Crit, Armor, etc.
     }
