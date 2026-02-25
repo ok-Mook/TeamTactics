@@ -24,8 +24,8 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
     public AttackData[] Attacks => attacks;
     public AttackData DefaultAttack => (attacks != null && attacks.Length > 0) ? attacks[0] : null;
     // Damage Data
-    [SerializeField] private DamageType damageType = DamageType.Melee; // Default to Melee for now
-    public DamageType DamageType => damageType;
+    // [SerializeField] private DamageType damageType = DamageType.Melee; // Default to Melee for now
+    // public DamageType DamageType => damageType;
     
     
     [SerializeField] private Tilemap groundMap;

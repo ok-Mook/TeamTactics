@@ -1,7 +1,7 @@
 using UnityEngine;
 using Combat;
 
-[CreateAssetMenu(fileName = "NewAttackData", menuName = "Game/Attack Data")]
+[CreateAssetMenu(fileName = "AttackData", menuName = "Scriptable Objects/AttackData")]
 public class AttackData : ScriptableObject
 {
     public string attackName;
