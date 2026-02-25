@@ -1,3 +1,4 @@
+/*
 using System;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -16,20 +17,19 @@ public class ModifiedPlayerController : MonoBehaviour
     private bool isSelected = false;
     private GameObject selectedObj;
     public Tilemap tilemap;
+    public Tilemap wallMap;
     public Tilemap overlayMap;
     public Tile overlayTile;
-
-    public int movementRange;
     private List<Vector3Int> validTiles = new();
-    public int attackDamage = 2;
     public LayerMask unitLayerMask;
     private bool playerTurn = true;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        selectAction = InputSystem.actions.FindAction("Interact");
-        HideTiles();
+         selectAction = InputSystem.actions.FindAction("Interact");
+         Debug.Log(selectAction != null ? $"Found action: {selectAction.name}" : "Interact action NOT found");
+         HideTiles();
     }
 
     // Update is called once per frame
@@ -37,7 +37,7 @@ public class ModifiedPlayerController : MonoBehaviour
     {
         if (!playerTurn) return;
         if(selectAction.WasPressedThisFrame()) {
-            Vector3 worldClick = GetMouseWorldOnZ0();
+            Vector3 worldClick = GetMouseWorldOnTilemapPlane();
             Debug.Log(worldClick);
             Debug.Log(tilemap.WorldToCell(worldClick));
             if(!isSelected)
@@ -59,23 +59,28 @@ public class ModifiedPlayerController : MonoBehaviour
         // For now just end turn:
         playerTurn = true;
     }
-    
-    private Vector3 GetMouseWorldOnZ0()
+        
+    private Vector3 GetMouseWorldOnTilemapPlane()
     {
         Vector2 mouse = Mouse.current.position.ReadValue();
-        Vector3 screen = new Vector3(mouse.x, mouse.y, -globalCam.transform.position.z);
-        Vector3 world = globalCam.ScreenToWorldPoint(screen);
-        world.z = 0f;
-        return world;
+        Ray ray = globalCam.ScreenPointToRay(mouse);
+    
+        Plane p = new Plane(tilemap.transform.forward, tilemap.transform.position);
+    
+        if (p.Raycast(ray, out float enter))
+            return ray.GetPoint(enter);
+    
+        return Vector3.zero;
     }
 
-    
+
+    // TODO : Be able to attack diagonally
     private void HandleMovement()
     {
         if (selectedObj == null) return;
 
         // Get world click on Z=0 plane
-        Vector3 worldClick = GetMouseWorldOnZ0();
+        Vector3 worldClick = GetMouseWorldOnTilemapPlane();
         Vector3Int targetCell = tilemap.WorldToCell(worldClick);
 
         // Must be in movement range
@@ -84,22 +89,57 @@ public class ModifiedPlayerController : MonoBehaviour
             Debug.Log("Tile Out Of Range");
             return;
         }
-
-        // Get center of tile
+        
+        // Attacker Select
+        Unit attacker = selectedObj.GetComponent<Unit>();
+        if (attacker == null) return;
+        Vector3Int attackerCell = tilemap.WorldToCell(selectedObj.transform.position); // Home cell for calc
+        
+        // Get Center Tle
         Vector3 targetCenter = tilemap.GetCellCenterWorld(targetCell);
-
+        targetCenter.z = selectedObj.transform.position.z;
+        
         // Unit occupied tile?
-        Collider2D hit = Physics2D.OverlapPoint(targetCenter, unitLayerMask);
-
+        Collider2D hit = Physics2D.OverlapPoint((Vector2)targetCenter, unitLayerMask);
+        
+        
         if (hit != null && hit.gameObject != selectedObj)
         {
-            Unit attacker = selectedObj.GetComponent<Unit>();
             Unit defender = hit.GetComponent<Unit>();
-
-            if (attacker != null && defender != null && attacker.team != defender.team)
+            if (defender != null && attacker.team != defender.team)
             {
+                //
+                // Movement Logic - If attacking from multiple tiles away - stop at tile BEFORE defender
+                Vector3Int defenderCell = tilemap.WorldToCell(defender.transform.position);
+                
+                // Direction attacker -> defender
+                Vector3Int delta = defenderCell - attackerCell;
+                Vector3Int stepDir;
+                
+                if (Mathf.Abs(delta.x) > Mathf.Abs(delta.y))
+                    stepDir = new Vector3Int((int)Mathf.Sign(delta.x), 0, 0);
+                else
+                    stepDir = new Vector3Int(0, (int)Mathf.Sign(delta.y), 0);
+                
+                // Adjacent cell to Defender
+                Vector3Int stopCell = defenderCell - stepDir;
+                
+                // Move attacker to Adjacent cell. 
+                Vector3 stopPos = tilemap.GetCellCenterWorld(stopCell);
+                stopPos.z = attacker.transform.position.z;
+                attacker.transform.position = stopPos;
+            
+                /* Debug
+                Debug.Log($"Attacker: {attacker} -- attackerCell: {attackerCell}");
+                Debug.Log($"Defender: {defender} -- defenderCell: {defenderCell}");
+                Debug.Log($"stopCell: {stopCell} -- stopPos: {stopPos}");
+                Debug */
+                
+                // Movement Logic - If attacking from multiple tiles away - stop at tile BEFORE defender
+                //
+                /*
                 Debug.Log($"{attacker.name} attacks {defender.name}!");
-                defender.TakeDamage(attackDamage);
+                defender.TakeDamage(attacker.AttackDamage);
 
                 HideTiles();
                 isSelected = false;
@@ -114,24 +154,26 @@ public class ModifiedPlayerController : MonoBehaviour
 
         // Otherwise move
         selectedObj.transform.position = targetCenter;
+        
         HideTiles();
-
         isSelected = false;
         playerTurn = false;
         StartCoroutine(EnemyTurnCoroutine());
+        return;
     }
 
 
 
     private void HandleSelection()
     {
-        Vector3 mouseInput = GetMouseWorldOnZ0();
+        Vector3 mouseInput = GetMouseWorldOnTilemapPlane();
+        Vector2 mouse2D = new Vector2(mouseInput.x, mouseInput.y);
 
         // Mouse Select Unit
-        Collider2D collider = Physics2D.OverlapPoint(mouseInput, layerMask);
+        Collider2D collider = Physics2D.OverlapPoint(mouse2D, layerMask);
         selectedObj = collider ? collider.gameObject : null;
 
-        Debug.Log(selectedObj ? $"Selected: {selectedObj.name}" : "Selected: NONE");
+        Debug.Log($"Click world: {mouseInput} | Selected: {(selectedObj ? selectedObj.name : "NONE")}");
 
         if (selectedObj != null)
         {
@@ -144,7 +186,7 @@ public class ModifiedPlayerController : MonoBehaviour
 
             // Unit Position
             Vector3Int currentCell = tilemap.WorldToCell(selectedObj.transform.position);
-            FindPath(currentCell);
+            FindPath(currentCell, u.MovementRange);
 
             isSelected = true;
             Debug.Log("John Testman selected");
@@ -153,7 +195,7 @@ public class ModifiedPlayerController : MonoBehaviour
 
 
 
-    private void FindPath(Vector3Int currentCell)
+    private void FindPath(Vector3Int currentCell, int moveRange)
     {
         validTiles.Clear();
         Queue<Vector3Int> queue = new();
@@ -166,7 +208,7 @@ public class ModifiedPlayerController : MonoBehaviour
         {
             Vector3Int current = queue.Dequeue();
             int currentDist = distanceSoFar[current];
-            if(currentDist >= movementRange)
+            if(currentDist >= moveRange)
             {
                 continue;
             }
@@ -180,7 +222,7 @@ public class ModifiedPlayerController : MonoBehaviour
 
             foreach(Vector3Int tile in adjacent)
             {
-                if(tilemap.HasTile(tile) && !distanceSoFar.ContainsKey(tile))
+                if(tilemap.HasTile(tile) && !distanceSoFar.ContainsKey(tile) && !wallMap.HasTile(tile))
                 {
                     distanceSoFar.Add(tile, currentDist + 1);
                     queue.Enqueue(tile);
@@ -190,6 +232,7 @@ public class ModifiedPlayerController : MonoBehaviour
             }
         }
     }
+    
     // Function to hide all overlay tiles
     private void HideTiles()
     {
@@ -199,3 +242,4 @@ public class ModifiedPlayerController : MonoBehaviour
         }
     }
 }
+*/
