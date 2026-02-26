@@ -5,6 +5,13 @@ using UnityEngine.SceneManagement;
 
 public class GridActionResolver : MonoBehaviour
 {
+	private Vector3Int[] neighbors =
+	{
+		new Vector3Int(1, 0, 0), new Vector3Int(-1, 0, 0), new Vector3Int(0, 1, 0),
+		new Vector3Int(0, -1, 0), new Vector3Int(1, 1, 0), new Vector3Int(-1, 1, 0),
+		new Vector3Int(1, -1, 0), new Vector3Int(-1, -1, 0)
+	};
+	
     [SerializeField] private Tilemap tilemap;
     [SerializeField] private LayerMask unitLayerMask;
 	[SerializeField] private DamageType damageType;
@@ -73,6 +80,12 @@ public class GridActionResolver : MonoBehaviour
             Vector3Int defenderCell = tilemap.WorldToCell(defender.transform.position);
 			AttackData attack = attacker.DefaultAttack;
 			
+			if (attack == null)
+			{
+				Debug.LogWarning($"{attacker.name} has no attacks assigned.");
+				return false;
+			}
+			
 			// Ranged Attack
 			if (attack.isRanged) {
 				if (attack.InRange(attackerCell, defenderCell, attack.maxRange))
@@ -89,24 +102,29 @@ public class GridActionResolver : MonoBehaviour
 			}
 
 			// Melee Attack
-            Vector3Int delta = defenderCell - attackerCell;
-            Vector3Int stepDir;
+			Vector3Int? bestStop = null;
+			int bestDist = int.MaxValue;
 
-            if (Mathf.Abs(delta.x) > Mathf.Abs(delta.y))
-                stepDir = new Vector3Int((int)Mathf.Sign(delta.x), 0, 0);
-            else
-                stepDir = new Vector3Int(0, (int)Mathf.Sign(delta.y), 0);
+			foreach (var d in neighbors)
+			{
+				var candidate = defenderCell + d;
+				if (!moveOverlay.IsMoveCell(candidate)) continue;
 
-            Vector3Int stopCell = defenderCell - stepDir;
+				int dist = Mathf.Abs(candidate.x - attackerCell.x) + Mathf.Abs(candidate.y - attackerCell.y);
+				if (dist < bestDist)
+				{
+					bestDist = dist;
+					bestStop = candidate;
+				}
+			}
 
-            if (!moveOverlay.IsMoveCell(stopCell))
-            {
-                Debug.Log("No reachable adjacent tile to attack from.");
-                return false;
-            }
+			if (bestStop == null)
+			{
+				Debug.Log("No reachable adjacent tile to attack from.");
+				return false;
+			}
 
-            mover.MoveTo(stopCell);
-            
+            mover.MoveTo(bestStop.Value);
             Combat.Resolve(attacker, defender, attack); // Default for now
             return true;
         }
