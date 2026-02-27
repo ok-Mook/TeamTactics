@@ -20,12 +20,14 @@ public class MouseOverlay : MonoBehaviour
         Vector3 world = mouseWorld.GetMouseWorldOnTilemapPlane();
         Vector3Int mouseOverCell = mouseOverlayMap.WorldToCell(world);
         HideTiles();
-        bool overEnemy = IsEnemyAtCell(mouseOverCell);
-        bool overFriend = IsFriendAtCell(mouseOverCell);
-        mouseOverlayMap.SetTile(mouseOverCell,
-            overEnemy ? enemyOverlayTile :
-                overFriend ? friendOverlayTile :
-                    overlayTile);
+        TileBase tileToUse = overlayTile;
+        Unit unit = getUnit(mouseOverCell);
+        if (unit != null) 
+        {
+            if (unit.Team == Team.Player) {tileToUse = friendOverlayTile;}
+            else if (unit.Team == Team.Enemy) {tileToUse = enemyOverlayTile;}
+        }
+        mouseOverlayMap.SetTile(mouseOverCell, tileToUse);
     }
 
     public void HideTiles()
@@ -33,23 +35,14 @@ public class MouseOverlay : MonoBehaviour
         foreach (var pos in mouseOverlayMap.cellBounds.allPositionsWithin)
             mouseOverlayMap.SetTile(pos, null);
     }
-
-    private bool IsEnemyAtCell(Vector3Int cell)
+    
+    private Unit getUnit (Vector3Int cell)
     {
         Vector3 enemyCell = groundMap.GetCellCenterWorld(cell);
         Collider2D hit = Physics2D.OverlapPoint(enemyCell, unitLayer);
-        if (hit == null) return false;
+        if (hit == null) return null;
         Unit unit = hit.GetComponentInParent<Unit>();
-        if (unit == null) return false;
-        return unit.Team == Team.Enemy;
-    }
-    private bool IsFriendAtCell(Vector3Int cell)
-    {
-        Vector3 enemyCell = groundMap.GetCellCenterWorld(cell);
-        Collider2D hit = Physics2D.OverlapPoint(enemyCell, unitLayer);
-        if (hit == null) return false;
-        Unit unit = hit.GetComponentInParent<Unit>();
-        if (unit == null) return false;
-        return unit.Team == Team.Player;
+        if (unit == null) return null;
+        return unit;
     }
 }
