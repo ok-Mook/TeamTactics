@@ -1,6 +1,7 @@
 using UnityEngine;
 using Combat;
 
+// Damage math - Applying Effects (HP, statuses, death triggers)
 public class CombatSystem : MonoBehaviour
 {
     public void Resolve(Unit attacker, Unit defender, AttackData attack)

@@ -8,6 +8,7 @@ public class GridOccupancy : MonoBehaviour
 
     private readonly HashSet<Vector3Int> occupiedCells = new();
     private readonly Dictionary<Vector3Int, Unit> unitByCell = new();
+	public bool isOccupied;
 
     public HashSet<Vector3Int> OccupiedCells => occupiedCells;
 
@@ -17,13 +18,13 @@ public class GridOccupancy : MonoBehaviour
         unitByCell.Clear();
 
         Unit[] units = FindObjectsByType<Unit>(FindObjectsSortMode.None);
-
+        
         foreach (var u in units)
         {
-            if (u == null) continue;
-			if (!u.IsAlive) continue; // If unit dead, ignore. 
 
-            Vector3Int cell = groundMap.WorldToCell(u.transform.position);
+            if (u == null || !u.IsAlive) { continue; }	
+
+  			Vector3Int cell = groundMap.WorldToCell(u.transform.position);
             occupiedCells.Add(cell);
             unitByCell[cell] = u; // If two units overlap, last wins (shouldn't happen)
         }

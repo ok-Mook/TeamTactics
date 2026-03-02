@@ -60,8 +60,7 @@ public class MoveRangeOverlay : MonoBehaviour
                 inRange.Add(cell);
 
                 // Can't path through occupied tiles [except starting cell]
-                if (occupiedCells.Contains(cell) && cell != startCell)
-                    continue;
+                if (occupiedCells.Contains(cell) && cell != startCell) continue;
 
                 moveCells.Add(cell);
                 queue.Enqueue(cell);
