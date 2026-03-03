@@ -55,6 +55,9 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
     public int Initiative => dex;
 
     // TODO : Has moved this turn?
+	public bool hasMoved;
+	public bool hasAttacked;
+	public bool hasSkipped;
     public bool CanMove => IsAlive;
 
     [Header("Death")]

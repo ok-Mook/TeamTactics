@@ -51,6 +51,8 @@ public class GridActionResolver : MonoBehaviour {
             mover.MoveTo(targetCell);
             return true;
         }
+		
+		
         // Is it a staircase? We must find out
         if (hit.GetComponent<Staircase>())
         {
