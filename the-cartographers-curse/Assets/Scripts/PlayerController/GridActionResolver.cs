@@ -3,8 +3,7 @@ using UnityEngine.Tilemaps;
 using Combat;
 using UnityEngine.SceneManagement;
 
-public class GridActionResolver : MonoBehaviour
-{
+public class GridActionResolver : MonoBehaviour {
 	private Vector3Int[] neighbors =
 	{
 		new Vector3Int(1, 0, 0), new Vector3Int(-1, 0, 0), new Vector3Int(0, 1, 0),
@@ -14,7 +13,7 @@ public class GridActionResolver : MonoBehaviour
 	
     [SerializeField] private Tilemap tilemap;
     [SerializeField] private LayerMask unitLayerMask;
-	[SerializeField] private DamageType damageType;
+	[SerializeField] private LayerMask raycastLayers;
 	[SerializeField] private CombatSystem Combat;
 
     // implement this a bit more professionally later
@@ -130,6 +129,16 @@ public class GridActionResolver : MonoBehaviour
         }
 
         Debug.Log("Tile occupied by friendly or non-unit");
+        return false;
+    }
+
+    public bool HasLineOfSight(Vector3Int from, Vector3Int to, int range, LayerMask raycastLayers)
+    {
+        Debug.DrawRay(transform.position, Vector2.down * range, Color.red);
+        Vector2Int attacker = (Vector2Int)from;
+        Vector2Int defender = (Vector2Int)to;
+        RaycastHit2D hit = Physics2D.Raycast(attacker, defender, range, raycastLayers);
+        if (hit != null) return true;
         return false;
     }
 }

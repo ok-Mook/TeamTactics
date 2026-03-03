@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using UnityEngine.UI;
 using Combat;
 
 public enum Team
@@ -103,4 +104,12 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
         transform.position = pos;
         Debug.Log($"{name} moved to {pos}");
     }
+
+    /* Combat UI Pos
+    public class UIWorldFollower : MonoBehaviour
+    {
+        public GameObject
+    }
+    */ 
+    
 }

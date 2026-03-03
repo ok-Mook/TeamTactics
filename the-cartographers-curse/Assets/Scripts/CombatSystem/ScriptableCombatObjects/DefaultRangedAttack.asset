@@ -15,7 +15,8 @@ MonoBehaviour:
   attackName: 
   attackDamage: 3
   type: 2
+  isMelee: 0
   isRanged: 1
-  requiresLineOfSight: 0
+  requiresLineOfSight: 1
   minRange: 2
   maxRange: 3
