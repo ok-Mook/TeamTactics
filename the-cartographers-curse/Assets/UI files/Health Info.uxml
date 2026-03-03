@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:VisualElement style="flex-grow: 1;">
+        <ui:VisualElement name="PlayerDisplay" style="flex-grow: 1; width: 390px;">
+            <ui:Label text="Player Health:" name="PlayerHealthLabel" style="font-size: 28px;"/>
+            <ui:Button text="Player Stats:" name="PStatDisplayButton" style="width: 111px;"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="EnemyDisplay" style="flex-grow: 1; right: auto; bottom: auto; top: -2px; left: 531px; flex-direction: column; width: 359px; align-items: flex-end; position: absolute;">
+        <ui:Label text="Enemy Health:&#10;" name="EnemyHealthLabel" style="font-size: 28px;"/>
+        <ui:Button text="Enemy Stats:" name="EStatDisplayButton" style="width: 116px; height: 39px;"/>
+    </ui:VisualElement>
+</ui:UXML>

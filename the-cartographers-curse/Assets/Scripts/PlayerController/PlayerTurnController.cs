@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
+using UnityEngine.UIElements;
 
 public class PlayerTurnController : MonoBehaviour
 {
@@ -17,6 +18,7 @@ public class PlayerTurnController : MonoBehaviour
     [SerializeField] private Tilemap groundMap;
     [SerializeField] private TurnController turnController;
     [SerializeField] private GameObject playerList;
+    [SerializeField] private HealthUIController healthUI;
 
     [Header("Fallback Tuning (if Unit missing)")]
     [SerializeField, Min(1)] private int movementRange = 3;
@@ -84,6 +86,9 @@ public class PlayerTurnController : MonoBehaviour
         int range = movementRange;
         Unit unit = selectedObj.GetComponent<Unit>();
         if (unit != null) range = unit.MovementRange;
+
+        // Draw player hp
+        healthUI.SetPlayerHP(unit);
 
         // Compute & draw range overlay (inRange + moveCells)
         moveOverlay.FindPath(startCell, range, occupancy.OccupiedCells);
