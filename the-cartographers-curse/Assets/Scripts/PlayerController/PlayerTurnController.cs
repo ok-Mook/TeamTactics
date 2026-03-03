@@ -17,6 +17,8 @@ public class PlayerTurnController : MonoBehaviour
     [SerializeField] private Tilemap groundMap;
     [SerializeField] private TurnController turnController;
     [SerializeField] private GameObject playerList;
+	[SerializeField] private CombatMenu combatMenu;
+	
 
     [Header("Fallback Tuning (if Unit missing)")]
     [SerializeField, Min(1)] private int movementRange = 3;
@@ -76,7 +78,10 @@ public class PlayerTurnController : MonoBehaviour
     private void TrySelectUnit(Vector3 worldClick)
     {
         selectedObj = selector.TrySelectPlayerUnit(worldClick);
-        if (selectedObj == null) return;
+        if (selectedObj == null) {
+			combatMenu.HideMenu();
+			return;
+		}
 
         Vector3Int startCell = groundMap.WorldToCell(selectedObj.transform.position);
 
@@ -89,6 +94,8 @@ public class PlayerTurnController : MonoBehaviour
         moveOverlay.FindPath(startCell, range, occupancy.OccupiedCells);
 
         hasSelection = true;
+		combatMenu.DisplayMenu();
+    	combatMenu.PositionNearUnit(selectedObj.transform, Camera.main);
     }
 
     private void TryAct(Vector3 worldClick)
@@ -110,7 +117,6 @@ public class PlayerTurnController : MonoBehaviour
         selectedObj.GetComponent<Unit>().hasMoved = true;
         moveOverlay.HideTiles();
         ClearSelection();
-
         
     }
 
@@ -118,6 +124,7 @@ public class PlayerTurnController : MonoBehaviour
     {
         hasSelection = false;
         selectedObj = null;
+		combatMenu.HideMenu();
     }
 
 }
