@@ -1,0 +1,54 @@
+:root {
+}
+
+.menu-container {
+    background-color: rgb(242, 231, 204);
+    align-items: stretch;
+    justify-content: center;
+    align-self: center;
+    position: absolute;
+    -unity-background-scale-mode: scale-and-crop;
+    aspect-ratio: 1;
+    width: 5%;
+    height: 10%;
+}
+
+.button-container {
+    background-color: rgba(76, 76, 76, 0);
+    flex-direction: row;
+}
+
+.unity-button:hover {
+    background-color: rgb(210, 200, 177);
+    border-left-color: rgba(0, 0, 0, 0);
+    border-right-color: rgba(0, 0, 0, 0);
+    border-top-color: rgba(0, 0, 0, 0);
+    border-bottom-color: rgba(0, 0, 0, 0);
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.unity-button {
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+    background-color: rgba(242, 231, 204, 0);
+    padding-top: 6px;
+}
+
+.unity-image {
+    flex-direction: row;
+    width: 20px;
+    height: 20px;
+}

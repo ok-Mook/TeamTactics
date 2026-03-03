@@ -20,6 +20,8 @@ public class GridActionResolver : MonoBehaviour
     // implement this a bit more professionally later
     private bool keyCollected = false;
 
+
+	// TODO : Should be able to Move AND Attack
     public bool TryResolveMoveOrAttack(GameObject selectedObj, Vector3Int targetCell, MoveRangeOverlay moveOverlay)
     {
         if (selectedObj == null) return false;

@@ -18,7 +18,8 @@ public class PlayerTurnController : MonoBehaviour
     [SerializeField] private Tilemap groundMap;
     [SerializeField] private TurnController turnController;
     [SerializeField] private GameObject playerList;
-    [SerializeField] private HealthUIController healthUI;
+	[SerializeField] private CombatMenu combatMenu;
+	
 
     [Header("Fallback Tuning (if Unit missing)")]
     [SerializeField, Min(1)] private int movementRange = 3;
@@ -78,8 +79,11 @@ public class PlayerTurnController : MonoBehaviour
 
     private void TrySelectUnit(Vector3 worldClick)
     {
-        selectedObj = selector.TrySelectUnit(worldClick);
-        if (selectedObj == null) return;
+        selectedObj = selector.TrySelectPlayerUnit(worldClick);
+        if (selectedObj == null) {
+			combatMenu.HideMenu();
+			return;
+		}
 
         Vector3Int startCell = groundMap.WorldToCell(selectedObj.transform.position);
 
@@ -91,20 +95,9 @@ public class PlayerTurnController : MonoBehaviour
         // Compute & draw range overlay (inRange + moveCells)
         moveOverlay.FindPath(startCell, range, occupancy.OccupiedCells);
 
-        healthUI.HideUI();
-        if(unit.Team == Team.Player)
-        {
-            // Draw player hp
-            healthUI.SetPlayerHP(unit);
-
-            hasSelection = true;
-        } else if(unit.Team == Team.Enemy)
-        {
-            // Draw enemy hp
-            healthUI.SetEnemyHP(unit);
-            // Don't set selection to true, player can't move enemies
-        }
-        
+        hasSelection = true;
+		combatMenu.DisplayMenu();
+    	combatMenu.PositionNearUnit(selectedObj.transform, Camera.main);
     }
 
     private void TryAct(Vector3 worldClick)
@@ -126,7 +119,6 @@ public class PlayerTurnController : MonoBehaviour
         selectedObj.GetComponent<Unit>().hasMoved = true;
         moveOverlay.HideTiles();
         ClearSelection();
-
         
     }
 
@@ -134,6 +126,7 @@ public class PlayerTurnController : MonoBehaviour
     {
         hasSelection = false;
         selectedObj = null;
+		combatMenu.HideMenu();
     }
 
 }
