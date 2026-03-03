@@ -644,6 +644,61 @@ Transform:
   m_Children: []
   m_Father: {fileID: 675810304}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &610834630
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 610834632}
+  - component: {fileID: 610834631}
+  m_Layer: 5
+  m_Name: UIDocument
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &610834631
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 610834630}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: 03f366ce62e25456f835c5a362565434, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: 099a86b9bce1e45f2849ac7535cd4318, type: 3}
+  m_SortingOrder: 0
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!4 &610834632
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 610834630}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.11404, y: -1.22711, z: -0.10284}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1902277225}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &675810303
 GameObject:
   m_ObjectHideFlags: 0
@@ -721,6 +776,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridOccupancy
   groundMap: {fileID: 1255547518}
+  isOccupied: 0
 --- !u!1 &845330209
 GameObject:
   m_ObjectHideFlags: 0
@@ -6866,8 +6922,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MouseOverlay
   mouseOverlayMap: {fileID: 57572507}
+  groundMap: {fileID: 1255547518}
   mouseWorld: {fileID: 1646516804}
   overlayTile: {fileID: 11400000, guid: 17f318309d94e58ffb1c5ecc86a125b8, type: 2}
+  enemyOverlayTile: {fileID: 11400000, guid: 627243a6fa7a24237a3ca93bc929200e, type: 2}
+  friendOverlayTile: {fileID: 11400000, guid: 38f1b406a15914045b4987aa36ff348a, type: 2}
+  unitLayer:
+    serializedVersion: 2
+    m_Bits: 8
 --- !u!1 &1627573921
 GameObject:
   m_ObjectHideFlags: 0
@@ -8356,6 +8418,7 @@ Transform:
   - {fileID: 1233919191}
   - {fileID: 1612174432}
   - {fileID: 178169226}
+  - {fileID: 1902277225}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1734953416
@@ -8379,6 +8442,7 @@ MonoBehaviour:
   groundMap: {fileID: 1255547518}
   turnController: {fileID: 1734953418}
   playerList: {fileID: 468858432}
+  combatMenu: {fileID: 1902277224}
   movementRange: 3
 --- !u!114 &1734953417
 MonoBehaviour:
@@ -8415,6 +8479,52 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 482349079688847271, guid: b1e9db03fc5dbe0bcb053b8e72bd9d2c, type: 3}
   m_PrefabInstance: {fileID: 3140328432521548325}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1902277223
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1902277225}
+  - component: {fileID: 1902277224}
+  m_Layer: 0
+  m_Name: CombatMenu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1902277224
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1902277223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c0eb4b8e32aa47a0b7ea33b85555ff5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CombatMenu
+  combatMenu: {fileID: 610834631}
+--- !u!4 &1902277225
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1902277223}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.65519, y: 1.10088, z: 0.10284}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 610834632}
+  m_Father: {fileID: 1734953415}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &3140328432521548325
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -50,28 +50,6 @@ public class CombatMenu : MonoBehaviour
     
     public void PositionNearUnit(Transform unit, Camera worldCam)
     {
-        // --- 1) Unit pixel height ---
-        Bounds b = sr.bounds; // world-space bounds
-        Vector3 topW = new Vector3(b.center.x, b.max.y, b.center.z);
-        Vector3 botW = new Vector3(b.center.x, b.min.y, b.center.z);
-
-        float topY = worldCam.WorldToScreenPoint(topW).y;
-        float botY = worldCam.WorldToScreenPoint(botW).y;
-
-        float unitPx = Mathf.Abs(topY - botY); // unit height in pixels
-
-        // --- 2) Map that to a UI scale ---
-        // Choose a "reference" unit size in pixels that corresponds to scale 1.
-        const float referenceUnitPx = 64f;
-
-        float scale = unitPx / referenceUnitPx;
-
-        // Clamp so it never gets ridiculous
-        scale = Mathf.Clamp(scale, 0.75f, 1.35f);
-
-        // Apply scale
-        menu.style.scale = new Scale(new Vector3(scale, scale, 1f));
-        
         // Convert World Pos to Screen Pos via Tilemap bounds (Top left [0, 0]) Measured in pixels
         Vector3 screen = worldCam.WorldToScreenPoint(unit.position);
         // Transforms a screen absolute position to its equivalent local coordinate on given panel.
@@ -83,8 +61,8 @@ public class CombatMenu : MonoBehaviour
         float panelH = menu.panel.visualTree.worldBound.width;
 
         // TODO : Maybe add flip logic
-        float x = menuPos.x + 8f;
-        float y = menuPos.y * .5f;
+        float x = menuPos.x + 5f;
+        float y = menuPos.y;
         
         menu.style.left = x;
         menu.style.top = y;
