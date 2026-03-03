@@ -12,7 +12,6 @@ public enum Team
 
 public class Unit : MonoBehaviour, IMovable, IDamageable
 {
-    public bool hasMoved = false;
 
     // Base Stats
     [Header("Base Stats")]
@@ -54,10 +53,9 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
     }
     public int Initiative => dex;
 
-    // TODO : Has moved this turn?
-	public bool hasMoved;
-	public bool hasAttacked;
-	public bool hasSkipped;
+	public bool hasMoved => false;
+	public bool hasAttacked => false;
+	public bool hasSkipped => false;
     public bool CanMove => IsAlive;
 
     [Header("Death")]
