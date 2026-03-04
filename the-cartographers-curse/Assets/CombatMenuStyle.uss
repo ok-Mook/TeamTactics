@@ -3,11 +3,9 @@
 
 .menu-container {
     width: 60px;
-    align-items: flex-start;
+    align-items: stretch;
     position: absolute;
 }
-
-
 
 .unity-button:hover {
     background-color: rgb(210, 200, 177);
@@ -20,8 +18,6 @@
     border-bottom-right-radius: 0;
     border-bottom-left-radius: 0;
 }
-
-
 
 .unity-image {
     flex-direction: row;
@@ -68,4 +64,5 @@
     padding-left: 0;
     align-content: flex-start;
     flex-shrink: 1;
+    justify-content: flex-start;
 }

@@ -1,9 +1,11 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Tilemaps;
 using UnityEngine.UIElements;
+using UnityEngine.Tilemaps;
+using UnityEngine.EventSystems;
 
+// Manages input & State machine - Decides action - Updates UI
 public class PlayerTurnController : MonoBehaviour
 {
     private InputAction interact;
@@ -19,14 +21,16 @@ public class PlayerTurnController : MonoBehaviour
     [SerializeField] private TurnController turnController;
     [SerializeField] private GameObject playerList;
 	[SerializeField] private CombatMenu combatMenu;
-	
-
-    [Header("Fallback Tuning (if Unit missing)")]
-    [SerializeField, Min(1)] private int movementRange = 3;
+    
+    private enum ActionMode { None, Menu, ChooseMoveTarget, ChooseAttackTarget, ItemMenu }
+    private ActionMode mode = ActionMode.None;
+    private Vector3Int startCell;
+    private Unit selectedUnit;
 
     private bool hasSelection = false;
-    private bool allMoved = true;
-    private GameObject selectedObj;
+    //private bool allMoved = true;
+    //private bool allActed = true;
+    //private bool allWaited = true;
 
     private void Awake()
     {
@@ -37,23 +41,33 @@ public class PlayerTurnController : MonoBehaviour
     {
         moveOverlay.HideTiles();
         ClearSelection();
+        
+        combatMenu.MovePressed += OnMovePressed;
+        combatMenu.AbilitiesPressed += OnAbilitiesPressed;
+        combatMenu.WaitPressed += OnWaitPressed;
+        //combatMenu.ItemsPressed += OnItemsPressed; TODO
     }
 
     private void Update()
     {  
-        allMoved = true;
-        foreach(Transform unit in playerList.transform)
+        // Done Turn Check
+        bool allDone = true;
+        foreach(Transform t in playerList.transform)
         {
-            if(!unit.GetComponent<Unit>().hasMoved)
+            var u = t.GetComponent<Unit>();
+            if (!u.hasMoved || !u.hasActed)
             {
-                allMoved = false;
+                allDone = false;
+                break;
             }
         }
-        if(allMoved)
+        if(allDone)
         {
-            foreach(Transform unit in playerList.transform)
+            foreach(Transform t in playerList.transform)
             {
-                unit.GetComponent<Unit>().hasMoved = false;
+                var u = t.GetComponent<Unit>();
+                u.hasMoved = false;
+                u.hasActed = false;
             }
             healthUI.HideUI();
             turnController.turn = Turn.Enemy;
@@ -62,31 +76,71 @@ public class PlayerTurnController : MonoBehaviour
         if (turnController.turn == Turn.Enemy) return;
         if (interact == null || !interact.WasPressedThisFrame()) return;
 
-        Vector3 worldClick = mouseWorld.GetMouseWorldOnTilemapPlane();
-
-
+        // checks if any UI element handled the click.
+        // UI Button : UI gets click → gameplay ignores
+        // Tilemap : Gameplay handles click
+        if (EventSystem.current.IsPointerOverGameObject()) return;
+        
         // Always keep occupancy fresh before selection/range/action.
         occupancy.Rebuild();
 
+        Vector3 worldClick = mouseWorld.GetMouseWorldOnTilemapPlane();
+        Vector3Int targetCell = groundMap.WorldToCell(worldClick);
+        
         if (!hasSelection)
         {
             TrySelectUnit(worldClick);
             return;
         }
 
-        TryAct(worldClick);
+        switch (mode)
+        {
+            case ActionMode.Menu:
+                // TODO Clicking elsewhere cancels 
+                // Click another unit -> Switch Selection
+                // Click empty space -> Clear
+                // Click selected unit again -> Keep Menu
+                ClearSelection();
+                break;
+            
+            // TODO Actions menu implementation
+            
+            case ActionMode.ChooseMoveTarget:
+                if (actionResolver.TryMove(selectedUnit, targetCell, moveOverlay))
+                {
+                    moveOverlay.HideTiles();
+                    mode = ActionMode.Menu;
+                    combatMenu.DisplayMenu();
+                    combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
+                }
+                break;
+            
+            case ActionMode.ChooseAttackTarget:
+                if (actionResolver.TryAttack(selectedUnit, targetCell))
+                {
+                    mode = ActionMode.Menu;
+                    combatMenu.DisplayMenu();
+                    combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
+                }
+                break;
+            
+            case ActionMode.ItemMenu:
+                // DisplayItemMenu();
+                break;
+        }
     }
 
     private void TrySelectUnit(Vector3 worldClick)
     {
-        selectedObj = selector.TrySelectPlayerUnit(worldClick);
-        if (selectedObj == null) {
+        selectedUnit = selector.TrySelectPlayerUnit(worldClick);
+        if (selectedUnit == null) {
 			combatMenu.HideMenu();
 			return;
 		}
 
-        Vector3Int startCell = groundMap.WorldToCell(selectedObj.transform.position);
+        startCell = groundMap.WorldToCell(selectedUnit.transform.position);
 
+        /*
         // Prefer Unit stat if present, fallback otherwise.
         int range = movementRange;
         Unit unit = selectedObj.GetComponent<Unit>();
@@ -94,39 +148,58 @@ public class PlayerTurnController : MonoBehaviour
 
         // Compute & draw range overlay (inRange + moveCells)
         moveOverlay.FindPath(startCell, range, occupancy.OccupiedCells);
-
+        */
+        
         hasSelection = true;
+        mode = ActionMode.Menu;
 		combatMenu.DisplayMenu();
-    	combatMenu.PositionNearUnit(selectedObj.transform, Camera.main);
-    }
-
-    private void TryAct(Vector3 worldClick)
-    {
-        Vector3Int targetCell = groundMap.WorldToCell(worldClick);
-        
-        // Can only act inside inRange [includes occupied enemy tiles]
-        if (!moveOverlay.IsInRange(targetCell))
-        {
-            Debug.Log("Tile Out Of Range");
-            return;
-        }
-
-        // Resolver decides move vs attack vs fail.
-        bool acted = actionResolver.TryResolveMoveOrAttack(selectedObj, targetCell, moveOverlay);
-        if (!acted) return;
-
-        // Successful action ends selection and ends player turn.
-        selectedObj.GetComponent<Unit>().hasMoved = true;
-        moveOverlay.HideTiles();
-        ClearSelection();
-        
+    	combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
     }
 
     private void ClearSelection()
     {
         hasSelection = false;
-        selectedObj = null;
+        selectedUnit = null;
 		combatMenu.HideMenu();
     }
+    
+    private void OnMovePressed()
+    {
+        Debug.Log($"startCell = {startCell}, unitCell = {groundMap.WorldToCell(selectedUnit.transform.position)}");
+        if (!hasSelection || selectedUnit == null) return;
+        occupancy.Rebuild();
+        
+        combatMenu.HideMenu();
+        int range = selectedUnit.MovementRange;
+        moveOverlay.FindPath(startCell, range, occupancy.OccupiedCells);
+        mode = ActionMode.ChooseMoveTarget;
+        Debug.Log($"ActionMode = {mode}");
+    }
+    
+    private void OnWaitPressed()
+    {
+        if (!hasSelection || selectedUnit == null) return;
 
+        selectedUnit.hasMoved = true;
+        selectedUnit.hasActed = true;
+        moveOverlay.HideTiles();
+        ClearSelection();
+    }
+    
+    private void OnAbilitiesPressed()
+    {
+        if (!hasSelection || selectedUnit == null) return;
+
+        combatMenu.HideMenu();
+        mode = ActionMode.ChooseAttackTarget;
+        Debug.Log($"ActionMode = {mode}");
+        // open abilities UI / set mode = ChooseAttackTarget, etc.
+        // DisplayAttackOverlay();
+
+    }
+    
+    private void OnItemsPressed()
+    {
+        // TODO
+    }
 }

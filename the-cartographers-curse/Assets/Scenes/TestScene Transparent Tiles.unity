@@ -214,7 +214,6 @@ MonoBehaviour:
   unitLayerMask:
     serializedVersion: 2
     m_Bits: 4294967295
-  damageType: 0
   Combat: {fileID: 178169225}
 --- !u!1 &57572504
 GameObject:
