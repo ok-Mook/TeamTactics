@@ -26,6 +26,7 @@ public class PlayerTurnController : MonoBehaviour
     private ActionMode mode = ActionMode.None;
     private Vector3Int startCell;
     private Unit selectedUnit;
+    [SerializeField] private HealthUIController healthUI;
 
     private bool hasSelection = false;
     //private bool allMoved = true;
@@ -69,6 +70,7 @@ public class PlayerTurnController : MonoBehaviour
                 u.hasMoved = false;
                 u.hasActed = false;
             }
+            healthUI.HideUI();
             turnController.turn = Turn.Enemy;
         }
 
@@ -79,6 +81,7 @@ public class PlayerTurnController : MonoBehaviour
         // UI Button : UI gets click → gameplay ignores
         // Tilemap : Gameplay handles click
         if (EventSystem.current.IsPointerOverGameObject()) return;
+        // if (PointerIsOverCombatMenu()) return;
         
         // Always keep occupancy fresh before selection/range/action.
         occupancy.Rebuild();
@@ -131,34 +134,38 @@ public class PlayerTurnController : MonoBehaviour
 
     private void TrySelectUnit(Vector3 worldClick)
     {
-        selectedUnit = selector.TrySelectPlayerUnit(worldClick);
+        selectedUnit = selector.TrySelectUnit(worldClick);
         if (selectedUnit == null) {
+            healthUI.HideUI();
 			combatMenu.HideMenu();
 			return;
 		}
-
-        startCell = groundMap.WorldToCell(selectedUnit.transform.position);
-
-        /*
-        // Prefer Unit stat if present, fallback otherwise.
-        int range = movementRange;
-        Unit unit = selectedObj.GetComponent<Unit>();
-        if (unit != null) range = unit.MovementRange;
-
-        // Compute & draw range overlay (inRange + moveCells)
-        moveOverlay.FindPath(startCell, range, occupancy.OccupiedCells);
-        */
         
-        hasSelection = true;
-        mode = ActionMode.Menu;
-		combatMenu.DisplayMenu();
-    	combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
+        startCell = groundMap.WorldToCell(selectedUnit.transform.position);
+        
+        if(selectedUnit.Team == Team.Player)
+        {
+            // Draw player hp
+            healthUI.SetPlayerHP(selectedUnit);
+            mode = ActionMode.Menu;
+            combatMenu.DisplayMenu();
+            combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
+            hasSelection = true;
+            
+        } else if(selectedUnit.Team == Team.Enemy)
+        {
+            // Draw enemy hp
+            healthUI.SetEnemyHP(selectedUnit);
+            // Don't set selection to true, player can't move enemies
+        }
+        
     }
 
     private void ClearSelection()
     {
         hasSelection = false;
         selectedUnit = null;
+        healthUI.HideUI();
 		combatMenu.HideMenu();
     }
     
