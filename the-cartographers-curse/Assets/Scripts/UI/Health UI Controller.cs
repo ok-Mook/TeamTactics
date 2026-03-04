@@ -17,6 +17,9 @@ public class HealthUIController : MonoBehaviour
     // Enemy UI Elements
     private Label enemyHPText;
     
+    // Damage Number
+    private Label dmgNumber;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -27,6 +30,9 @@ public class HealthUIController : MonoBehaviour
         playerHPText = playerElements.Q<Label>("PlayerHealthLabel");
         enemyHPText = enemyElements.Q<Label>("EnemyHealthLabel");
 
+        dmgNumber = root.Q<Label>("DamageNumber");
+
+        dmgNumber.style.display = DisplayStyle.None;
         HideUI();
     }
 
@@ -61,4 +67,6 @@ public class HealthUIController : MonoBehaviour
         enemyElements.style.display = DisplayStyle.Flex;
         enemyHPText.text = "Enemy HP: " + selectedUnit.CurrentHP + "/" + selectedUnit.MaxHP;
     }
+
+    
 }
