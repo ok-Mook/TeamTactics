@@ -54,6 +54,7 @@ public class PlayerTurnController : MonoBehaviour
             {
                 unit.GetComponent<Unit>().hasMoved = false;
             }
+            healthUI.HideUI();
             turnController.turn = Turn.Enemy;
         }
 
@@ -77,7 +78,7 @@ public class PlayerTurnController : MonoBehaviour
 
     private void TrySelectUnit(Vector3 worldClick)
     {
-        selectedObj = selector.TrySelectPlayerUnit(worldClick);
+        selectedObj = selector.TrySelectUnit(worldClick);
         if (selectedObj == null) return;
 
         Vector3Int startCell = groundMap.WorldToCell(selectedObj.transform.position);
@@ -87,13 +88,23 @@ public class PlayerTurnController : MonoBehaviour
         Unit unit = selectedObj.GetComponent<Unit>();
         if (unit != null) range = unit.MovementRange;
 
-        // Draw player hp
-        healthUI.SetPlayerHP(unit);
-
         // Compute & draw range overlay (inRange + moveCells)
         moveOverlay.FindPath(startCell, range, occupancy.OccupiedCells);
 
-        hasSelection = true;
+        healthUI.HideUI();
+        if(unit.Team == Team.Player)
+        {
+            // Draw player hp
+            healthUI.SetPlayerHP(unit);
+
+            hasSelection = true;
+        } else if(unit.Team == Team.Enemy)
+        {
+            // Draw enemy hp
+            healthUI.SetEnemyHP(unit);
+            // Don't set selection to true, player can't move enemies
+        }
+        
     }
 
     private void TryAct(Vector3 worldClick)
