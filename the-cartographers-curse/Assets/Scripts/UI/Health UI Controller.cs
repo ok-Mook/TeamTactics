@@ -68,5 +68,5 @@ public class HealthUIController : MonoBehaviour
         enemyHPText.text = "Enemy HP: " + selectedUnit.CurrentHP + "/" + selectedUnit.MaxHP;
     }
 
-    
+
 }
