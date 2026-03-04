@@ -21,9 +21,10 @@ public class HealthUIController : MonoBehaviour
     private Label dmgNumber;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         root = HealthUI.rootVisualElement;
+        //root.pickingMode = PickingMode.Ignore; // Ignore Clicks for now.
         playerElements = root.Q<VisualElement>("PlayerDisplay");
         enemyElements = root.Q<VisualElement>("EnemyDisplay");
 
@@ -34,12 +35,6 @@ public class HealthUIController : MonoBehaviour
 
         dmgNumber.style.display = DisplayStyle.None;
         HideUI();
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 
     public void HideUI()
