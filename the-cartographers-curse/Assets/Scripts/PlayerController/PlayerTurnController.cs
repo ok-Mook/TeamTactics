@@ -81,7 +81,6 @@ public class PlayerTurnController : MonoBehaviour
         // UI Button : UI gets click → gameplay ignores
         // Tilemap : Gameplay handles click
         if (EventSystem.current.IsPointerOverGameObject()) return;
-        // if (PointerIsOverCombatMenu()) return;
         
         // Always keep occupancy fresh before selection/range/action.
         occupancy.Rebuild();
@@ -97,12 +96,16 @@ public class PlayerTurnController : MonoBehaviour
 
         switch (mode)
         {
+            // TODO Clicking elsewhere cancels 
+            // Click another unit -> Switch Selection
+            // Click empty space -> Clear
+            // Click selected unit again -> Keep Menu
             case ActionMode.Menu:
-                // TODO Clicking elsewhere cancels 
-                // Click another unit -> Switch Selection
-                // Click empty space -> Clear
-                // Click selected unit again -> Keep Menu
-                ClearSelection();
+                if (selectedUnit.hasActed && selectedUnit.hasMoved)
+                {
+                    ClearSelection();
+                    combatMenu.HideMenu();
+                }
                 break;
             
             // TODO Actions menu implementation
@@ -147,7 +150,11 @@ public class PlayerTurnController : MonoBehaviour
         {
             // Draw player hp
             healthUI.SetPlayerHP(selectedUnit);
+
+			// Set Combat Menu Mode
             mode = ActionMode.Menu;
+
+			// Display Combat Menu
             combatMenu.DisplayMenu();
             combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
             hasSelection = true;
@@ -173,6 +180,11 @@ public class PlayerTurnController : MonoBehaviour
     {
         Debug.Log($"startCell = {startCell}, unitCell = {groundMap.WorldToCell(selectedUnit.transform.position)}");
         if (!hasSelection || selectedUnit == null) return;
+        if (selectedUnit.hasMoved)
+        {
+            Debug.Log($"{selectedUnit} has already moved this round.");
+            return;
+        }
         occupancy.Rebuild();
         
         combatMenu.HideMenu();
@@ -180,6 +192,22 @@ public class PlayerTurnController : MonoBehaviour
         moveOverlay.FindPath(startCell, range, occupancy.OccupiedCells);
         mode = ActionMode.ChooseMoveTarget;
         Debug.Log($"ActionMode = {mode}");
+    }
+    
+    private void OnAbilitiesPressed() {
+        if (!hasSelection || selectedUnit == null) return;
+        if (selectedUnit.hasActed)
+        {
+            Debug.Log($"{selectedUnit} has already acted this round.");
+            return;
+        }
+
+        combatMenu.HideMenu();
+        mode = ActionMode.ChooseAttackTarget;
+        Debug.Log($"ActionMode = {mode}");
+        // open abilities UI / set mode = ChooseAttackTarget, etc.
+        // DisplayAttackOverlay();
+
     }
     
     private void OnWaitPressed()
@@ -192,17 +220,6 @@ public class PlayerTurnController : MonoBehaviour
         ClearSelection();
     }
     
-    private void OnAbilitiesPressed()
-    {
-        if (!hasSelection || selectedUnit == null) return;
-
-        combatMenu.HideMenu();
-        mode = ActionMode.ChooseAttackTarget;
-        Debug.Log($"ActionMode = {mode}");
-        // open abilities UI / set mode = ChooseAttackTarget, etc.
-        // DisplayAttackOverlay();
-
-    }
     
     private void OnItemsPressed()
     {

@@ -6916,7 +6916,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3047346040511755791, guid: 07b1288eb5a5437c68327cfdeb553f84, type: 3}
       propertyPath: m_Name
-      value: MainUnit (1)
+      value: Ranged Unit
       objectReference: {fileID: 0}
     - target: {fileID: 3640252003207857435, guid: 07b1288eb5a5437c68327cfdeb553f84, type: 3}
       propertyPath: m_Sprite
@@ -8865,7 +8865,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3047346040511755791, guid: 07b1288eb5a5437c68327cfdeb553f84, type: 3}
       propertyPath: m_Name
-      value: MainUnit
+      value: Melee Unit
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
