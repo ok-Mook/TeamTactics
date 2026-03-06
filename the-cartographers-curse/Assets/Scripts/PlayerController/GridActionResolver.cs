@@ -106,26 +106,18 @@ public class GridActionResolver : MonoBehaviour
 				return false;
 			}
 			
-			// Ranged Attack
-			if (attack.isRanged) {
-				if (attack.InRange(attackerCell, defenderCell, attack.maxRange))
-				{
-					Combat.Resolve(attacker, defender, attack);
-					Debug.Log($"Attacker attacked from {attackerCell} to {defenderCell} and did {attack.attackDamage} damage.");
-					attacker.hasActed = true;
-					return true;
-				}
-				else
-				{
-					Debug.Log("Attacker is not in attack range.");
-					return false;
-				}
+			if (attack.InRange(attackerCell, defenderCell, attack.maxRange))
+			{
+				Combat.Resolve(attacker, defender, attack);
+				Debug.Log($"Attacker attacked from {attackerCell} to {defenderCell} and did {attack.attackDamage} damage.");
+				attacker.hasActed = true;
+				return true;
 			}
-
-			// Else Melee Attack
-            Combat.Resolve(attacker, defender, attack); // Default for now
-            attacker.hasActed = true;
-            return true;
+			else
+			{
+				Debug.Log("Attacker is not in attack range.");
+				return false;
+			}
         }
 
         Debug.Log("Tile occupied by friendly or non-unit");
