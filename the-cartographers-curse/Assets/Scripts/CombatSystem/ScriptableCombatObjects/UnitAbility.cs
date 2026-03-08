@@ -1,15 +1,14 @@
 using UnityEngine;
 using Combat;
 
-[CreateAssetMenu(fileName = "AttackData", menuName = "Scriptable Objects/AttackData")]
-public class AttackData : ScriptableObject
+[CreateAssetMenu(fileName = "UnitAbility", menuName = "Scriptable Objects/UnitAbility")]
+public class UnitAbility : ScriptableObject
 {
-    public string attackName;
-    public int attackDamage;
+    public string abilityName;
+    public int damage;
     public DamageType type;
     public bool isMelee;
     
-
     // Ranged Attacks
     public bool isRanged;
     public bool requiresLineOfSight; // Cant shoot through walls or units

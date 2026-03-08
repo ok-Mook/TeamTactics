@@ -22,7 +22,7 @@ public class PlayerTurnController : MonoBehaviour
     [SerializeField] private GameObject playerList;
 	[SerializeField] private CombatMenu combatMenu;
     
-    private enum ActionMode { None, Menu, ChooseMoveTarget, ChooseAttackTarget, ItemMenu }
+    private enum ActionMode { None, MainCombatMenu, ChooseMoveTarget, ChooseAbility, ChooseAttackTarget, ItemMenu }
     private ActionMode mode = ActionMode.None;
     private Vector3Int startCell;
     private Unit selectedUnit;
@@ -100,7 +100,7 @@ public class PlayerTurnController : MonoBehaviour
             // Click another unit -> Switch Selection
             // Click empty space -> Clear
             // Click selected unit again -> Keep Menu
-            case ActionMode.Menu:
+            case ActionMode.MainCombatMenu:
                 if (selectedUnit.hasActed && selectedUnit.hasMoved)
                 {
                     ClearSelection();
@@ -114,7 +114,7 @@ public class PlayerTurnController : MonoBehaviour
                 if (actionResolver.TryMove(selectedUnit, targetCell, moveOverlay))
                 {
                     moveOverlay.HideTiles();
-                    mode = ActionMode.Menu;
+                    mode = ActionMode.MainCombatMenu;
                     combatMenu.DisplayMenu();
                     combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
                 }
@@ -123,7 +123,7 @@ public class PlayerTurnController : MonoBehaviour
             case ActionMode.ChooseAttackTarget:
                 if (actionResolver.TryAttack(selectedUnit, targetCell))
                 {
-                    mode = ActionMode.Menu;
+                    mode = ActionMode.MainCombatMenu;
                     combatMenu.DisplayMenu();
                     combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
                 }
@@ -138,12 +138,15 @@ public class PlayerTurnController : MonoBehaviour
     private void TrySelectUnit(Vector3 worldClick)
     {
         selectedUnit = selector.TrySelectUnit(worldClick);
-        if (selectedUnit == null) {
+        if (selectedUnit == null)
+        {
+            Debug.Log($"Null Unit");
             healthUI.HideUI();
 			combatMenu.HideMenu();
 			return;
 		}
-        
+
+        Debug.Log($"Selected Unit {selectedUnit}");
         startCell = groundMap.WorldToCell(selectedUnit.transform.position);
         
         if(selectedUnit.Team == Team.Player)
@@ -152,11 +155,12 @@ public class PlayerTurnController : MonoBehaviour
             healthUI.SetPlayerHP(selectedUnit);
 
 			// Set Combat Menu Mode
-            mode = ActionMode.Menu;
+            mode = ActionMode.MainCombatMenu;
 
 			// Display Combat Menu
-            combatMenu.DisplayMenu();
-            combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
+            combatMenu.DisplayMainCombatMenu();
+            // combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
+            combatMenu.PositionInCenter();
             hasSelection = true;
             
         } else if(selectedUnit.Team == Team.Enemy)
@@ -202,10 +206,10 @@ public class PlayerTurnController : MonoBehaviour
             return;
         }
 
-        combatMenu.HideMenu();
-        mode = ActionMode.ChooseAttackTarget;
+        combatMenu.PopulateAbilities(selectedUnit);
+        combatMenu.ShowAbilitiesMenu();
+        mode = ActionMode.ChooseAbility;
         Debug.Log($"ActionMode = {mode}");
-        // open abilities UI / set mode = ChooseAttackTarget, etc.
         // DisplayAttackOverlay();
 
     }
@@ -213,7 +217,6 @@ public class PlayerTurnController : MonoBehaviour
     private void OnWaitPressed()
     {
         if (!hasSelection || selectedUnit == null) return;
-
         selectedUnit.hasMoved = true;
         selectedUnit.hasActed = true;
         moveOverlay.HideTiles();
