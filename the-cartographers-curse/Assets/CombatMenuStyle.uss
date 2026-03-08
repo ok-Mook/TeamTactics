@@ -4,7 +4,8 @@
 .menu-container {
     width: 60px;
     align-items: stretch;
-    position: absolute;
+    position: relative;
+    flex-direction: column;
 }
 
 .unity-button:hover {

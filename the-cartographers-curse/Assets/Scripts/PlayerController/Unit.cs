@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Combat;
+using System.Collections.Generic;
 
 public enum Team
 {
@@ -20,13 +21,9 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
     [Min(1)] public int dex = 1;
     
     // Attack Data
-    [SerializeField] private AttackData[] attacks;
-    public AttackData[] Attacks => attacks;
-    public AttackData DefaultAttack => (attacks != null && attacks.Length > 0) ? attacks[0] : null;
-    // Damage Data
-    // [SerializeField] private DamageType damageType = DamageType.Melee; // Default to Melee for now
-    // public DamageType DamageType => damageType;
-    
+    [SerializeField] private List<UnitAbility> abilities = new();
+    public IReadOnlyList<UnitAbility> Abilities => abilities;
+    public UnitAbility DefaultAbility => (abilities != null && abilities.Count > 0) ? abilities[0] : null;
     
     [SerializeField] private Tilemap groundMap;
     [SerializeField] private Team team = Team.Player;
@@ -103,5 +100,16 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
         pos.z = transform.position.z;
         transform.position = pos;
         Debug.Log($"{name} moved to {pos}");
+    }
+    
+    public void AddAbility(UnitAbility ability)
+    {
+        if (!abilities.Contains(ability))
+            abilities.Add(ability);
+    }
+
+    public void RemoveAbility(UnitAbility ability)
+    {
+        abilities.Remove(ability);
     }
 }

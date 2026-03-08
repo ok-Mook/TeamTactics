@@ -98,18 +98,18 @@ public class GridActionResolver : MonoBehaviour
         {
             Vector3Int attackerCell = tilemap.WorldToCell(attacker.transform.position);
             Vector3Int defenderCell = tilemap.WorldToCell(defender.transform.position);
-			AttackData attack = attacker.DefaultAttack;
+			UnitAbility ability = attacker.DefaultAbility;
 			
-			if (attack == null)
+			if (ability == null)
 			{
 				Debug.LogWarning($"{attacker.name} has no attacks assigned.");
 				return false;
 			}
 			
-			if (attack.InRange(attackerCell, defenderCell, attack.maxRange))
+			if (ability.InRange(attackerCell, defenderCell, ability.maxRange))
 			{
-				Combat.Resolve(attacker, defender, attack);
-				Debug.Log($"Attacker attacked from {attackerCell} to {defenderCell} and did {attack.attackDamage} damage.");
+				Combat.Resolve(attacker, defender, ability);
+				Debug.Log($"Attacker attacked from {attackerCell} to {defenderCell} and did {ability.damage} damage.");
 				attacker.hasActed = true;
 				return true;
 			}
