@@ -158,7 +158,7 @@ public class PlayerTurnController : MonoBehaviour
             mode = ActionMode.MainCombatMenu;
 
 			// Display Combat Menu
-            combatMenu.DisplayMainCombatMenu();
+            combatMenu.DisplayMenu();
             // combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
             combatMenu.PositionInCenter();
             hasSelection = true;
