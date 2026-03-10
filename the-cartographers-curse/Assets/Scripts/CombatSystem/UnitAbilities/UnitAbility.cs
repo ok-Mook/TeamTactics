@@ -4,10 +4,12 @@ using Combat;
 [CreateAssetMenu(fileName = "UnitAbility", menuName = "Scriptable Objects/UnitAbility")]
 public class UnitAbility : ScriptableObject
 {
+    public Texture2D icon;
     public string abilityName;
     public int damage;
     public DamageType type;
     public bool isMelee;
+    public bool isHeal;
     
     // Ranged Attacks
     public bool isRanged;

@@ -49,10 +49,10 @@
     border-right-color: rgba(76, 76, 76, 0);
     border-top-color: rgba(76, 76, 76, 0);
     border-bottom-color: rgba(76, 76, 76, 0);
-    width: auto;
+    width: 100%;
     max-width: none;
     max-height: none;
-    flex-grow: 1;
+    flex-grow: 0;
     flex-direction: row;
     flex-wrap: nowrap;
     margin-top: 0;
@@ -64,6 +64,25 @@
     padding-bottom: 0;
     padding-left: 0;
     align-content: flex-start;
-    flex-shrink: 1;
+    flex-shrink: 0;
     justify-content: flex-start;
+    align-items: center;
+}
+
+.MainCombatPanel {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+}
+
+.AbilitiesPanel {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+}
+
+.AbilitiesList {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
 }
