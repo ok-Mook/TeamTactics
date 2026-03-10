@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/Scenes/TestScene Transparent Tiles.unity
     guid: ffb285852a0d94ef4af348628eed66f0
   - enabled: 1
+    path: Assets/Scenes/Test Level 2.unity
+    guid: 94fa2c426fe2d9a70976394cdeec4c86
+  - enabled: 1
     path: Assets/Scenes/TestTransitionScene.unity
     guid: b9706cf5b4e85eb98ab27ad8888a5e00
   m_configObjects:
