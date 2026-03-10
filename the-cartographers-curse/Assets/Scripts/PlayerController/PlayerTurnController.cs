@@ -26,6 +26,8 @@ public class PlayerTurnController : MonoBehaviour
     private ActionMode mode = ActionMode.None;
     private Vector3Int startCell;
     private Unit selectedUnit;
+	private UnitAbility selectedAbility;
+    [SerializeField] private HealthUIController healthUI;
 
     private bool hasSelection = false;
     //private bool allMoved = true;
@@ -44,6 +46,7 @@ public class PlayerTurnController : MonoBehaviour
         
         combatMenu.MovePressed += OnMovePressed;
         combatMenu.AbilitiesPressed += OnAbilitiesPressed;
+		combatMenu.AbilitySelected += OnAbilitySelected;
         combatMenu.WaitPressed += OnWaitPressed;
         //combatMenu.ItemsPressed += OnItemsPressed; TODO
     }
@@ -215,12 +218,15 @@ public class PlayerTurnController : MonoBehaviour
         }
 
         combatMenu.PopulateAbilities(selectedUnit);
-        combatMenu.ShowAbilitiesMenu();
+        combatMenu.DisplayAbilitiesMenu();
         mode = ActionMode.ChooseAbility;
         Debug.Log($"ActionMode = {mode}");
         // DisplayAttackOverlay();
-
     }
+
+	private void OnAbilitySelected(UnitAbility ability) {
+		Debug.Log("Ability selected: " + ability.abilityName);
+	}
     
     private void OnWaitPressed()
     {
@@ -230,6 +236,7 @@ public class PlayerTurnController : MonoBehaviour
         moveOverlay.HideTiles();
         ClearSelection();
     }
+
     
     
     private void OnItemsPressed()

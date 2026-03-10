@@ -72,7 +72,7 @@ public class CombatMenu : MonoBehaviour
         abilitiesPanel.style.display = DisplayStyle.None;
     }
 
-    public void ShowAbilitiesMenu()
+    public void DisplayAbilitiesMenu()
     {
         mainCombatPanel.style.display = DisplayStyle.None;
         abilitiesPanel.style.display = DisplayStyle.Flex;
@@ -131,8 +131,14 @@ public class CombatMenu : MonoBehaviour
 
         foreach (UnitAbility ability in unit.Abilities)
         {
+            // Create button that when clicked fires abilityselected event
             Button abilityButton = new Button(() => AbilitySelected?.Invoke(ability));
             abilityButton.text = ability.abilityName;
+            abilityButton.AddToClassList("unity-button--with-icon");
+            Image icon = new Image();
+            icon.image = ability.icon;
+            icon.AddToClassList("unity-image");
+            abilityButton.Insert(0, icon); // Inserts before Text
             abilitiesList.Add(abilityButton);
         }
     }

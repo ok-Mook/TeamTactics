@@ -77,6 +77,14 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
         if (hp == 0) Die();
     }
 
+	public void HealDamage(int amount) {
+		if (!IsAlive) return;
+		if (amount <= 0) return;
+
+		hp = hp + amount;
+		Debug.Log($"{name} healed {amount}. HP now {hp}/{MaxHP}");
+	}
+
     private void Die()
     {
         Debug.Log($"{name} died.");
