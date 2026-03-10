@@ -3166,7 +3166,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1962473251230630752, guid: 07b1288eb5a5437c68327cfdeb553f84, type: 3}
       propertyPath: abilities.Array.size
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 1962473251230630752, guid: 07b1288eb5a5437c68327cfdeb553f84, type: 3}
       propertyPath: 'attacks.Array.data[0]'
@@ -3184,6 +3184,10 @@ PrefabInstance:
       propertyPath: 'abilities.Array.data[2]'
       value: 
       objectReference: {fileID: 11400000, guid: 1b764e1dc43034dfd96cdc97273c8b31, type: 2}
+    - target: {fileID: 1962473251230630752, guid: 07b1288eb5a5437c68327cfdeb553f84, type: 3}
+      propertyPath: 'abilities.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: bc87321620dda4fce98771f220cd1038, type: 2}
     - target: {fileID: 2324060084608855187, guid: 07b1288eb5a5437c68327cfdeb553f84, type: 3}
       propertyPath: m_LocalScale.x
       value: 4
