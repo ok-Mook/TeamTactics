@@ -357,7 +357,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &90248794
 Transform:
   m_ObjectHideFlags: 0
@@ -3947,7 +3947,8 @@ MonoBehaviour:
   groundMap: {fileID: 1255547518}
   wallMap: {fileID: 1627573924}
   overlayMap: {fileID: 845330212}
-  overlayTile: {fileID: 11400000, guid: 88cbb9dd17896a4d68765e37a7c32ff2, type: 2}
+  moveOverlayTile: {fileID: 11400000, guid: 88cbb9dd17896a4d68765e37a7c32ff2, type: 2}
+  abilityOverlayTile: {fileID: 11400000, guid: 6ff24fa12672f4f16a9c9e574f8f98ce, type: 2}
 --- !u!1 &1255547515
 GameObject:
   m_ObjectHideFlags: 0
