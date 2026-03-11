@@ -55,10 +55,11 @@ public class GridActionResolver : MonoBehaviour
         // Is it a staircase? We must find out
         if (hit.GetComponent<Staircase>())
         {
-            if (keyCollected)
-            {
-                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);   
-            }
+			Staircase stairs = hit.GetComponent<Staircase>();
+			if(!stairs.needsKey || keyCollected)
+			{
+				SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1); 
+			}
         }
 
         // Occupied -> attack if enemy unit
