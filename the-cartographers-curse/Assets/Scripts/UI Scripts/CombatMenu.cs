@@ -74,6 +74,7 @@ public class CombatMenu : MonoBehaviour
 
     public void DisplayAbilitiesMenu()
     {
+        Debug.Log("DisplayingAbilitiesMenu....");
         mainCombatPanel.style.display = DisplayStyle.None;
         abilitiesPanel.style.display = DisplayStyle.Flex;
     }
@@ -98,8 +99,8 @@ public class CombatMenu : MonoBehaviour
 
         // TODO : Fix pos ! 
         // TODO : Add flip logic
-        float x = menuPos.x + 5f;
-        float y = menuPos.y;
+        float x = menuPos.x + 12f;
+        float y = menuPos.y - (h * .5f);
         
         menuContainer.style.left = x;
         menuContainer.style.top = y;
