@@ -24,7 +24,7 @@ public class HealthUIController : MonoBehaviour
     void Awake()
     {
         root = HealthUI.rootVisualElement;
-        //root.pickingMode = PickingMode.Ignore; // Ignore Clicks for now.
+        // root.pickingMode = PickingMode.Ignore; // Ignore Clicks for now.
         playerElements = root.Q<VisualElement>("PlayerDisplay");
         enemyElements = root.Q<VisualElement>("EnemyDisplay");
 

@@ -74,7 +74,7 @@ public class GridActionResolver : MonoBehaviour
 		return false;
 	}
 	
-    public bool TryAttack(Unit unit, Vector3Int targetCell)
+    public bool TryAttack(Unit unit, UnitAbility ability, Vector3Int targetCell)
     {
 	    Unit attacker = unit;
 	    Vector3 targetCenter = tilemap.GetCellCenterWorld(targetCell);
@@ -98,7 +98,6 @@ public class GridActionResolver : MonoBehaviour
         {
             Vector3Int attackerCell = tilemap.WorldToCell(attacker.transform.position);
             Vector3Int defenderCell = tilemap.WorldToCell(defender.transform.position);
-			UnitAbility ability = attacker.DefaultAbility;
 			
 			if (ability == null)
 			{
