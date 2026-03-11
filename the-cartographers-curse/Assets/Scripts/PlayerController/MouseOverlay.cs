@@ -19,6 +19,7 @@ public class MouseOverlay : MonoBehaviour
         // For mouse overlay
         Vector3 world = mouseWorld.GetMouseWorldOnTilemapPlane();
         Vector3Int mouseOverCell = mouseOverlayMap.WorldToCell(world);
+        
         HideTiles();
         TileBase tileToUse = overlayTile;
         Unit unit = getUnit(mouseOverCell);
@@ -27,6 +28,8 @@ public class MouseOverlay : MonoBehaviour
             if (unit.Team == Team.Player) {tileToUse = friendOverlayTile;}
             else if (unit.Team == Team.Enemy) {tileToUse = enemyOverlayTile;}
         }
+
+        if (!groundMap.HasTile(mouseOverCell)) return;
         mouseOverlayMap.SetTile(mouseOverCell, tileToUse);
     }
 
