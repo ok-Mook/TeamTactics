@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="c93c671e-fb18-4ea8-a70a-78790727c17d" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/../../Environment Models/Respawn_Lobby.fbx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Environment Models/Respawn_Lobby.fbx.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Inventory/InventorySlotUI.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Inventory/InventorySlotUI.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Inventory/InventoryTester.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Inventory/InventoryTester.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Inventory/InventoryUI.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Inventory/InventoryUI.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Items/TestPotion.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Items/TestPotion.asset.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Materials/New Lighting Settings.lighting" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Materials/New Lighting Settings.lighting.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Materials/TestMaterial.mat" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Materials/TestMaterial.mat.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Prefabs/Slot.prefab" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Prefabs/Slot.prefab.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Scenes/New Lighting Settings.lighting" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Scenes/New Lighting Settings.lighting.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Scenes/Test Level 2.unity" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Scenes/Test Level 2.unity.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Scenes/Test Level 3.unity" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Scenes/Test Level 3.unity.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Scenes/Test Lighting Scene.unity" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Scenes/Test Lighting Scene.unity.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Scenes/Test Lighting Scene/LightingData.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Scenes/Test Lighting Scene/LightingData.asset.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Scenes/TestScene Transparent Tiles/LightingData.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Scenes/TestScene Transparent Tiles/LightingData.asset.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Scenes/TestSceneNewUI.unity" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Scenes/TestSceneNewUI.unity.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../GridSnap3d.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../GridSnap3d.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Settings/Forward Renderer.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Settings/Forward Renderer.asset.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Settings/Forward Renderer_Renderer.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Settings/Forward Renderer_Renderer.asset.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Environment Models.meta" beforeDir="false" afterPath="$PROJECT_DIR$/../../Environment Models.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Inventory/InventorySlot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../../Inventory/InventorySlot.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Items.meta" beforeDir="false" afterPath="$PROJECT_DIR$/../../Items.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Materials/Plane Mat.mat" beforeDir="false" afterPath="$PROJECT_DIR$/../../Materials/Plane Mat.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Prefabs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/../../Prefabs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Prefabs/MainUnit.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/../../Prefabs/MainUnit.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Scenes/InventoryScene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/../../Scenes/InventoryScene.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Scenes/Test Lighting Scene.meta" beforeDir="false" afterPath="$PROJECT_DIR$/../../Scenes/Test Lighting Scene.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Scenes/TestScene Transparent Tiles.meta" beforeDir="false" afterPath="$PROJECT_DIR$/../../Scenes/TestScene Transparent Tiles.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Scenes/TestScene Transparent Tiles.unity" beforeDir="false" afterPath="$PROJECT_DIR$/../../Scenes/TestScene Transparent Tiles.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../CharacterAbiltiies.meta" beforeDir="false" afterPath="$PROJECT_DIR$/../CharacterAbiltiies.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../CombatSystem/ScriptableCombatObjects.meta" beforeDir="false" afterPath="$PROJECT_DIR$/../CombatSystem/ScriptableCombatObjects.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../CombatSystem/UnitAbilities/BasicRangedAttack.asset.meta" beforeDir="false" afterPath="$PROJECT_DIR$/../CombatSystem/UnitAbilities/BasicRangedAttack.asset.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../InteractableObjects/Staircase.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../InteractableObjects/Staircase.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Interfaces/Combat.meta" beforeDir="false" afterPath="$PROJECT_DIR$/../Interfaces/Combat.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PlayerTurnController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PlayerTurnController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UnitSelector.cs" beforeDir="false" afterPath="$PROJECT_DIR$/UnitSelector.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../UI Scripts.meta" beforeDir="false" afterPath="$PROJECT_DIR$/../UI Scripts.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../UI Scripts/Health UI Controller.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../UI Scripts/Health UI Controller.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Settings/UniversalRP.asset" beforeDir="false" afterPath="$PROJECT_DIR$/../../Settings/UniversalRP.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../UI/Combat Menu.meta" beforeDir="false" afterPath="$PROJECT_DIR$/../../UI/Combat Menu.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Packages/manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/../../../Packages/manifest.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../ProjectSettings/EditorBuildSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/../../../ProjectSettings/EditorBuildSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../ProjectSettings/GraphicsSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/../../../ProjectSettings/GraphicsSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../ProjectSettings/QualitySettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/../../../ProjectSettings/QualitySettings.asset" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../../../.." />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 7
+}]]></component>
+  <component name="ProjectId" id="3Ao5pUmpzUOXLHDGwpExhMmViax" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "git-widget-placeholder": "Merging UI",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-09665e90c3a7-b11f5e8da5ad-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-233.15026.15" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="c93c671e-fb18-4ea8-a70a-78790727c17d" name="Changes" comment="" />
+      <created>1773246266618</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1773246266618</updated>
+      <workItem from="1773246268447" duration="21000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
