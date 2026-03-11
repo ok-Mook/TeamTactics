@@ -149,7 +149,7 @@ public class PlayerTurnController : MonoBehaviour
 
 	private void TrySelectUnit(Vector3 worldClick)
 	{
-		selectedUnit = selector.TrySelectUnit(worldClick);
+		selectedUnit = selector.TrySelectPlayerUnit(worldClick);
 		if (selectedUnit == null)
 		{
 			Debug.Log($"Null Unit");
