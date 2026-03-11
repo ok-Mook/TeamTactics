@@ -6,23 +6,43 @@ using UnityEngine.Tilemaps;
 public class MouseOverlay : MonoBehaviour
 {
     [SerializeField] private Tilemap mouseOverlayMap;
+    [SerializeField] private Tilemap groundMap;
     [SerializeField] private MouseWorld mouseWorld;
-    [SerializeField] private Tile overlayTile;
+    [SerializeField] private TileBase overlayTile;
+    [SerializeField] private TileBase enemyOverlayTile;
+    [SerializeField] private TileBase friendOverlayTile;
+    [SerializeField] private LayerMask unitLayer;
+    
 
     private void Update()
     {
         // For mouse overlay
-        Vector3Int mouseOverCell = mouseOverlayMap.WorldToCell(mouseWorld.GetMouseWorldOnTilemapPlane());
+        Vector3 world = mouseWorld.GetMouseWorldOnTilemapPlane();
+        Vector3Int mouseOverCell = mouseOverlayMap.WorldToCell(world);
         HideTiles();
-        DisplayTile(mouseOverCell);
+        TileBase tileToUse = overlayTile;
+        Unit unit = getUnit(mouseOverCell);
+        if (unit != null) 
+        {
+            if (unit.Team == Team.Player) {tileToUse = friendOverlayTile;}
+            else if (unit.Team == Team.Enemy) {tileToUse = enemyOverlayTile;}
+        }
+        mouseOverlayMap.SetTile(mouseOverCell, tileToUse);
     }
-    public void DisplayTile(Vector3Int pos) 
-    {
-        mouseOverlayMap.SetTile(pos, overlayTile);
-    }
+
     public void HideTiles()
     {
         foreach (var pos in mouseOverlayMap.cellBounds.allPositionsWithin)
             mouseOverlayMap.SetTile(pos, null);
+    }
+    
+    private Unit getUnit (Vector3Int cell)
+    {
+        Vector3 enemyCell = groundMap.GetCellCenterWorld(cell);
+        Collider2D hit = Physics2D.OverlapPoint(enemyCell, unitLayer);
+        if (hit == null) return null;
+        Unit unit = hit.GetComponentInParent<Unit>();
+        if (unit == null) return null;
+        return unit;
     }
 }

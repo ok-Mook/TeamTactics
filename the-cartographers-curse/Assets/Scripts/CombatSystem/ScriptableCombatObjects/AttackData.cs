@@ -4,10 +4,11 @@ using Combat;
 [CreateAssetMenu(fileName = "AttackData", menuName = "Scriptable Objects/AttackData")]
 public class AttackData : ScriptableObject
 {
-    public bool isMelee;
     public string attackName;
     public int attackDamage;
     public DamageType type;
+    public bool isMelee;
+    
 
     // Ranged Attacks
     public bool isRanged;
@@ -20,6 +21,13 @@ public class AttackData : ScriptableObject
     {
         int dist = Mathf.Abs(from.x - to.x) + Mathf.Abs(from.y - to.y);
         return dist >= minRange && dist <= maxRange;
+    }
+
+    public bool HasLineOfSight(Vector3Int from, Vector3Int to)
+    {
+        
+        return true;
+        return false;
     }
     
     // Add other prefabs later -- sfx, vfx, etc. 

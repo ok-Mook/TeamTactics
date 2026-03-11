@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
+using UnityEngine.UIElements;
 
 public class PlayerTurnController : MonoBehaviour
 {
@@ -17,6 +18,7 @@ public class PlayerTurnController : MonoBehaviour
     [SerializeField] private Tilemap groundMap;
     [SerializeField] private TurnController turnController;
     [SerializeField] private GameObject playerList;
+    [SerializeField] private HealthUIController healthUI;
 
     [Header("Fallback Tuning (if Unit missing)")]
     [SerializeField, Min(1)] private int movementRange = 3;
@@ -52,6 +54,7 @@ public class PlayerTurnController : MonoBehaviour
             {
                 unit.GetComponent<Unit>().hasMoved = false;
             }
+            healthUI.HideUI();
             turnController.turn = Turn.Enemy;
         }
 
@@ -75,7 +78,7 @@ public class PlayerTurnController : MonoBehaviour
 
     private void TrySelectUnit(Vector3 worldClick)
     {
-        selectedObj = selector.TrySelectPlayerUnit(worldClick);
+        selectedObj = selector.TrySelectUnit(worldClick);
         if (selectedObj == null) return;
 
         Vector3Int startCell = groundMap.WorldToCell(selectedObj.transform.position);
@@ -88,7 +91,20 @@ public class PlayerTurnController : MonoBehaviour
         // Compute & draw range overlay (inRange + moveCells)
         moveOverlay.FindPath(startCell, range, occupancy.OccupiedCells);
 
-        hasSelection = true;
+        healthUI.HideUI();
+        if(unit.Team == Team.Player)
+        {
+            // Draw player hp
+            healthUI.SetPlayerHP(unit);
+
+            hasSelection = true;
+        } else if(unit.Team == Team.Enemy)
+        {
+            // Draw enemy hp
+            healthUI.SetEnemyHP(unit);
+            // Don't set selection to true, player can't move enemies
+        }
+        
     }
 
     private void TryAct(Vector3 worldClick)
