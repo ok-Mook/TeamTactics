@@ -17,12 +17,14 @@ public class InventorySlot
 
     public bool CanStack(ItemData other)
     {
-        return !IsEmpty && item == other && amount < item.maxStack;
+        return !IsEmpty
+            && item == other
+            && item.maxStack > 1
+            && amount < item.maxStack;
     }
 
     public int SpaceLeft()
     {
-        if (!IsEmpty) return 0;
-        return Math.Max(0, item.maxStack - amount);
+        return (IsEmpty || item == null) ? 0 : Math.Max(0, item.maxStack - amount);
     }
 }

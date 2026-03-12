@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Combat {
 
-	public enum DamageType { Basic, Melee, Ranged, Ash, Bone, Spirit }
+	public enum DamageType { Physical, Ash, Bone, Spirit }
 
 	public interface IDamageable
 	{
@@ -11,6 +11,7 @@ namespace Combat {
 		bool IsAlive { get; }
 
     	void TakeDamage(int amount, DamageType type);
+		void HealDamage(int amount);
 	}
 
 }
