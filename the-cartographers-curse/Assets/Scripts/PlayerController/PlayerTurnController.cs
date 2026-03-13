@@ -49,6 +49,9 @@ public class PlayerTurnController : MonoBehaviour
 
 	private void Update()
 	{  
+		// check if inventory open
+		if (InventoryToggleUI.IsInventoryOpen) return;
+
 		// Done Turn Check
 		bool allDone = true;
 		foreach(Transform t in playerList.transform)
