@@ -16,6 +16,9 @@ public class MouseOverlay : MonoBehaviour
 
     private void Update()
     {
+        // check if inventory open
+        if (InventoryToggleUI.IsInventoryOpen) return;
+
         // For mouse overlay
         Vector3 world = mouseWorld.GetMouseWorldOnTilemapPlane();
         Vector3Int mouseOverCell = mouseOverlayMap.WorldToCell(world);
