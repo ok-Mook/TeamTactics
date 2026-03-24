@@ -63,7 +63,7 @@ public class GridActionResolver : MonoBehaviour
 		// Is it a staircase? We must find out
 		if (hit.GetComponent<Staircase>())
 		{
-			if (keyCollected)
+			if (keyCollected || !hit.GetComponent<Staircase>().needsKey)
 			{
 				SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
 				
