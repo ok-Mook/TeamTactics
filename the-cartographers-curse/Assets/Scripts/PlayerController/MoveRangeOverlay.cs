@@ -8,7 +8,8 @@ public class MoveRangeOverlay : MonoBehaviour
     [SerializeField] private Tilemap wallMap;
     [SerializeField] private Tilemap overlayMap;
     [SerializeField] private Tile moveOverlayTile;
-    [SerializeField] private Tile abilityOverlayTile;
+    [SerializeField] private Tile attackOverlayTile;
+    [SerializeField] private Tile healOverlayTile;
     private Tile overlayTile;
     
 
@@ -21,7 +22,7 @@ public class MoveRangeOverlay : MonoBehaviour
     public IReadOnlyCollection<Vector3Int> InRangeCells => inRange;
     public IReadOnlyCollection<Vector3Int> MoveCells => moveCells;
 
-    public void FindPath(Vector3Int startCell, int minRange, int maxRange, HashSet<Vector3Int> occupiedCells, bool IsAbility)
+    public void FindPath(Vector3Int startCell, int minRange, int maxRange, HashSet<Vector3Int> occupiedCells, UnitAbility ability)
     {
         HideTiles();
         inRange.Clear();
@@ -36,7 +37,11 @@ public class MoveRangeOverlay : MonoBehaviour
         inRange.Add(startCell);
         moveCells.Add(startCell);
         overlayTile = moveOverlayTile;
-        if (IsAbility) overlayTile = abilityOverlayTile;
+        if (ability != null)
+        {
+            if (ability.IsHeal) overlayTile = healOverlayTile;
+            else overlayTile = attackOverlayTile;
+        }
         overlayMap.SetTile(startCell, overlayTile);
 
         while (queue.Count > 0)

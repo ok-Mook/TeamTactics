@@ -125,7 +125,8 @@ public class PlayerTurnController : MonoBehaviour
 					moveOverlay.HideTiles();
 					mode = ActionMode.MainCombatMenu;
 					combatMenu.DisplayMenu();
-					combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
+					//combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
+					combatMenu.PositionInCenter();
 				}
 				break;
 			
@@ -137,7 +138,8 @@ public class PlayerTurnController : MonoBehaviour
 					moveOverlay.HideTiles();
 					mode = ActionMode.MainCombatMenu;
 					combatMenu.DisplayMenu();
-					combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
+					//combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
+					combatMenu.PositionInCenter();
 				}
 				break;
 			
@@ -171,8 +173,8 @@ public class PlayerTurnController : MonoBehaviour
 
 			// Display Combat Menu
 			combatMenu.DisplayMenu();
-			combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
-			// combatMenu.PositionInCenter();
+			// combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
+			combatMenu.PositionInCenter();
 			hasSelection = true;
 			
 		} else if(selectedUnit.Team == Team.Enemy)
@@ -194,7 +196,7 @@ public class PlayerTurnController : MonoBehaviour
 	
 	private void OnMovePressed()
 	{
-		Debug.Log($"startCell = {startCell}, unitCell = {groundMap.WorldToCell(selectedUnit.transform.position)}");
+		//Debug.Log($"startCell = {startCell}, unitCell = {groundMap.WorldToCell(selectedUnit.transform.position)}");
 		if (!hasSelection || selectedUnit == null) return;
 		if (selectedUnit.hasMoved)
 		{
@@ -205,9 +207,9 @@ public class PlayerTurnController : MonoBehaviour
 		
 		combatMenu.HideMenu();
 		int range = selectedUnit.MovementRange;
-		moveOverlay.FindPath(startCell, 0, range, occupancy.OccupiedCells, false);
+		moveOverlay.FindPath(startCell, 0, range, occupancy.OccupiedCells, null);
 		mode = ActionMode.ChooseMoveTarget;
-		Debug.Log($"ActionMode = {mode}");
+		//Debug.Log($"ActionMode = {mode}");
 	}
 	
 	private void OnAbilitiesPressed() {
@@ -221,7 +223,7 @@ public class PlayerTurnController : MonoBehaviour
 		combatMenu.PopulateAbilities(selectedUnit);
 		combatMenu.DisplayAbilitiesMenu();
 		mode = ActionMode.ChooseAbility;
-		Debug.Log($"ActionMode = {mode}");
+		//Debug.Log($"ActionMode = {mode}");
 	}
 
 	private void OnAbilitySelected(UnitAbility ability) 
@@ -231,7 +233,7 @@ public class PlayerTurnController : MonoBehaviour
 		selectedAbility = ability;
 		mode = ActionMode.ChooseAttackTarget;
 		combatMenu.HideMenu();
-		moveOverlay.FindPath(unitCell, ability.minRange, ability.maxRange, occupancy.OccupiedCells, true);	
+		moveOverlay.FindPath(unitCell, ability.minRange, ability.maxRange, occupancy.OccupiedCells, ability);	
 	}
 	
 	private void OnWaitPressed() {

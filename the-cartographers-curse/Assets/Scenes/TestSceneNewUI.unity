@@ -425,6 +425,76 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1734953415}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &185939832
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 468858433}
+    m_Modifications:
+    - target: {fileID: 1962473251230630752, guid: ead3372d311ce4a70ae1716524a7dc39, type: 3}
+      propertyPath: hp
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1962473251230630752, guid: ead3372d311ce4a70ae1716524a7dc39, type: 3}
+      propertyPath: groundMap
+      value: 
+      objectReference: {fileID: 1255547518}
+    - target: {fileID: 2324060084608855187, guid: ead3372d311ce4a70ae1716524a7dc39, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -8.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2324060084608855187, guid: ead3372d311ce4a70ae1716524a7dc39, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -3.99
+      objectReference: {fileID: 0}
+    - target: {fileID: 2324060084608855187, guid: ead3372d311ce4a70ae1716524a7dc39, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.0067100003
+      objectReference: {fileID: 0}
+    - target: {fileID: 2324060084608855187, guid: ead3372d311ce4a70ae1716524a7dc39, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2324060084608855187, guid: ead3372d311ce4a70ae1716524a7dc39, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2324060084608855187, guid: ead3372d311ce4a70ae1716524a7dc39, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2324060084608855187, guid: ead3372d311ce4a70ae1716524a7dc39, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2324060084608855187, guid: ead3372d311ce4a70ae1716524a7dc39, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2324060084608855187, guid: ead3372d311ce4a70ae1716524a7dc39, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2324060084608855187, guid: ead3372d311ce4a70ae1716524a7dc39, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3047346040511755791, guid: ead3372d311ce4a70ae1716524a7dc39, type: 3}
+      propertyPath: m_Name
+      value: Teammate
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ead3372d311ce4a70ae1716524a7dc39, type: 3}
+--- !u!4 &314929632 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2324060084608855187, guid: ead3372d311ce4a70ae1716524a7dc39, type: 3}
+  m_PrefabInstance: {fileID: 185939832}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &322665172
 GameObject:
   m_ObjectHideFlags: 0
@@ -503,6 +573,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 134855637}
+  - {fileID: 314929632}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &538411740
@@ -3948,7 +4019,8 @@ MonoBehaviour:
   wallMap: {fileID: 1627573924}
   overlayMap: {fileID: 845330212}
   moveOverlayTile: {fileID: 11400000, guid: 88cbb9dd17896a4d68765e37a7c32ff2, type: 2}
-  abilityOverlayTile: {fileID: 11400000, guid: 6ff24fa12672f4f16a9c9e574f8f98ce, type: 2}
+  attackOverlayTile: {fileID: 11400000, guid: 5559465528bb744b383e173480ff7cd7, type: 2}
+  healOverlayTile: {fileID: 11400000, guid: be189cd6c4fc143dca8a42bcc12e4df4, type: 2}
 --- !u!1 &1255547515
 GameObject:
   m_ObjectHideFlags: 0
@@ -6857,6 +6929,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 468858433}
     m_Modifications:
+    - target: {fileID: 1962473251230630752, guid: 07b1288eb5a5437c68327cfdeb553f84, type: 3}
+      propertyPath: hp
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 1962473251230630752, guid: 07b1288eb5a5437c68327cfdeb553f84, type: 3}
       propertyPath: groundMap
       value: 

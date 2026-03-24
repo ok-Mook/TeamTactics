@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Combat;
@@ -119,7 +120,24 @@ public class GridActionResolver : MonoBehaviour
 			}
         }
 
-        Debug.Log("Tile occupied by friendly or non-unit");
+        if (defender != null && defender.Team == attacker.Team && defender.IsAlive)
+        {
+	        if (ability.IsHeal)
+	        {
+		        if (defender.HealDamage(ability.damage))
+		        {
+			        attacker.hasActed = true;
+			        return true;
+		        }
+		        Debug.Log("Heal failed...");
+		        return false;
+	        }
+	        
+	        Debug.Log("Ability is not a buff / healing spell...");
+	        return false;
+	        
+        }
+        Debug.Log("Tile occupied non-unit");
         return false;
     }
 }

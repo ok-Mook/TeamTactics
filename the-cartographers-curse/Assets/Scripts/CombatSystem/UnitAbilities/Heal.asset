@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UnitAbility
   icon: {fileID: 2800000, guid: ad7bcc722b5ea46ad988e02bf938a9d0, type: 3}
   abilityName: Heal
-  damage: 0
+  damage: 3
   type: 3
   isMelee: 0
-  isHeal: 0
-  isRanged: 0
+  IsHeal: 1
+  isRanged: 1
   requiresLineOfSight: 0
   minRange: 0
-  maxRange: 0
+  maxRange: 5
