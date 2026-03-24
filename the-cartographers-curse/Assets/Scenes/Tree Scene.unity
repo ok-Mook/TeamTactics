@@ -204,12 +204,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 36779573}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -1.25034, y: -0.23901, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1734953415}
+  m_Children:
+  - {fileID: 610834632}
+  m_Father: {fileID: 1108748514}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &52579688
 GameObject:
@@ -733,11 +734,11 @@ Transform:
   m_GameObject: {fileID: 610834630}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.11404, y: -1.22711, z: -0.10284}
+  m_LocalPosition: {x: -0.42710996, y: -1.35334, z: -0.10284}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 36779575}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &651539207
 GameObject:
@@ -768,8 +769,8 @@ MonoBehaviour:
   m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
-  m_PanelSettings: {fileID: 11400000, guid: 03f366ce62e25456f835c5a362565434, type: 2}
-  m_ParentUI: {fileID: 0}
+  m_PanelSettings: {fileID: 11400000, guid: 024fdfc56bcfdd023aef13d75ec110a6, type: 2}
+  m_ParentUI: {fileID: 1088769113}
   sourceAsset: {fileID: 9197481963319205126, guid: 9cff2be7d604cba469956eadcbfc8463, type: 3}
   m_SortingOrder: -1
   m_Position: 0
@@ -788,11 +789,11 @@ Transform:
   m_GameObject: {fileID: 651539207}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.11404, y: -1.22711, z: -0.10284}
+  m_LocalPosition: {x: -1.67745, y: -1.59235, z: -0.10284}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1088769112}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &675810303
 GameObject:
@@ -1183,7 +1184,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 651539209}
   m_Father: {fileID: 1108748514}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1088769113
@@ -1295,6 +1297,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 36779575}
   - {fileID: 1088769112}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -3655,7 +3658,6 @@ Transform:
   - {fileID: 1612174432}
   - {fileID: 178169226}
   - {fileID: 1625511388}
-  - {fileID: 36779575}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1734953416

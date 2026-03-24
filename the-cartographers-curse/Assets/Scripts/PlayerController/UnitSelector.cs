@@ -3,8 +3,8 @@ using UnityEngine;
 public class UnitSelector : MonoBehaviour
 {
     [SerializeField] private LayerMask selectableMask;
-
-    public Unit TrySelectPlayerUnit(Vector3 worldClick)
+    
+    public Unit TrySelectUnit(Vector3 worldClick)
     {
         var hit = Physics2D.OverlapPoint((Vector2)worldClick, selectableMask);
         if (!hit) return null;
