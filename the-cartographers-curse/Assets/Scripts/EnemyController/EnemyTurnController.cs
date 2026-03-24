@@ -18,7 +18,7 @@ public class EnemyTurnController : MonoBehaviour
     {
         foreach(Transform enemy in enemyList.transform)
         {
-            Debug.Log("Enemy Name: " + enemy.name);
+            //Debug.Log("Enemy Name: " + enemy.name);
         }
     }
 
@@ -40,7 +40,7 @@ public class EnemyTurnController : MonoBehaviour
             {
                 // Draw UI Elements
                 Debug.Log(enemy.name + " pos: " + groundMap.WorldToCell(enemy.position));
-                moveOverlay.FindPath(groundMap.WorldToCell(enemy.position), enemy.GetComponent<Unit>().agi, enemy.GetComponent<Unit>().agi, occupancy.OccupiedCells, false);
+                moveOverlay.FindPath(groundMap.WorldToCell(enemy.position), 0, enemy.GetComponent<Unit>().agi, occupancy.OccupiedCells, null);
                 healthUI.SetEnemyHP(enemy.GetComponent<Unit>());
 
                 // Calculate movement position

@@ -66,24 +66,30 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
         hp = MaxHP;
     }
 
-    public void TakeDamage(int amount, DamageType type)
+    public bool TakeDamage(int amount, DamageType type)
     {
-        if (!IsAlive) return;
-        if (amount <= 0) return;
+        if (!IsAlive) return false;
+        if (amount <= 0) return false;
 
         hp = Mathf.Max(0, hp - amount);
         Debug.Log($"{name} took {amount} damage of type {type}. HP now {hp}/{MaxHP}");
 
         if (hp == 0) Die();
+        return true;
     }
 
-	public void HealDamage(int amount) {
-		if (!IsAlive) return;
-		if (amount <= 0) return;
-
-		hp = hp + amount;
+	public bool HealDamage(int amount) {
+		if (!IsAlive) return false;
+		if (amount <= 0) return false;
+        if (hp == MaxHP)
+        {
+            Debug.Log("Unit is already at full health...");
+            return false;
+        }
+		hp = Mathf.Clamp(hp + amount,  0, MaxHP);
 		Debug.Log($"{name} healed {amount}. HP now {hp}/{MaxHP}");
-	}
+        return true;
+    }
 
     private void Die()
     {
@@ -107,7 +113,7 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
         Vector3 pos = groundMap.GetCellCenterWorld(cell);
         pos.z = transform.position.z;
         transform.position = pos;
-        Debug.Log($"{name} moved to {pos}");
+        //Debug.Log($"{name} moved to {pos}");
     }
     
     public void AddAbility(UnitAbility ability)

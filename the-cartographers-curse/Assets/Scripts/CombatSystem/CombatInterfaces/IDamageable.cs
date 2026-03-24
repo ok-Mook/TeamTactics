@@ -10,8 +10,8 @@ namespace Combat {
     	int CurrentHP { get; }
 		bool IsAlive { get; }
 
-    	void TakeDamage(int amount, DamageType type);
-		void HealDamage(int amount);
+    	bool TakeDamage(int amount, DamageType type);
+		bool HealDamage(int amount);
 	}
 
 }
