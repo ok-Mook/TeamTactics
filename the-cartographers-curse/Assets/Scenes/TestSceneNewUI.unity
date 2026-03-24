@@ -357,7 +357,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &90248794
 Transform:
   m_ObjectHideFlags: 0
@@ -7094,6 +7094,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7a2216e61a5626e5a3d801ae1ae1ac8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Staircase
+  needsKey: 0
 --- !u!1 &1612174431
 GameObject:
   m_ObjectHideFlags: 0

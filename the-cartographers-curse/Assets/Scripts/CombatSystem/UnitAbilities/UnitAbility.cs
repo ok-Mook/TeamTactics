@@ -26,9 +26,7 @@ public class UnitAbility : ScriptableObject
 
     public bool HasLineOfSight(Vector3Int from, Vector3Int to)
     {
-        
         return true;
-        return false;
     }
     
     // Add other prefabs later -- sfx, vfx, etc. 
