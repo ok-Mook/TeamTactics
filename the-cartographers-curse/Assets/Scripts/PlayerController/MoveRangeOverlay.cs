@@ -29,6 +29,7 @@ public class MoveRangeOverlay : MonoBehaviour
         HideTiles();
         inRange.Clear();
         moveCells.Clear();
+        inRangeUnits.Clear();
 
         Queue<Vector3Int> queue = new();
         Dictionary<Vector3Int, int> dist = new();

@@ -1,5 +1,7 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -10,6 +12,7 @@ public class EnemyTurnController : MonoBehaviour
     [SerializeField] private GameObject enemyList;
     [SerializeField] private MoveRangeOverlay moveOverlay;
     [SerializeField] private GridOccupancy occupancy;
+    [SerializeField] private GridActionResolver actionResolver;
     [SerializeField] private Tilemap groundMap;
     [SerializeField] private HealthUIController healthUI;
     private Coroutine enemyRoutine;
@@ -44,19 +47,62 @@ public class EnemyTurnController : MonoBehaviour
                 moveOverlay.FindPath(groundMap.WorldToCell(enemy.position), 0, enemy.GetComponent<Unit>().agi, occupancy.OccupiedCells, null);
                 healthUI.SetEnemyHP(enemy.GetComponent<Unit>());
 
+                bool playerInRange = false;
+                Vector3Int playerPos = new(0, 0, 0);
+                HashSet<Unit> playersInRange = new();
+
                 Debug.Log("Units in range of enemy: ");
                 foreach(var u in moveOverlay.inRangeUnits)
                 {
-                   Debug.Log(u.Team + ", " + u.gameObject.transform.position);
+                   Debug.Log(u.Team + ", " + groundMap.WorldToCell(u.gameObject.transform.position));
+                   // check for player
+                   if (u.IsAlive && u.Team == Team.Player)
+                    {
+                        // for simplicity's sake, we're just gonna use whatever player's here, I'll test this with multiple later
+                        playerInRange = true;
+                        playersInRange.Add(u);
+                        // playerPos = groundMap.WorldToCell(u.gameObject.transform.position);
+                    }
                 }
 
-                // Calculate movement position
-                yield return _waitForSeconds1;
-                int randomPos = Random.Range(0, moveOverlay.MoveCells.Count);
+                // If no player in range, then enemy moves to a random position
+                // If player in range, things get a little scary
+                if(!playerInRange)
+                {
+                    // Calculate movement position
+                    yield return _waitForSeconds1;
+                    int randomPos = Random.Range(0, moveOverlay.MoveCells.Count);
 
-                // Move to it and refresh occupancy
-                Debug.Log("New Position: " + moveOverlay.MoveCells.ElementAt(randomPos));
-                enemy.GetComponent<Unit>().MoveTo(moveOverlay.MoveCells.ElementAt(randomPos));
+                    // Move to it and refresh occupancy
+                    Debug.Log("New Position: " + moveOverlay.MoveCells.ElementAt(randomPos));
+                    enemy.GetComponent<Unit>().MoveTo(moveOverlay.MoveCells.ElementAt(randomPos));   
+                } else
+                {
+                    // find the unit with the lowest health in the enemy range, and target them
+                    int lowestHealth = int.MaxValue;
+                    Unit lowestHealthUnit = null;
+                    foreach(var u in playersInRange)
+                    {
+                        if(u.CurrentHP < lowestHealth)
+                        {
+                            lowestHealthUnit = u;
+                            lowestHealth = u.CurrentHP;
+                        }
+                    }
+                    
+                    // Calculate movement position
+                    playerPos = groundMap.WorldToCell(lowestHealthUnit.gameObject.transform.position);
+                    yield return _waitForSeconds1;
+                    Vector3Int posModifier = new(0, 1, 0);
+                    var newPos = playerPos + posModifier;
+                    Debug.Log("New Position: " + newPos);
+                    enemy.GetComponent<Unit>().MoveTo(newPos);
+
+                    // Attack logic (uhhhh probably will work I think I hope)
+                    actionResolver.TryAttack(enemy.GetComponent<Unit>(), enemy.GetComponent<Unit>().Abilities[0], playerPos);
+                }
+
+
                 occupancy.Rebuild();
 
                 // Wait and hide UI

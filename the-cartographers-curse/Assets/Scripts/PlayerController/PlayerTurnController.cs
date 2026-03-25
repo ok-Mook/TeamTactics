@@ -4,6 +4,8 @@ using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 using UnityEngine.Tilemaps;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+using Unity.VisualScripting;
 
 // Manages input & State machine - Decides action - Updates UI
 public class PlayerTurnController : MonoBehaviour
@@ -52,12 +54,27 @@ public class PlayerTurnController : MonoBehaviour
 		// check if inventory open
 		if (InventoryToggleUI.IsInventoryOpen) return;
 
+		// The "are you dead" check
+		bool allDead = true;
+		foreach(Transform t in playerList.transform)
+		{
+			var u = t.GetComponent<Unit>();
+			if(u.IsAlive)
+			{
+				allDead = false;
+			}
+		}
+		if (allDead)
+		{
+			SceneManager.LoadScene("TestGameOver");
+		}
+
 		// Done Turn Check
 		bool allDone = true;
 		foreach(Transform t in playerList.transform)
 		{
 			var u = t.GetComponent<Unit>();
-			if (!u.hasMoved || !u.hasActed)
+			if (u.IsAlive && (!u.hasMoved || !u.hasActed))
 			{
 				allDone = false;
 				break;
