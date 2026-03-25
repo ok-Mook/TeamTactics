@@ -74,7 +74,7 @@ public class PlayerTurnController : MonoBehaviour
 		foreach(Transform t in playerList.transform)
 		{
 			var u = t.GetComponent<Unit>();
-			if (!u.hasMoved || !u.hasActed)
+			if (u.IsAlive && (!u.hasMoved || !u.hasActed))
 			{
 				allDone = false;
 				break;
