@@ -10,11 +10,13 @@ public class MoveRangeOverlay : MonoBehaviour
     [SerializeField] private Tile moveOverlayTile;
     [SerializeField] private Tile attackOverlayTile;
     [SerializeField] private Tile healOverlayTile;
+    [SerializeField] private GridOccupancy occupancy;
     private Tile overlayTile;
     
 
     private readonly HashSet<Vector3Int> inRange = new();
     private readonly HashSet<Vector3Int> moveCells = new();
+    public readonly HashSet<Unit> inRangeUnits = new();
 
     public bool IsInRange(Vector3Int cell) => inRange.Contains(cell);
     public bool IsMoveCell(Vector3Int cell) => moveCells.Contains(cell);
@@ -74,8 +76,13 @@ public class MoveRangeOverlay : MonoBehaviour
                 }
 
                 // Can't path through occupied tiles [except starting cell]
-                if (occupiedCells.Contains(cell) && cell != startCell) continue;
-                moveCells.Add(cell);
+                if (occupiedCells.Contains(cell) && cell != startCell)
+                {
+                    occupancy.TryGetUnitAtCell(cell, out Unit curUnit);
+                    inRangeUnits.Add(curUnit);
+                    continue;
+                }
+                moveCells.Add(cell);   
                 
                 if (newDist < maxRange)
                 {
