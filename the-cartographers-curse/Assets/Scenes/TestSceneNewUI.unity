@@ -10641,6 +10641,7 @@ MonoBehaviour:
   enemyList: {fileID: 90248793}
   moveOverlay: {fileID: 1233919192}
   occupancy: {fileID: 719424376}
+  actionResolver: {fileID: 52579690}
   groundMap: {fileID: 1255547518}
   healthUI: {fileID: 886533833}
 --- !u!114 &1734953418
