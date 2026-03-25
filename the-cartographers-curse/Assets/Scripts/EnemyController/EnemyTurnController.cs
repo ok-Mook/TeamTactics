@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using UnityEngine;
@@ -48,17 +49,19 @@ public class EnemyTurnController : MonoBehaviour
 
                 bool playerInRange = false;
                 Vector3Int playerPos = new(0, 0, 0);
+                HashSet<Unit> playersInRange = new();
 
                 Debug.Log("Units in range of enemy: ");
                 foreach(var u in moveOverlay.inRangeUnits)
                 {
                    Debug.Log(u.Team + ", " + groundMap.WorldToCell(u.gameObject.transform.position));
                    // check for player
-                   if (u.Team == Team.Player)
+                   if (u.IsAlive && u.Team == Team.Player)
                     {
                         // for simplicity's sake, we're just gonna use whatever player's here, I'll test this with multiple later
                         playerInRange = true;
-                        playerPos = groundMap.WorldToCell(u.gameObject.transform.position);
+                        playersInRange.Add(u);
+                        // playerPos = groundMap.WorldToCell(u.gameObject.transform.position);
                     }
                 }
 
@@ -75,7 +78,20 @@ public class EnemyTurnController : MonoBehaviour
                     enemy.GetComponent<Unit>().MoveTo(moveOverlay.MoveCells.ElementAt(randomPos));   
                 } else
                 {
+                    // find the unit with the lowest health in the enemy range, and target them
+                    int lowestHealth = int.MaxValue;
+                    Unit lowestHealthUnit = null;
+                    foreach(var u in playersInRange)
+                    {
+                        if(u.CurrentHP < lowestHealth)
+                        {
+                            lowestHealthUnit = u;
+                            lowestHealth = u.CurrentHP;
+                        }
+                    }
+                    
                     // Calculate movement position
+                    playerPos = groundMap.WorldToCell(lowestHealthUnit.gameObject.transform.position);
                     yield return _waitForSeconds1;
                     Vector3Int posModifier = new(0, 1, 0);
                     var newPos = playerPos + posModifier;
