@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Linq;
+using System.Numerics;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -44,19 +45,44 @@ public class EnemyTurnController : MonoBehaviour
                 moveOverlay.FindPath(groundMap.WorldToCell(enemy.position), 0, enemy.GetComponent<Unit>().agi, occupancy.OccupiedCells, null);
                 healthUI.SetEnemyHP(enemy.GetComponent<Unit>());
 
+                bool playerInRange = false;
+                Vector3Int playerPos = new(0, 0, 0);
+
                 Debug.Log("Units in range of enemy: ");
                 foreach(var u in moveOverlay.inRangeUnits)
                 {
-                   Debug.Log(u.Team + ", " + u.gameObject.transform.position);
+                   Debug.Log(u.Team + ", " + groundMap.WorldToCell(u.gameObject.transform.position));
+                   // check for player
+                   if (u.Team == Team.Player)
+                    {
+                        // for simplicity's sake, we're just gonna use whatever player's here, I'll test this with multiple later
+                        playerInRange = true;
+                        playerPos = groundMap.WorldToCell(u.gameObject.transform.position);
+                    }
                 }
 
-                // Calculate movement position
-                yield return _waitForSeconds1;
-                int randomPos = Random.Range(0, moveOverlay.MoveCells.Count);
+                // If no player in range, then enemy moves to a random position
+                // If player in range, things get a little scary
+                if(!playerInRange)
+                {
+                    // Calculate movement position
+                    yield return _waitForSeconds1;
+                    int randomPos = Random.Range(0, moveOverlay.MoveCells.Count);
 
-                // Move to it and refresh occupancy
-                Debug.Log("New Position: " + moveOverlay.MoveCells.ElementAt(randomPos));
-                enemy.GetComponent<Unit>().MoveTo(moveOverlay.MoveCells.ElementAt(randomPos));
+                    // Move to it and refresh occupancy
+                    Debug.Log("New Position: " + moveOverlay.MoveCells.ElementAt(randomPos));
+                    enemy.GetComponent<Unit>().MoveTo(moveOverlay.MoveCells.ElementAt(randomPos));   
+                } else
+                {
+                    // Calculate movement position
+                    yield return _waitForSeconds1;
+                    Vector3Int posModifier = new(0, 1, 0);
+                    var newPos = playerPos + posModifier;
+                    Debug.Log("New Position: " + newPos);
+                    enemy.GetComponent<Unit>().MoveTo(newPos);
+                }
+
+
                 occupancy.Rebuild();
 
                 // Wait and hide UI

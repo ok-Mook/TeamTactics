@@ -5572,6 +5572,7 @@ MonoBehaviour:
   moveOverlayTile: {fileID: 11400000, guid: 88cbb9dd17896a4d68765e37a7c32ff2, type: 2}
   attackOverlayTile: {fileID: 11400000, guid: 5559465528bb744b383e173480ff7cd7, type: 2}
   healOverlayTile: {fileID: 11400000, guid: be189cd6c4fc143dca8a42bcc12e4df4, type: 2}
+  occupancy: {fileID: 719424376}
 --- !u!1 &1255547515
 GameObject:
   m_ObjectHideFlags: 0
