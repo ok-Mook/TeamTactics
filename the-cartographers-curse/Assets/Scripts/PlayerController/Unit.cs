@@ -23,6 +23,7 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
     [Header("Growth Rates")]
     [Range(0, 100)]public int strGrowth = 0;
     [Range(0, 100)]public int endGrowth = 0;
+    [Range(0, 100)]public int intGrowth = 0;
     [Range(0, 100)]public int agiGrowth = 0;
     [Range(0, 100)]public int dexGrowth = 0;
 
@@ -253,9 +254,10 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
         maxExp += 100;
 
         // Calculate stat gains
-        if(Random.Range(0, 100) <= strGrowth) str++; // str
-        if(Random.Range(0, 100) <= endGrowth) end++; // end
-        if(Random.Range(0, 100) <= agiGrowth) agi++; // agi
-        if(Random.Range(0, 100) <= dexGrowth) dex++; // dex
+        if(UnityEngine.Random.Range(0, 100) <= strGrowth) STR++; // str
+        if(UnityEngine.Random.Range(0, 100) <= endGrowth) END++; // end
+        if(UnityEngine.Random.Range(0, 100) <= intGrowth) INT++; // int
+        if(UnityEngine.Random.Range(0, 100) <= agiGrowth) AGI++; // agi
+        if(UnityEngine.Random.Range(0, 100) <= dexGrowth) DEX++; // dex
     }
 }
