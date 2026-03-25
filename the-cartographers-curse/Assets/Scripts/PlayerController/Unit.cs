@@ -87,6 +87,11 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
         mana = MaxMana;
     }
 
+    public void AssignGroundMap()
+    {
+        groundMap = GameObject.Find("Tilemap").GetComponent<Tilemap>();
+    }
+
     public float GetResistanceMultiplier(DamageType damageType)
     {
         switch (type)
