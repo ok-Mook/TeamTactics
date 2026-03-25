@@ -74,6 +74,7 @@ public class MoveRangeOverlay : MonoBehaviour
                 {
                     inRange.Add(cell); // Include Enemies
                     overlayMap.SetTile(cell, overlayTile);
+                    moveCells.Add(cell);  
                 }
 
                 // Can't path through occupied tiles [except starting cell]
@@ -83,7 +84,8 @@ public class MoveRangeOverlay : MonoBehaviour
                     inRangeUnits.Add(curUnit);
                     continue;
                 }
-                moveCells.Add(cell);   
+                
+                 
                 
                 if (newDist < maxRange)
                 {
