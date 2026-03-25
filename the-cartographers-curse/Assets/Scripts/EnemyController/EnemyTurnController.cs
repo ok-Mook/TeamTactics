@@ -11,6 +11,7 @@ public class EnemyTurnController : MonoBehaviour
     [SerializeField] private GameObject enemyList;
     [SerializeField] private MoveRangeOverlay moveOverlay;
     [SerializeField] private GridOccupancy occupancy;
+    [SerializeField] private GridActionResolver actionResolver;
     [SerializeField] private Tilemap groundMap;
     [SerializeField] private HealthUIController healthUI;
     private Coroutine enemyRoutine;
@@ -80,6 +81,9 @@ public class EnemyTurnController : MonoBehaviour
                     var newPos = playerPos + posModifier;
                     Debug.Log("New Position: " + newPos);
                     enemy.GetComponent<Unit>().MoveTo(newPos);
+
+                    // Attack logic (uhhhh probably will work I think I hope)
+                    actionResolver.TryAttack(enemy.GetComponent<Unit>(), enemy.GetComponent<Unit>().Abilities[0], playerPos);
                 }
 
 
