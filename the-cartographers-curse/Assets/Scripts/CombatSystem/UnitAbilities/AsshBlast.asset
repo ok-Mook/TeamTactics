@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UnitAbility
   icon: {fileID: 2800000, guid: ad7bcc722b5ea46ad988e02bf938a9d0, type: 3}
   abilityName: Blast
-  damage: 2
+  damage: 3
   manaCost: 0
   type: 3
   isMelee: 0
