@@ -245,4 +245,17 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
     {
         abilities.Remove(ability);
     }
+
+    public void LevelUp()
+    {
+        level += 1;
+        currExp = 0;
+        maxExp += 100;
+
+        // Calculate stat gains
+        if(Random.Range(0, 100) <= strGrowth) str++; // str
+        if(Random.Range(0, 100) <= endGrowth) end++; // end
+        if(Random.Range(0, 100) <= agiGrowth) agi++; // agi
+        if(Random.Range(0, 100) <= dexGrowth) dex++; // dex
+    }
 }
