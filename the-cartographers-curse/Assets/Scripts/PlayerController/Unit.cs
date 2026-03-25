@@ -19,8 +19,21 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
     [Min(1)] public int AGI = 1;
     [Min(1)] public int DEX = 1;
     
-    
-    // Ability Data
+    // Growth Rates
+    [Header("Growth Rates")]
+    [Range(0, 100)]public int strGrowth = 0;
+    [Range(0, 100)]public int endGrowth = 0;
+    [Range(0, 100)]public int agiGrowth = 0;
+    [Range(0, 100)]public int dexGrowth = 0;
+
+    // Leveling stuff
+    [Header("Level Stats")]
+    [Min(1)] public int level = 1;
+    public int maxExp = 100;
+    public int currExp = 0;
+    public int expYield = 0;
+
+    // Attack Data
     [SerializeField] private List<UnitAbility> abilities = new();
     public IReadOnlyList<UnitAbility> Abilities => abilities;
     public UnitAbility DefaultAbility => (abilities != null && abilities.Count > 0) ? abilities[0] : null;
