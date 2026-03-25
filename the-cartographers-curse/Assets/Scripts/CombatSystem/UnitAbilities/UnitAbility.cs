@@ -7,13 +7,14 @@ public class UnitAbility : ScriptableObject
     public Texture2D icon;
     public string abilityName;
     public int damage;
+    public int manaCost;
     public DamageType type;
     public bool isMelee;
     public bool IsHeal;
     
     // Ranged Attacks
     public bool isRanged;
-    public bool requiresLineOfSight; // Cant shoot through walls or units
+    public bool requiresLineOfSight; // Cant shoot through walls or units (Projectiles)
     public int minRange; // i.e. Bows cant shoot adjacent
     public int maxRange;
     
@@ -24,6 +25,7 @@ public class UnitAbility : ScriptableObject
         return dist >= minRange && dist <= maxRange;
     }
 
+    // TODO
     public bool HasLineOfSight(Vector3Int from, Vector3Int to)
     {
         return true;

@@ -35,6 +35,7 @@ public class PlayerTurnController : MonoBehaviour
 	private void Awake()
 	{
 		interact = InputSystem.actions.FindAction("Interact");
+		playerList = GameObject.Find("PlayerList");
 	}
 
 	private void Start()
