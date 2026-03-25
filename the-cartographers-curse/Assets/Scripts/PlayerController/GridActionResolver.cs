@@ -1,60 +1,87 @@
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Combat;
 using UnityEngine.SceneManagement;
 
+
+// Validates and performs actions
 public class GridActionResolver : MonoBehaviour
 {
+	private Vector3Int[] neighbors =
+	{
+		new Vector3Int(1, 0, 0), new Vector3Int(-1, 0, 0), new Vector3Int(0, 1, 0),
+		new Vector3Int(0, -1, 0), new Vector3Int(1, 1, 0), new Vector3Int(-1, 1, 0),
+		new Vector3Int(1, -1, 0), new Vector3Int(-1, -1, 0)
+	};
+	
     [SerializeField] private Tilemap tilemap;
     [SerializeField] private LayerMask unitLayerMask;
-	[SerializeField] private DamageType damageType;
 	[SerializeField] private CombatSystem Combat;
 
     // implement this a bit more professionally later
     private bool keyCollected = false;
 
-    public bool TryResolveMoveOrAttack(GameObject selectedObj, Vector3Int targetCell, MoveRangeOverlay moveOverlay)
+
+	// TODO : Should be able to Move AND Attack
+
+	public bool TryMove(Unit unit, Vector3Int targetCell, MoveRangeOverlay moveOverlay) {
+		
+		if (unit == null) return false;
+		
+		Vector3 targetCenter = tilemap.GetCellCenterWorld(targetCell);
+		targetCenter.z = unit.transform.position.z;
+		Collider2D hit = Physics2D.OverlapPoint((Vector2)targetCenter, unitLayerMask);
+		
+		// Tile is out of range
+		if (!moveOverlay.IsInRange(targetCell))
+		{
+			Debug.Log("Tile Out Of Range");
+			return false;
+		}
+		
+		// Empty tile -> move
+		if (hit == null)
+		{
+			unit.MoveTo(targetCell);
+			unit.hasMoved = true;
+			return true;
+		}
+
+		// Tile contains key
+		if (hit.GetComponent<Key>())
+		{
+			Debug.Log("Key found!");
+			keyCollected = true;
+			Key key = hit.GetComponent<Key>();
+			key.collect();
+			unit.MoveTo(targetCell);
+			unit.hasMoved = true;
+			return true;
+		}
+		
+		// Is it a staircase? We must find out
+		if (hit.GetComponent<Staircase>())
+		{
+			if (keyCollected || !hit.GetComponent<Staircase>().needsKey)
+			{
+				SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+				
+			}
+			return true;
+		}
+
+		Debug.Log("Failed to move");
+		return false;
+	}
+	
+    public bool TryAttack(Unit unit, UnitAbility ability, Vector3Int targetCell)
     {
-        if (selectedObj == null) return false;
-
-        var mover = selectedObj.GetComponent<IMovable>();
-        if (mover == null) return false;
-        if (!mover.CanMove) return false;
-
-        Unit attacker = selectedObj.GetComponent<Unit>();
-        if (attacker == null) return false;
-
-        Vector3 targetCenter = tilemap.GetCellCenterWorld(targetCell);
-        targetCenter.z = selectedObj.transform.position.z;
-
-        Collider2D hit = Physics2D.OverlapPoint((Vector2)targetCenter, unitLayerMask);
-
-        // Empty tile -> move
-        if (hit == null || hit.gameObject == selectedObj)
-        {
-            mover.MoveTo(targetCell);
-            return true;
-        }
-
-        if (hit.GetComponent<Key>())
-        {
-            Debug.Log("Key found!");
-            keyCollected = true;
-            Key key = hit.GetComponent<Key>();
-            key.collect();
-            mover.MoveTo(targetCell);
-            return true;
-        }
-        // Is it a staircase? We must find out
-        if (hit.GetComponent<Staircase>())
-        {
-            if (keyCollected)
-            {
-                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);   
-            }
-        }
-
-        // Occupied -> attack if enemy unit
+	    Unit attacker = unit;
+	    Vector3 targetCenter = tilemap.GetCellCenterWorld(targetCell);
+	    targetCenter.z = unit.transform.position.z;
+	    Collider2D hit = Physics2D.OverlapPoint((Vector2)targetCenter, unitLayerMask);
+	    if (hit == null) return false;
         Unit defender = hit.GetComponent<Unit>();
 
 		if (defender == null) {
@@ -63,7 +90,8 @@ public class GridActionResolver : MonoBehaviour
 		}
 		
         if (!defender.IsAlive) { // If Defender dead -> can move
-			mover.MoveTo(targetCell); 
+	        Debug.Log("Stop! They're already dead!");
+			// mover.MoveTo(targetCell); 
 			return true;
 		}
         
@@ -71,47 +99,71 @@ public class GridActionResolver : MonoBehaviour
         {
             Vector3Int attackerCell = tilemap.WorldToCell(attacker.transform.position);
             Vector3Int defenderCell = tilemap.WorldToCell(defender.transform.position);
-			AttackData attack = attacker.DefaultAttack;
 			
-			// Ranged Attack
-			if (attack.isRanged) {
-				if (attack.InRange(attackerCell, defenderCell, attack.maxRange))
-				{
-					Combat.Resolve(attacker, defender, attack);
-					Debug.Log($"Attacker attacked from {attackerCell} to {defenderCell} and did {attack.attackDamage} damage.");
-					return true;
-				}
-				else
-				{
-					Debug.Log("Attacker is not in attack range.");
-					return false;
-				}
+			if (ability == null)
+			{
+				Debug.LogWarning($"{attacker.name} has no attacks assigned.");
+				return false;
 			}
-
-			// Melee Attack
-            Vector3Int delta = defenderCell - attackerCell;
-            Vector3Int stepDir;
-
-            if (Mathf.Abs(delta.x) > Mathf.Abs(delta.y))
-                stepDir = new Vector3Int((int)Mathf.Sign(delta.x), 0, 0);
-            else
-                stepDir = new Vector3Int(0, (int)Mathf.Sign(delta.y), 0);
-
-            Vector3Int stopCell = defenderCell - stepDir;
-
-            if (!moveOverlay.IsMoveCell(stopCell))
-            {
-                Debug.Log("No reachable adjacent tile to attack from.");
-                return false;
-            }
-
-            mover.MoveTo(stopCell);
-            
-            Combat.Resolve(attacker, defender, attack); // Default for now
-            return true;
+			
+			if (ability.InRange(attackerCell, defenderCell, ability.maxRange))
+			{
+				Combat.Resolve(attacker, defender, ability);
+				Debug.Log($"Attacker attacked from {attackerCell} to {defenderCell} and did {ability.damage} damage.");
+				attacker.hasActed = true;
+				return true;
+			}
+			else
+			{
+				Debug.Log("Attacker is not in attack range.");
+				return false;
+			}
         }
 
-        Debug.Log("Tile occupied by friendly or non-unit");
+        if (defender != null && defender.Team == attacker.Team && defender.IsAlive)
+        {
+	        if (ability.IsHeal)
+	        {
+		        if (defender.HealDamage(ability.damage))
+		        {
+			        attacker.hasActed = true;
+			        return true;
+		        }
+		        Debug.Log("Heal failed...");
+		        return false;
+	        }
+	        
+	        Debug.Log("Ability is not a buff / healing spell...");
+	        return false;
+	        
+        }
+        Debug.Log("Tile occupied non-unit");
         return false;
     }
 }
+
+/* Melee Move Logic -- Shelved for now as moving first takes precedence. 
+Vector3Int? bestStop = null;
+int bestDist = int.MaxValue;
+
+foreach (var d in neighbors)
+{
+	var candidate = defenderCell + d;
+	if (!moveOverlay.IsMoveCell(candidate)) continue;
+
+	int dist = Mathf.Abs(candidate.x - attackerCell.x) + Mathf.Abs(candidate.y - attackerCell.y);
+	if (dist < bestDist)
+	{
+		bestDist = dist;
+		bestStop = candidate;
+	}
+}
+
+if (bestStop == null)
+{
+	Debug.Log("No reachable adjacent tile to attack from.");
+	return false;
+}
+
+mover.MoveTo(bestStop.Value);
+*/

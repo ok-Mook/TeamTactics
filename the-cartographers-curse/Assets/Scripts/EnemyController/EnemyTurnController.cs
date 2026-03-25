@@ -5,18 +5,20 @@ using UnityEngine.Tilemaps;
 
 public class EnemyTurnController : MonoBehaviour
 {
+    private static WaitForSeconds _waitForSeconds1 = new WaitForSeconds(1f);
     [SerializeField] private TurnController turnController;
     [SerializeField] private GameObject enemyList;
     [SerializeField] private MoveRangeOverlay moveOverlay;
     [SerializeField] private GridOccupancy occupancy;
     [SerializeField] private Tilemap groundMap;
+    [SerializeField] private HealthUIController healthUI;
     private Coroutine enemyRoutine;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         foreach(Transform enemy in enemyList.transform)
         {
-            Debug.Log("Enemy Name: " + enemy.name);
+            //Debug.Log("Enemy Name: " + enemy.name);
         }
     }
 
@@ -36,14 +38,23 @@ public class EnemyTurnController : MonoBehaviour
         {
             if(enemy.GetComponent<Unit>().IsAlive)
             {
+                // Draw UI Elements
                 Debug.Log(enemy.name + " pos: " + groundMap.WorldToCell(enemy.position));
-                moveOverlay.FindPath(groundMap.WorldToCell(enemy.position), enemy.GetComponent<Unit>().agi, occupancy.OccupiedCells);
-                yield return new WaitForSeconds(1f);
+                moveOverlay.FindPath(groundMap.WorldToCell(enemy.position), 0, enemy.GetComponent<Unit>().agi, occupancy.OccupiedCells, null);
+                healthUI.SetEnemyHP(enemy.GetComponent<Unit>());
+
+                // Calculate movement position
+                yield return _waitForSeconds1;
                 int randomPos = Random.Range(0, moveOverlay.MoveCells.Count);
+
+                // Move to it and refresh occupancy
                 Debug.Log("New Position: " + moveOverlay.MoveCells.ElementAt(randomPos));
                 enemy.GetComponent<Unit>().MoveTo(moveOverlay.MoveCells.ElementAt(randomPos));
                 occupancy.Rebuild();
-                yield return new WaitForSeconds(1f);   
+
+                // Wait and hide UI
+                yield return _waitForSeconds1;
+                healthUI.HideEnemyUI();   
             }
         }
         yield return new WaitForSeconds(1f);

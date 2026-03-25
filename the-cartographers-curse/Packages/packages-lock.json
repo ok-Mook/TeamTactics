@@ -160,13 +160,8 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.burst": {
-<<<<<<< HEAD
       "version": "1.8.27",
-      "depth": 2,
-=======
-      "version": "1.8.26",
       "depth": 1,
->>>>>>> origin/inventory-system
       "source": "registry",
       "dependencies": {
         "com.unity.mathematics": "1.2.1",

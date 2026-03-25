@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Combat;
+using System.Collections.Generic;
 
 public enum Team
 {
@@ -11,7 +12,6 @@ public enum Team
 
 public class Unit : MonoBehaviour, IMovable, IDamageable
 {
-    public bool hasMoved = false;
 
     // Base Stats
     [Header("Base Stats")]
@@ -21,13 +21,9 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
     [Min(1)] public int dex = 1;
     
     // Attack Data
-    [SerializeField] private AttackData[] attacks;
-    public AttackData[] Attacks => attacks;
-    public AttackData DefaultAttack => (attacks != null && attacks.Length > 0) ? attacks[0] : null;
-    // Damage Data
-    // [SerializeField] private DamageType damageType = DamageType.Melee; // Default to Melee for now
-    // public DamageType DamageType => damageType;
-    
+    [SerializeField] private List<UnitAbility> abilities = new();
+    public IReadOnlyList<UnitAbility> Abilities => abilities;
+    public UnitAbility DefaultAbility => (abilities != null && abilities.Count > 0) ? abilities[0] : null;
     
     [SerializeField] private Tilemap groundMap;
     [SerializeField] private Team team = Team.Player;
@@ -53,7 +49,9 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
     }
     public int Initiative => dex;
 
-    // TODO : Has moved this turn?
+	public bool hasMoved = false;
+	public bool hasActed = false;
+	public bool hasWaited = false;
     public bool CanMove => IsAlive;
 
     [Header("Death")]
@@ -68,15 +66,29 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
         hp = MaxHP;
     }
 
-    public void TakeDamage(int amount, DamageType type)
+    public bool TakeDamage(int amount, DamageType type)
     {
-        if (!IsAlive) return;
-        if (amount <= 0) return;
+        if (!IsAlive) return false;
+        if (amount <= 0) return false;
 
         hp = Mathf.Max(0, hp - amount);
         Debug.Log($"{name} took {amount} damage of type {type}. HP now {hp}/{MaxHP}");
 
         if (hp == 0) Die();
+        return true;
+    }
+
+	public bool HealDamage(int amount) {
+		if (!IsAlive) return false;
+		if (amount <= 0) return false;
+        if (hp == MaxHP)
+        {
+            Debug.Log("Unit is already at full health...");
+            return false;
+        }
+		hp = Mathf.Clamp(hp + amount,  0, MaxHP);
+		Debug.Log($"{name} healed {amount}. HP now {hp}/{MaxHP}");
+        return true;
     }
 
     private void Die()
@@ -101,6 +113,17 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
         Vector3 pos = groundMap.GetCellCenterWorld(cell);
         pos.z = transform.position.z;
         transform.position = pos;
-        Debug.Log($"{name} moved to {pos}");
+        //Debug.Log($"{name} moved to {pos}");
+    }
+    
+    public void AddAbility(UnitAbility ability)
+    {
+        if (!abilities.Contains(ability))
+            abilities.Add(ability);
+    }
+
+    public void RemoveAbility(UnitAbility ability)
+    {
+        abilities.Remove(ability);
     }
 }

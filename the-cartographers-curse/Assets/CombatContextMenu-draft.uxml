@@ -1,8 +1,0 @@
-<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:VisualElement style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Combat_Context_Menu.png?fileID=2800000&amp;guid=3819c4b5231d94676863d926d08b4629&amp;type=3#Combat_Context_Menu&quot;); transition-property: flex-grow, ignored; transition-duration: 2s, 0s; transition-timing-function: ease-in, ease; transition-delay: 0s, 0s; filter: blur(0);">
-        <ui:Button text="Attack" enable-rich-text="true" parse-escape-sequences="false" selectable="false" focusable="false" style="-unity-font-definition: url(&quot;project://database/Library/unity%20default%20resources?fileID=10102&amp;guid=0000000000000000e000000000000000&amp;type=0#LegacyRuntime&quot;); position: absolute; top: 111px; left: 142px; border-left-color: rgb(111, 88, 88); border-right-color: rgb(111, 88, 88); border-top-color: rgb(61, 61, 61); border-bottom-color: rgb(111, 88, 88); transform-origin: left top; flex-direction: column-reverse; flex-shrink: 3; flex-grow: 3; opacity: 1;"/>
-        <ui:Button text="Skills" style="position: absolute; top: 161px; left: 142px; width: 64px;"/>
-        <ui:Button text="Spells" style="position: absolute; top: 212px; left: 141px;"/>
-        <ui:Button text="Items" style="position: absolute; top: 264px; left: 142px;"/>
-    </ui:VisualElement>
-</ui:UXML>
