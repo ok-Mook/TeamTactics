@@ -38,10 +38,17 @@ public class EnemyTurnController : MonoBehaviour
         {
             if(enemy.GetComponent<Unit>().IsAlive)
             {
+                occupancy.Rebuild();
                 // Draw UI Elements
                 Debug.Log(enemy.name + " pos: " + groundMap.WorldToCell(enemy.position));
                 moveOverlay.FindPath(groundMap.WorldToCell(enemy.position), 0, enemy.GetComponent<Unit>().agi, occupancy.OccupiedCells, null);
                 healthUI.SetEnemyHP(enemy.GetComponent<Unit>());
+
+                Debug.Log("Units in range of enemy: ");
+                foreach(var u in moveOverlay.inRangeUnits)
+                {
+                   Debug.Log(u.Team + ", " + u.gameObject.transform.position);
+                }
 
                 // Calculate movement position
                 yield return _waitForSeconds1;

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEditor.U2D.Aseprite;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -27,6 +28,21 @@ public class GridOccupancy : MonoBehaviour
   			Vector3Int cell = groundMap.WorldToCell(u.transform.position);
             occupiedCells.Add(cell);
             unitByCell[cell] = u; // If two units overlap, last wins (shouldn't happen)
+        }
+    }
+
+    public void PrintOccupiedCells()
+    {
+        if (occupiedCells.Count > 0)
+        {
+            foreach (var c in occupiedCells)
+            {   
+                TryGetUnitAtCell(c, out Unit curOccupant);
+                Debug.Log(curOccupant.Team + " at " + c);
+            }
+        } else
+        {
+            Debug.Log("No occupied tiles");
         }
     }
 
