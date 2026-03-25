@@ -249,7 +249,7 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
     public void LevelUp()
     {
         level += 1;
-        currExp = 0;
+        currExp = currExp - maxExp;
         maxExp += 100;
 
         // Calculate stat gains
