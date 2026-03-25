@@ -15,9 +15,10 @@ MonoBehaviour:
   icon: {fileID: 2800000, guid: ad7bcc722b5ea46ad988e02bf938a9d0, type: 3}
   abilityName: Pew
   damage: 3
-  type: 0
+  manaCost: 0
+  type: 1
   isMelee: 0
-  isHeal: 0
+  IsHeal: 0
   isRanged: 1
   requiresLineOfSight: 1
   minRange: 2

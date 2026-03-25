@@ -109,7 +109,7 @@ public class GridActionResolver : MonoBehaviour
 			if (ability.InRange(attackerCell, defenderCell, ability.maxRange))
 			{
 				Combat.Resolve(attacker, defender, ability);
-				Debug.Log($"Attacker attacked from {attackerCell} to {defenderCell} and did {ability.damage} damage.");
+				//Debug.Log($"Attacker attacked from {attackerCell} to {defenderCell} and did {ability.damage} damage.");
 				attacker.hasActed = true;
 				return true;
 			}
