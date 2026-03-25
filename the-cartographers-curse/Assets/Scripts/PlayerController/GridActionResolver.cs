@@ -18,6 +18,7 @@ public class GridActionResolver : MonoBehaviour
     [SerializeField] private Tilemap tilemap;
     [SerializeField] private LayerMask unitLayerMask;
 	[SerializeField] private CombatSystem Combat;
+	[SerializeField] private Inventory inventory;
 
     // implement this a bit more professionally later
     private bool keyCollected = false;
@@ -25,54 +26,81 @@ public class GridActionResolver : MonoBehaviour
 
 	// TODO : Should be able to Move AND Attack
 
-	public bool TryMove(Unit unit, Vector3Int targetCell, MoveRangeOverlay moveOverlay) {
-		
+	public bool TryMove(Unit unit, Vector3Int targetCell, MoveRangeOverlay moveOverlay)
+	{
 		if (unit == null) return false;
-		
+
 		Vector3 targetCenter = tilemap.GetCellCenterWorld(targetCell);
 		targetCenter.z = unit.transform.position.z;
-		Collider2D hit = Physics2D.OverlapPoint((Vector2)targetCenter, unitLayerMask);
-		
+
 		// Tile is out of range
 		if (!moveOverlay.IsInRange(targetCell))
 		{
 			Debug.Log("Tile Out Of Range");
 			return false;
 		}
-		
-		// Empty tile -> move
-		if (hit == null)
+
+		// Check everything on the tile
+		Collider2D[] hits = Physics2D.OverlapPointAll((Vector2)targetCenter);
+
+		Unit unitOnTile = null;
+		Key keyOnTile = null;
+		Staircase staircaseOnTile = null;
+		WorldItem worldItemOnTile = null;
+
+		foreach (Collider2D hit in hits)
 		{
-			unit.MoveTo(targetCell);
-			unit.hasMoved = true;
-			return true;
+			if (hit == null) continue;
+
+			if (unitOnTile == null)
+				unitOnTile = hit.GetComponent<Unit>();
+
+			if (keyOnTile == null)
+				keyOnTile = hit.GetComponent<Key>();
+
+			if (staircaseOnTile == null)
+				staircaseOnTile = hit.GetComponent<Staircase>();
+
+			if (worldItemOnTile == null)
+				worldItemOnTile = hit.GetComponent<WorldItem>();
 		}
 
-		// Tile contains key
-		if (hit.GetComponent<Key>())
+		// Block movement if another unit is there
+		if (unitOnTile != null && unitOnTile != unit)
 		{
-			Debug.Log("Key found!");
-			keyCollected = true;
-			Key key = hit.GetComponent<Key>();
-			key.collect();
-			unit.MoveTo(targetCell);
-			unit.hasMoved = true;
-			return true;
+			Debug.Log("Failed to move");
+			return false;
 		}
-		
-		// Is it a staircase? We must find out
-		if (hit.GetComponent<Staircase>())
+
+		// Staircase interaction
+		if (staircaseOnTile != null)
 		{
-			if (keyCollected || !hit.GetComponent<Staircase>().needsKey)
+			if (keyCollected || !staircaseOnTile.needsKey)
 			{
 				SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
-				
 			}
 			return true;
 		}
 
-		Debug.Log("Failed to move");
-		return false;
+		// Move first
+		unit.MoveTo(targetCell);
+		unit.hasMoved = true;
+
+		// Pick up key if present
+		if (keyOnTile != null)
+		{
+			Debug.Log("Key found!");
+			keyCollected = true;
+			keyOnTile.collect();
+		}
+
+    	// Pick up item if present
+    	if (worldItemOnTile != null)
+    	{
+        	worldItemOnTile.TryPickUp(inventory);
+    	}
+
+    	return true;
 	}
 	
     public bool TryAttack(Unit unit, UnitAbility ability, Vector3Int targetCell)

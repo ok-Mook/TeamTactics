@@ -8,7 +8,7 @@ public enum ItemType {
     Material
 }
 
-[CreateAssetMenu(menuName = "Inventory/Item")]
+[CreateAssetMenu(menuName = "Item/ItemData")]
 // ScriptableObject to hold item data
 public class ItemData : ScriptableObject
 {
