@@ -172,6 +172,7 @@ public class PlayerTurnController : MonoBehaviour
 
 	private void TrySelectUnit(Vector3 worldClick)
 	{
+		moveOverlay.HideTiles();
 		selectedUnit = selector.TrySelectUnit(worldClick);
 		if (selectedUnit == null)
 		{
@@ -202,6 +203,7 @@ public class PlayerTurnController : MonoBehaviour
 		{
 			// Draw enemy hp
 			healthUI.SetEnemyHP(selectedUnit);
+			moveOverlay.FindPath(groundMap.WorldToCell(selectedUnit.gameObject.transform.position), 0, selectedUnit.AGI, occupancy.OccupiedCells, null);
 			// Don't set selection to true, player can't move enemies
 		}
 		
