@@ -7532,6 +7532,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectorUIScript
   SelectorUI: {fileID: 302333702}
+  isOpen: 0
 --- !u!1 &1983543926
 GameObject:
   m_ObjectHideFlags: 0

@@ -8,7 +8,7 @@ public class SelectorUIScript : MonoBehaviour
 
     private VisualElement root;
 
-    private class UnitUI
+    public class UnitUI
     {
         public VisualElement root;
         public Button left;
