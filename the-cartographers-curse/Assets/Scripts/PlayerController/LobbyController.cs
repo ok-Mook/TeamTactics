@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using Unity.VisualScripting;
 using Unity.AppUI.Redux;
 
@@ -14,6 +15,7 @@ public class LobbyController : MonoBehaviour
     [SerializeField] private GridActionResolver resolver;
     [SerializeField] private MoveRangeOverlay overlay; // necessary to make TryMove not kill me
     [SerializeField] private SelectorUIScript SelectorUI;
+    [SerializeField] private PlayerListScript PlayerList;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -41,6 +43,16 @@ public class LobbyController : MonoBehaviour
         if(ground.HasTile(targetCell))
         {
             resolver.TryMove(player.GetComponent<Unit>(), targetCell, overlay, true);
+            if(resolver.lobbyStaircase)
+            {
+                // Main Unit
+                PlayerList.CreateNewUnit(4);
+                foreach(var unit in SelectorUI.units)
+                {
+                    PlayerList.CreateNewUnit(unit.index);
+                }
+                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+            }
         }
     }
 }

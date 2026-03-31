@@ -11,7 +11,7 @@ public class TurnController : MonoBehaviour
 {
     [SerializeField] public Turn turn = Turn.Player;
     [SerializeField] public GameObject spawnPoints = null;
-    private GameObject playerList;
+    [SerializeField] private GameObject playerList;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

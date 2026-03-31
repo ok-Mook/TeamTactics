@@ -21,6 +21,7 @@ public class GridActionResolver : MonoBehaviour
 
     // implement this a bit more professionally later
     private bool keyCollected = false;
+	public bool lobbyStaircase = false;
 
 
 	// TODO : Should be able to Move AND Attack
@@ -65,6 +66,11 @@ public class GridActionResolver : MonoBehaviour
 		{
 			if (keyCollected || !hit.GetComponent<Staircase>().needsKey)
 			{
+				if(inLobby)
+				{
+					lobbyStaircase = true;
+					return true;
+				}
 				SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
 				
 			}

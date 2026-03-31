@@ -19,7 +19,7 @@ public class SelectorUIScript : MonoBehaviour
 
     private Button backButton;
 
-    private readonly List<UnitUI> units = new();
+    public readonly List<UnitUI> units = new();
 
     // yknow in hindsight it doesn't really make sense to use a dictionary for this
     private readonly Dictionary<int, string> classNames = new()
