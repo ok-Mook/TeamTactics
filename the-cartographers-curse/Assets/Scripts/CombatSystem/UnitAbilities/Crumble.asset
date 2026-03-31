@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6cfd2b24463e45bea3e2503527764ed, type: 3}
+  m_Name: Crumble
+  m_EditorClassIdentifier: Assembly-CSharp::UnitAbility
+  icon: {fileID: 2800000, guid: ad7bcc722b5ea46ad988e02bf938a9d0, type: 3}
+  abilityName: Crumble
+  description: 'Disgentigrates bone into ash. 2pts bone dmg for 2 turns [Stackable]'
+  damage: 2
+  manaCost: 4
+  numberOfTurns: 2
+  type: 4
+  isMelee: 0
+  isHeal: 0
+  isRanged: 1
+  requiresLineOfSight: 0
+  minRange: 0
+  maxRange: 4

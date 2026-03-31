@@ -6,11 +6,13 @@ public class UnitAbility : ScriptableObject
 {
     public Texture2D icon;
     public string abilityName;
+	public string description;
     public int damage;
     public int manaCost;
+	public int numberOfTurns;
     public DamageType type;
     public bool isMelee;
-    public bool IsHeal;
+    public bool isHeal;
     
     // Ranged Attacks
     public bool isRanged;
