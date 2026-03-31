@@ -1,35 +1,46 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using UnityEngine.InputSystem;
+using Unity.VisualScripting;
+using Unity.AppUI.Redux;
 
 public class LobbyController : MonoBehaviour
 {
     private InputAction interact;
+    private InputAction openmenu;
     [SerializeField] private GameObject player;
     [SerializeField] private Tilemap ground;
     [SerializeField] private MouseWorld mouseWorld;
+    [SerializeField] private GridActionResolver resolver;
+    [SerializeField] private MoveRangeOverlay overlay; // necessary to make TryMove not kill me
+    [SerializeField] private SelectorUIScript SelectorUI;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        SelectorUI.HideUI();
     }
 
     void Awake()
 	{
 		interact = InputSystem.actions.FindAction("Interact");
+        openmenu = InputSystem.actions.FindAction("OpenMenuTest");
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (interact == null || !interact.WasPressedThisFrame()) return;
+        if(openmenu.WasPressedThisFrame())
+        {
+            SelectorUI.ShowUI();
+        }
+        if (interact == null || !interact.WasPressedThisFrame() || SelectorUI.isOpen) return;
         Vector3 worldClick = mouseWorld.GetMouseWorldOnTilemapPlane();
 		Vector3Int targetCell = ground.WorldToCell(worldClick);
         
         if(ground.HasTile(targetCell))
         {
-            player.GetComponent<Unit>().MoveTo(targetCell);
+            resolver.TryMove(player.GetComponent<Unit>(), targetCell, overlay, true);
         }
     }
 }
