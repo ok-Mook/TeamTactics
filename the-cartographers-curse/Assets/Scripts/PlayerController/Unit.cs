@@ -106,17 +106,17 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 	}
 	
 	// Movement Stats
-	public int MovementRange => currentAgi;
-	public bool CanMove => IsAlive;
+	public int movementRange => currentAgi;
+	public bool canMove => IsAlive;
 	
 	// HP
-	public int BaseMaxHP => END * 3;
-	public int MaxHP => currentEnd * 3;
-	public int CurrentHP { get; private set; }
-	public bool IsAlive => CurrentHP > 0;
+	public int baseMaxHP => END * 3;
+	public int maxHP => currentEnd * 3;
+	public int currentHP { get; private set; }
+	public bool IsAlive => currentHP > 0;
 	
 	// Mana
-	public int MaxMana => currentInt * 3;
+	public int maxMana => currentInt * 3;
 	public int currentMana { get; private set; }
 
 	// Growth Rates
@@ -369,8 +369,8 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 	{
 		spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 		col = GetComponentInChildren<Collider2D>();
-		CurrentHP = MaxHP;
-		currentMana = MaxMana;
+		currentHP = maxHP;
+		currentMana = maxMana;
 	}
 
 	public bool TakeDamage(int amount, DamageType damageType)
@@ -381,10 +381,10 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 		var damage = Mathf.FloorToInt(amount * multiplier);
 		Debug.Log("Original Damage: {" + amount + "} -- Damage Multiplier: {" + multiplier + "} -- Final Damage: {" + damage + "}");
 
-		CurrentHP = Mathf.Max(0, CurrentHP - damage);
-		Debug.Log($"{name} of unitType {type} took {damage} of damageType {damageType}. HP is now {CurrentHP}/{MaxHP}");
+		currentHP = Mathf.Max(0, currentHP - damage);
+		Debug.Log($"{name} of unitType {type} took {damage} of damageType {damageType}. HP is now {currentHP}/{maxHP}");
 
-		if (CurrentHP == 0) Die();
+		if (currentHP == 0) Die();
 		return true;
 	}
 
@@ -392,14 +392,14 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 	{
 		if (!IsAlive) return false;
 		if (amount <= 0) return false;
-		if (CurrentHP >= MaxHP)
+		if (currentHP >= maxHP)
 		{
 			Debug.Log("Unit is already at full health...");
 			return false;
 		}
 
-		CurrentHP = Mathf.Clamp(CurrentHP + amount, 0, MaxHP);
-		Debug.Log($"{name} healed {amount}. HP now {CurrentHP}/{MaxHP}");
+		currentHP = Mathf.Clamp(currentHP + amount, 0, maxHP);
+		Debug.Log($"{name} healed {amount}. HP now {currentHP}/{maxHP}");
 		return true;
 	}
 
@@ -422,17 +422,17 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 		groundMap = GameObject.Find("Tilemap").GetComponent<Tilemap>();
 	}
 
-	private void ReconcileHP(int oldMaxHP, int oldBaseMaxHP)
+	public void ReconcileHP(int oldMaxHP, int oldBaseMaxHP)
 	{
-		int newMaxHP = MaxHP;
-		int newBaseMaxHP = BaseMaxHP;
+		int newMaxHP = maxHP;
+		int newBaseMaxHP = baseMaxHP;
 
 		// Max HP decreased: clamp down
 		if (newMaxHP < oldMaxHP)
 		{
-			CurrentHP = Mathf.Min(CurrentHP, newMaxHP);
+			currentHP = Mathf.Min(currentHP, newMaxHP);
 		}
-		
+
 		// Max HP increased: only grant HP for bonus max above base
 		else if (newMaxHP > oldMaxHP)
 		{
@@ -442,19 +442,19 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 			int bonusIncrease = newBonusHP - oldBonusHP;
 			if (bonusIncrease > 0)
 			{
-				CurrentHP += bonusIncrease;
+				currentHP += bonusIncrease;
 			}
 
-			CurrentHP = Mathf.Clamp(CurrentHP, 0, newMaxHP);
+			currentHP = Mathf.Clamp(currentHP, 0, newMaxHP);
 		}
 	}
-	
+
 	public void ApplyEffect(Unit source, UnitAbility ability)
 	{
 		if (ability == null || !ability.appliesTimedEffect) return;
 
-		int oldMaxHP = MaxHP;
-		int oldBaseMaxHP = BaseMaxHP;
+		int oldMaxHP = maxHP;
+		int oldBaseMaxHP = baseMaxHP;
 
 		if (!ability.isStackable)
 		{
@@ -476,8 +476,8 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 
 	public void ProcessStatusEffects()
 	{
-		int oldMaxHP = MaxHP;
-		int oldBaseMaxHP = BaseMaxHP;
+		int oldMaxHP = maxHP;
+		int oldBaseMaxHP = baseMaxHP;
 
 		for (int i = activeEffects.Count - 1; i >= 0; i--)
 		{
@@ -635,5 +635,7 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 		if (Random.Range(0, 100) < intGrowth) INT++; // int
 		if (Random.Range(0, 100) < agiGrowth) AGI++; // agi
 		if (Random.Range(0, 100) < dexGrowth) DEX++; // dex
+
+		currentHP = maxHP; // Heal on lvl up
 	}
 }
