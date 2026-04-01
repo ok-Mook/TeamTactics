@@ -21,6 +21,11 @@ public class HealthUIController : MonoBehaviour
     private VisualElement playerStatTray;
     private Button playerStatView;
     private bool isPDown = false;
+    private Label pStr;
+    private Label pEnd;
+    private Label pInt;
+    private Label pAgi;
+    private Label pDex;
 
     // Enemy UI Elements
     private Label enemyHPText;
@@ -46,6 +51,11 @@ public class HealthUIController : MonoBehaviour
         // Player Stat Tray Elements (this one gonna be big)
         playerStatTray = playerElements.Q<VisualElement>("StatTray");
         playerStatView = playerStatTray.Q<Button>("PStatDisplayButton");
+        pStr = playerStatTray.Q<Label>("STR");
+        pEnd = playerStatTray.Q<Label>("END");
+        pInt = playerStatTray.Q<Label>("INT");
+        pAgi = playerStatTray.Q<Label>("AGI");
+        pDex = playerStatTray.Q<Label>("DEX");
 
         playerStatView.clicked += () => DisplayPlayerStats();
 
@@ -64,6 +74,7 @@ public class HealthUIController : MonoBehaviour
     public void HidePlayerUI()
     {
         playerElements.style.display = DisplayStyle.None;
+        if(isPDown) DisplayPlayerStats();
     }
     public void HideEnemyUI()
     {
@@ -95,6 +106,12 @@ public class HealthUIController : MonoBehaviour
                 playerTypeIcon.sprite = Resources.Load<Sprite>("Test Sprites/TypeIcons/Spectre");
                 break;
         }
+        // Set Stats
+        pStr.text = "STR: " + selectedUnit.STR;
+        pEnd.text = "END: " + selectedUnit.END;
+        pInt.text = "INT: " + selectedUnit.INT;
+        pAgi.text = "AGI: " + selectedUnit.AGI;
+        pDex.text = "DEX: " + selectedUnit.DEX;
 
     }
 
