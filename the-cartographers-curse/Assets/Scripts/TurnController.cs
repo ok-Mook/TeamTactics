@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public enum Turn
 {
@@ -9,6 +10,7 @@ public enum Turn
 
 public class TurnController : MonoBehaviour
 {
+	private InputAction closeGame;
 	[SerializeField] public Turn turn = Turn.Player;
 	[SerializeField] public GameObject spawnPoints = null;
 	[SerializeField] private GameObject playerList;
@@ -40,7 +42,10 @@ public class TurnController : MonoBehaviour
 	// Update is called once per frame
 	void Update()
 	{
-        
+        if(closeGame.WasPressedThisFrame())
+		{
+			Application.Quit();
+		}
 	}
 	
 	public void ProcessTeamStatusEffects(Team team)

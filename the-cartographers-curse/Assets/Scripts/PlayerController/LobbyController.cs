@@ -3,7 +3,6 @@ using UnityEngine.Tilemaps;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using Unity.VisualScripting;
-using Unity.AppUI.Redux;
 
 public class LobbyController : MonoBehaviour
 {
