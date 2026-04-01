@@ -47,13 +47,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 083ce20fe5b8b4b6b81ef6c56de62fac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Unit
-  str: 3
-  end: 3
-  agi: 5
-  dex: 0
-  abilities: []
+  STR: 1
+  END: 3
+  INT: 5
+  AGI: 3
+  DEX: 2
+  strGrowth: 25
+  endGrowth: 40
+  intGrowth: 65
+  agiGrowth: 25
+  dexGrowth: 75
+  level: 1
+  maxExp: 100
+  currExp: 0
+  expYield: 0
+  abilities:
+  - {fileID: 11400000, guid: 1b764e1dc43034dfd96cdc97273c8b31, type: 2}
+  - {fileID: 11400000, guid: bc87321620dda4fce98771f220cd1038, type: 2}
   groundMap: {fileID: 0}
   team: 0
+  type: 0
   hasMoved: 0
   hasActed: 0
   hasWaited: 0

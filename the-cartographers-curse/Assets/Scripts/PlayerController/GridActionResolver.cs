@@ -21,11 +21,12 @@ public class GridActionResolver : MonoBehaviour
 
     // implement this a bit more professionally later
     private bool keyCollected = false;
+	public bool lobbyStaircase = false;
 
 
 	// TODO : Should be able to Move AND Attack
 
-	public bool TryMove(Unit unit, Vector3Int targetCell, MoveRangeOverlay moveOverlay) {
+	public bool TryMove(Unit unit, Vector3Int targetCell, MoveRangeOverlay moveOverlay, bool inLobby = false) {
 		
 		if (unit == null) return false;
 		
@@ -34,7 +35,7 @@ public class GridActionResolver : MonoBehaviour
 		Collider2D hit = Physics2D.OverlapPoint((Vector2)targetCenter, unitLayerMask);
 		
 		// Tile is out of range
-		if (!moveOverlay.IsInRange(targetCell))
+		if (!moveOverlay.IsInRange(targetCell) && !inLobby)
 		{
 			Debug.Log("Tile Out Of Range");
 			return false;
@@ -65,6 +66,11 @@ public class GridActionResolver : MonoBehaviour
 		{
 			if (keyCollected || !hit.GetComponent<Staircase>().needsKey)
 			{
+				if(inLobby)
+				{
+					lobbyStaircase = true;
+					return true;
+				}
 				SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
 				
 			}

@@ -83,7 +83,7 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
     {
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         col = GetComponentInChildren<Collider2D>();
-        hp = MaxHP / 2;
+        hp = MaxHP;
         mana = MaxMana;
     }
 
