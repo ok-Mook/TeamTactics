@@ -7,8 +7,8 @@ namespace Combat {
 	
 	public interface IDamageable
 	{
-    	int maxHP { get; }
-    	int currentHP { get; }
+    	int MaxHP { get; }
+    	int CurrentHP { get; }
 		bool IsAlive { get; }
 
     	bool TakeDamage(int amount, DamageType type);

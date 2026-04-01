@@ -83,10 +83,10 @@ public class EnemyTurnController : MonoBehaviour
                     Unit lowestHealthUnit = null;
                     foreach(var u in playersInRange)
                     {
-                        if(u.currentHP < lowestHealth)
+                        if(u.CurrentHP < lowestHealth)
                         {
                             lowestHealthUnit = u;
-                            lowestHealth = u.currentHP;
+                            lowestHealth = u.CurrentHP;
                         }
                     }
                     

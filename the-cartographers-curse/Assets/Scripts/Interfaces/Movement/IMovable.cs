@@ -2,7 +2,7 @@ using UnityEngine;
 
 public interface IMovable
 {
-    bool canMove { get; }
-    int movementRange { get; }
+    bool CanMove { get; }
+    int MovementRange { get; }
     void MoveTo(Vector3Int cell);
 }
