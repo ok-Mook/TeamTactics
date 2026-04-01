@@ -183,10 +183,10 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
     {
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         col = GetComponentInChildren<Collider2D>();
-        CurrentHP = MaxHP;
-        mana = MaxMana;
+        currentHP = maxHP;
+        mana = maxMana;
         AssignGroundMap();
-        Debug.Log(CurrentHP);
+        Debug.Log(currentHP);
     }
 
     public void AssignGroundMap()
@@ -297,13 +297,13 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
         int damage = Mathf.FloorToInt(amount * multiplier);
         Debug.Log("Original Damage: {" + amount + "} -- Damage Multiplier: {" + multiplier + "} -- Final Damage: {" + damage + "}");
 
-        CurrentHP = Mathf.Max(0, CurrentHP - damage);
-        Debug.Log($"{name} of unitType {type} took {damage} of damageType {damageType}. CurrentHP is now {CurrentHP}/{MaxHP}");
+        currentHP = Mathf.Max(0, currentHP - damage);
+        Debug.Log($"{name} of unitType {type} took {damage} of damageType {damageType}. CurrentHP is now {currentHP}/{maxHP}");
         //Debug.Log("Name: {" + name + "} of unitType: {" + type + "} took {" + damage + "} damage of type {" + damageType + "}. CurrentHP now {hp}/{MaxHP}");
 
         DmgNumber.DisplayDamageNum(transform, damage);
 
-        if (CurrentHP == 0) Die();
+        if (currentHP == 0) Die();
         return true;
     }
 
