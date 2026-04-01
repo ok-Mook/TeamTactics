@@ -3,41 +3,45 @@ using UnityEngine;
 public enum Turn
 {
 	Player,
-	Enemy
+	Enemy,
+	Lobby
 }
 
 public class TurnController : MonoBehaviour
 {
 	[SerializeField] public Turn turn = Turn.Player;
-	[SerializeField] public GameObject spawnPoints;
-
-	private GameObject playerList;
-
+	[SerializeField] public GameObject spawnPoints = null;
+	[SerializeField] private GameObject playerList;
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
-	private void Start()
+	void Start()
 	{
-		// TODO: Initialize player spawns and turns
-		playerList = GameObject.Find("PlayerList");
-		var ctr = 0;
-		foreach (Transform player in playerList.transform)
+		// only case this doesn't happen is if the turn is manually set to a different one. Say, in the lobby
+		if(turn == Turn.Player)
 		{
-			var playerUnit = player.GetComponent<Unit>();
-			playerUnit.hasMoved = false;
-			playerUnit.hasActed = false;
-			playerUnit.hasWaited = false;
-			playerUnit.AssignGroundMap();
-			player.position = spawnPoints.transform.GetChild(ctr).position;
-			ctr++;
+			// TODO: Initialize player spawns and turns
+			playerList = GameObject.Find("PlayerList");
+			int ctr = 0;
+			foreach(Transform player in playerList.transform)
+			{
+				var playerUnit = player.GetComponent<Unit>();
+				playerUnit.hasMoved = false;
+				playerUnit.hasActed = false;
+				playerUnit.hasWaited = false;
+				playerUnit.AssignGroundMap();
+				player.position = spawnPoints.transform.GetChild(ctr).position;
+				ctr++;
+			}
+			Destroy(spawnPoints);
 		}
-
-		Destroy(spawnPoints);
+        
 	}
 
 	// Update is called once per frame
-	private void Update()
+	void Update()
 	{
+        
 	}
-
+	
 	public void ProcessTeamStatusEffects(Team team)
 	{
 		var allUnits = FindObjectsOfType<Unit>();
@@ -50,4 +54,5 @@ public class TurnController : MonoBehaviour
 			unit.ProcessStatusEffects();
 		}
 	}
+	
 }

@@ -93,13 +93,17 @@ public class EnemyTurnController : MonoBehaviour
                     // Calculate movement position
                     playerPos = groundMap.WorldToCell(lowestHealthUnit.gameObject.transform.position);
                     yield return _waitForSeconds1;
-                    Vector3Int posModifier = new(0, 1, 0);
-                    var newPos = playerPos + posModifier;
-                    Debug.Log("New Position: " + newPos);
-                    enemy.GetComponent<Unit>().MoveTo(newPos);
+                    Vector3Int posModifier = FindNearestFreeTile(playerPos);
+                    Vector3Int zero = new(0,0,0);
+                    if (posModifier != zero)
+                    {
+                        var newPos = playerPos + posModifier;
+                        Debug.Log("New Position: " + newPos);
+                        enemy.GetComponent<Unit>().MoveTo(newPos);
 
-                    // Attack logic (uhhhh probably will work I think I hope)
-                    actionResolver.TryAttack(enemy.GetComponent<Unit>(), enemy.GetComponent<Unit>().Abilities[0], playerPos);
+                        // Attack logic (uhhhh probably will work I think I hope)
+                        actionResolver.TryAttack(enemy.GetComponent<Unit>(), enemy.GetComponent<Unit>().Abilities[0], playerPos);
+                    }
                 }
 
 
@@ -117,5 +121,37 @@ public class EnemyTurnController : MonoBehaviour
         turnController.turn = Turn.Player;
         enemyRoutine = null;
     }
-
+    
+    private Vector3Int FindNearestFreeTile(Vector3Int targetTile)
+    {
+        // check above
+        Debug.Log(targetTile);
+        Vector3Int up = new(0,1,0);
+        if(moveOverlay.InRangeCells.Contains<Vector3Int>(up + targetTile))
+        {
+            return up;
+        }
+        // then right of
+        Debug.Log(targetTile);
+        Vector3Int right = new(1,0,0);
+        if(moveOverlay.InRangeCells.Contains<Vector3Int>(right + targetTile))
+        {
+            return right;
+        }
+        // then below
+        Debug.Log(targetTile);
+        Vector3Int below = new(0,-1,0);
+        if(moveOverlay.InRangeCells.Contains<Vector3Int>(below + targetTile))
+        {
+            return below;
+        }
+        // then left of
+        Debug.Log(targetTile);
+        Vector3Int left = new(-1,0,0);
+        if(moveOverlay.InRangeCells.Contains<Vector3Int>(left + targetTile))
+        {
+            return left;
+        }
+        return new(0,0,0);
+    }
 }
