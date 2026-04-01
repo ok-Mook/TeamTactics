@@ -184,7 +184,7 @@ public class PlayerTurnController : MonoBehaviour
 			return;
 		}
 
-		Debug.Log($"Selected Unit {selectedUnit}");
+		//Debug.Log($"Selected Unit {selectedUnit}");
 		startCell = groundMap.WorldToCell(selectedUnit.transform.position);
 		
 		if(selectedUnit.Team == Team.Player)
@@ -231,7 +231,7 @@ public class PlayerTurnController : MonoBehaviour
 		occupancy.Rebuild();
 		
 		combatMenu.HideMenu();
-		int range = selectedUnit.MovementRange;
+		int range = selectedUnit.movementRange;
 		moveOverlay.FindPath(startCell, 0, range, occupancy.OccupiedCells, null);
 		mode = ActionMode.ChooseMoveTarget;
 		//Debug.Log($"ActionMode = {mode}");
