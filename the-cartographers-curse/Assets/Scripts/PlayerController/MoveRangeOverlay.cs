@@ -42,7 +42,7 @@ public class MoveRangeOverlay : MonoBehaviour
         overlayTile = moveOverlayTile;
         if (ability != null)
         {
-            if (ability.isHeal) overlayTile = healOverlayTile;
+            if (ability.isHeal || ability.isBuff) overlayTile = healOverlayTile;
             else overlayTile = attackOverlayTile;
         }
         overlayMap.SetTile(startCell, overlayTile);

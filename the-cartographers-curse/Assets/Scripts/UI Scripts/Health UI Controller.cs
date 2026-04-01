@@ -98,14 +98,14 @@ public class HealthUIController : MonoBehaviour
     {
         if (currentPlayerUnit != null)
         {
-            playerHPText.text = "Player HP: " + currentPlayerUnit.CurrentHP + "/" + currentPlayerUnit.MaxHP;
+            playerHPText.text = "Player HP: " + currentPlayerUnit.currentHP + "/" + currentPlayerUnit.maxHP;
             playerLevelText.text = "Level " + currentPlayerUnit.level;
             playerExpText.text = "Exp: " + currentPlayerUnit.currExp + "/" + currentPlayerUnit.maxExp;
         }
 
         if (currentEnemyUnit != null)
         {
-            enemyHPText.text = "Enemy HP: " + currentEnemyUnit.CurrentHP + "/" + currentEnemyUnit.MaxHP;
+            enemyHPText.text = "Enemy HP: " + currentEnemyUnit.currentHP + "/" + currentEnemyUnit.maxHP;
             enemyExpYield.text = "Drops " + currentEnemyUnit.expYield + " EXP";
         }
     }
@@ -132,7 +132,7 @@ public class HealthUIController : MonoBehaviour
     {
         currentPlayerUnit = selectedUnit;
         playerElements.style.display = DisplayStyle.Flex;
-        playerHPText.text = "Player HP: " + selectedUnit.CurrentHP + "/" + selectedUnit.MaxHP;
+        playerHPText.text = "Player HP: " + selectedUnit.currentHP + "/" + selectedUnit.maxHP;
         playerLevelText.text = "Level " + selectedUnit.level;
         playerExpText.text = "Exp: " + selectedUnit.currExp + "/" + selectedUnit.maxExp;
 
@@ -167,7 +167,7 @@ public class HealthUIController : MonoBehaviour
     {
         currentEnemyUnit = selectedUnit;
         enemyElements.style.display = DisplayStyle.Flex;
-        enemyHPText.text = "Enemy HP: " + selectedUnit.CurrentHP + "/" + selectedUnit.MaxHP;
+        enemyHPText.text = "Enemy HP: " + selectedUnit.currentHP + "/" + selectedUnit.maxHP;
         enemyExpYield.text = "Drops " + selectedUnit.expYield + " EXP";
 
         switch(selectedUnit.Type)
