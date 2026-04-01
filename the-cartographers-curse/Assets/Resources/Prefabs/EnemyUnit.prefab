@@ -1,5 +1,60 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1265164244324638629
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 56532484161357039}
+  - component: {fileID: 4452742012981097350}
+  m_Layer: 3
+  m_Name: DmgUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &56532484161357039
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1265164244324638629}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 482349079688847271}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4452742012981097350
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1265164244324638629}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: 757c9f6af2f1896a4b929faf54de6548, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: c3a47c7a30974fc2392cd60acd3b30e0, type: 3}
+  m_SortingOrder: 0
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
 --- !u!1 &3368335285366259913
 GameObject:
   m_ObjectHideFlags: 0
@@ -12,6 +67,7 @@ GameObject:
   - component: {fileID: 7758036218525478050}
   - component: {fileID: 3766733748924869483}
   - component: {fileID: 545996159026536113}
+  - component: {fileID: 3221409435529688568}
   m_Layer: 3
   m_Name: EnemyUnit
   m_TagString: Untagged
@@ -31,7 +87,8 @@ Transform:
   m_LocalPosition: {x: 3.5, y: 0.5, z: 0.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 56532484161357039}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &7758036218525478050
@@ -105,13 +162,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 083ce20fe5b8b4b6b81ef6c56de62fac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Unit
-  str: 1
-  end: 2
-  agi: 1
-  dex: 0
-  attacks: []
+  STR: 1
+  END: 1
+  INT: 1
+  AGI: 1
+  DEX: 1
+  unitActions: 1
+  actionsRemaining: 0
+  strGrowth: 0
+  endGrowth: 0
+  intGrowth: 0
+  agiGrowth: 0
+  dexGrowth: 0
+  level: 1
+  maxExp: 100
+  currExp: 0
+  expYield: 0
+  abilities: []
   groundMap: {fileID: 0}
+  DmgNumber: {fileID: 3221409435529688568}
   team: 1
+  type: 0
+  hasMoved: 0
+  hasActed: 0
+  hasWaited: 0
   deathSprite: {fileID: 7680188009081027561, guid: 0f0ac350b6c9146d88bb7cf1796d5a32, type: 3}
 --- !u!61 &545996159026536113
 BoxCollider2D:
@@ -159,3 +233,16 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.765625, y: 0.9453125}
   m_EdgeRadius: 0
+--- !u!114 &3221409435529688568
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3368335285366259913}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87ff1d1098bd1864b8fcdcd97e61dc63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DmgNumberScript
+  dmgUI: {fileID: 4452742012981097350}

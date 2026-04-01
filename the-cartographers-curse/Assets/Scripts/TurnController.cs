@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public enum Turn
 {
@@ -9,12 +10,14 @@ public enum Turn
 
 public class TurnController : MonoBehaviour
 {
+	private InputAction closeGame;
 	[SerializeField] public Turn turn = Turn.Player;
 	[SerializeField] public GameObject spawnPoints = null;
 	[SerializeField] private GameObject playerList;
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
 	void Start()
 	{
+		closeGame = InputSystem.actions.FindAction("CloseGame");
 		// only case this doesn't happen is if the turn is manually set to a different one. Say, in the lobby
 		if(turn == Turn.Player)
 		{
@@ -40,7 +43,10 @@ public class TurnController : MonoBehaviour
 	// Update is called once per frame
 	void Update()
 	{
-        
+        if(closeGame.WasPressedThisFrame())
+		{
+			Application.Quit();
+		}
 	}
 	
 	public void ProcessTeamStatusEffects(Team team)

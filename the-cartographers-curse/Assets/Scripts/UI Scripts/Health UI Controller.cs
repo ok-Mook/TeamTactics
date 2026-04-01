@@ -47,9 +47,6 @@ public class HealthUIController : MonoBehaviour
     private Label eAgi;
     private Label eDex;
     
-    // Damage Number
-    private Label dmgNumber;
-    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
