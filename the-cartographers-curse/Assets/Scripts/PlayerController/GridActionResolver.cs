@@ -96,12 +96,12 @@ public class GridActionResolver : MonoBehaviour
 		}
 		
         if (!defender.IsAlive) { // If Defender dead -> can move
-	        Debug.Log("Stop! They're already dead!");
+	        //Debug.Log("Stop! They're already dead!");
 			// mover.MoveTo(targetCell); 
 			return true;
 		}
         
-        if (defender != null && defender.Team != attacker.Team && defender.IsAlive)
+        if (defender != null && defender.IsAlive)
         {
             Vector3Int attackerCell = tilemap.WorldToCell(attacker.transform.position);
             Vector3Int defenderCell = tilemap.WorldToCell(defender.transform.position);
@@ -116,7 +116,7 @@ public class GridActionResolver : MonoBehaviour
 			{
 				Combat.Resolve(attacker, defender, ability);
 				// add exp if killed
-				if(!defender.IsAlive)
+				if(!defender.IsAlive && defender.Team != attacker.Team)
 				{
 					attacker.currExp += defender.expYield;
 					if(attacker.currExp >= attacker.maxExp)
@@ -124,34 +124,15 @@ public class GridActionResolver : MonoBehaviour
 						attacker.LevelUp();
 					}
 				}
-				attacker.hasActed = true;
+				attacker.actionsRemaining -= 1;
+				if  (attacker.actionsRemaining <= 0) attacker.hasActed = true;
 				return true;
 			}
-			else
-			{
-				Debug.Log("Attacker is not in attack range.");
-				return false;
-			}
+			Debug.Log("Attacker is not in attack range.");
+			return false;
         }
-
-        if (defender != null && defender.Team == attacker.Team && defender.IsAlive)
-        {
-	        if (ability.isHeal)
-	        {
-		        if (defender.HealDamage(ability.damage))
-		        {
-			        attacker.hasActed = true;
-			        return true;
-		        }
-		        Debug.Log("Heal failed...");
-		        return false;
-	        }
-	        
-	        Debug.Log("Ability is not a buff / healing spell...");
-	        return false;
-	        
-        }
-        Debug.Log("Tile occupied non-unit");
+        
+        Debug.Log("Tile occupied by non-interactable entity.");
         return false;
     }
 }
