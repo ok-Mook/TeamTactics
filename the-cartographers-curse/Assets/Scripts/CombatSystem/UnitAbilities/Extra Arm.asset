@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Extra Arm
   m_EditorClassIdentifier: Assembly-CSharp::UnitAbility
   icon: {fileID: 2800000, guid: ad7bcc722b5ea46ad988e02bf938a9d0, type: 3}
-  abilityName: Crumble
-  description: 'Disgentigrates bone into ash. 2pts bone dmg for 2 turns [Stackable]'
+  abilityName: Extra Arm
+  description: Grows an extra arm from a skeleton's body. + 1 Attack Action, - 1End
+    for 3 turns
   isRanged: 1
   requiresLineOfSight: 0
   minRange: 0
@@ -22,15 +23,16 @@ MonoBehaviour:
   manaCost: 4
   isMelee: 0
   isHeal: 0
-  isBuff: 0
+  isBuff: 1
   damage: 0
   type: 4
   appliesTimedEffect: 1
-  numberOfTurns: 2
+  numberOfTurns: 3
   isStackable: 1
-  damagePerTurn: 2
-  agiModifier: -1
+  damagePerTurn: 0
+  agiModifier: 0
   intModifier: 0
   strModifier: 0
   dexModifier: 0
-  endModifier: 0
+  endModifier: -1
+  actionModifier: 1
