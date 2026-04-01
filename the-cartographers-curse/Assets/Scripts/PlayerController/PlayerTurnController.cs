@@ -30,12 +30,14 @@ public class PlayerTurnController : MonoBehaviour
 	private Vector3Int startCell;
 	private Unit selectedUnit;
 	private UnitAbility selectedAbility;
+	private int currentTurn;
 	private bool hasSelection = false;
 
 	private void Awake()
 	{
 		interact = InputSystem.actions.FindAction("Interact");
 		playerList = GameObject.Find("PlayerList");
+		currentTurn = 1;
 	}
 
 	private void Start()
@@ -127,10 +129,11 @@ public class PlayerTurnController : MonoBehaviour
 
 		switch (mode)
 		{
-			// TODO Clicking elsewhere cancels 
+			// TODO : Clicking elsewhere cancels 
 			// Click another unit -> Switch Selection
 			// Click empty space -> Clear
 			// Click selected unit again -> Keep Menu
+
 			case ActionMode.MainCombatMenu:
 				if (selectedUnit.hasActed && selectedUnit.hasMoved)
 				{
@@ -172,6 +175,7 @@ public class PlayerTurnController : MonoBehaviour
 
 	private void TrySelectUnit(Vector3 worldClick)
 	{
+		moveOverlay.HideTiles();
 		selectedUnit = selector.TrySelectUnit(worldClick);
 		if (selectedUnit == null)
 		{
@@ -202,6 +206,7 @@ public class PlayerTurnController : MonoBehaviour
 		{
 			// Draw enemy hp
 			healthUI.SetEnemyHP(selectedUnit);
+			moveOverlay.FindPath(groundMap.WorldToCell(selectedUnit.gameObject.transform.position), 0, selectedUnit.AGI, occupancy.OccupiedCells, null);
 			// Don't set selection to true, player can't move enemies
 		}
 		

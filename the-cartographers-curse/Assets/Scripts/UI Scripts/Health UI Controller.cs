@@ -1,6 +1,6 @@
-using Unity.AppUI.UI;
 using UnityEngine;
 using UnityEngine.UIElements;
+using PrimeTween;
 
 public class HealthUIController : MonoBehaviour
 {
@@ -13,9 +13,23 @@ public class HealthUIController : MonoBehaviour
 
     // Player UI Elements
     private Label playerHPText;
+    private Label playerLevelText;
+    private Label playerExpText;
+    private Image playerTypeIcon;
+
+    // Player Stat Elements
+    private VisualElement playerStatTray;
+    private Button playerStatView;
+    private bool isPDown = false;
+    private Label pStr;
+    private Label pEnd;
+    private Label pInt;
+    private Label pAgi;
+    private Label pDex;
 
     // Enemy UI Elements
     private Label enemyHPText;
+    private Label enemyExpYield;
     
     // Damage Number
     private Label dmgNumber;
@@ -28,12 +42,27 @@ public class HealthUIController : MonoBehaviour
         playerElements = root.Q<VisualElement>("PlayerDisplay");
         enemyElements = root.Q<VisualElement>("EnemyDisplay");
 
+        // Player UI Elements
         playerHPText = playerElements.Q<Label>("PlayerHealthLabel");
+        playerLevelText = playerElements.Q<Label>("PlayerLevel");
+        playerExpText = playerElements.Q<Label>("PlayerEXP");
+        playerTypeIcon = playerElements.Q<Image>("PlayerTypeIcon");
+
+        // Player Stat Tray Elements (this one gonna be big)
+        playerStatTray = playerElements.Q<VisualElement>("StatTray");
+        playerStatView = playerStatTray.Q<Button>("PStatDisplayButton");
+        pStr = playerStatTray.Q<Label>("STR");
+        pEnd = playerStatTray.Q<Label>("END");
+        pInt = playerStatTray.Q<Label>("INT");
+        pAgi = playerStatTray.Q<Label>("AGI");
+        pDex = playerStatTray.Q<Label>("DEX");
+
+        playerStatView.clicked += () => DisplayPlayerStats();
+
         enemyHPText = enemyElements.Q<Label>("EnemyHealthLabel");
+        enemyExpYield = enemyElements.Q<Label>("EnemyEXP");
 
-        dmgNumber = root.Q<Label>("DamageNumber");
 
-        dmgNumber.style.display = DisplayStyle.None;
         HideUI();
     }
 
@@ -45,6 +74,7 @@ public class HealthUIController : MonoBehaviour
     public void HidePlayerUI()
     {
         playerElements.style.display = DisplayStyle.None;
+        if(isPDown) DisplayPlayerStats();
     }
     public void HideEnemyUI()
     {
@@ -55,12 +85,53 @@ public class HealthUIController : MonoBehaviour
     {
         playerElements.style.display = DisplayStyle.Flex;
         playerHPText.text = "Player HP: " + selectedUnit.CurrentHP + "/" + selectedUnit.MaxHP;
+        playerLevelText.text = "Level " + selectedUnit.level;
+        playerExpText.text = "Exp: " + selectedUnit.currExp + "/" + selectedUnit.maxExp;
+
+        switch(selectedUnit.Type)
+        {
+            case Type.Revanent:
+                playerTypeIcon.sprite = Resources.Load<Sprite>("Test Sprites/TypeIcons/Revenant");
+                break;
+            case Type.Robber:
+                playerTypeIcon.sprite = Resources.Load<Sprite>("Test Sprites/TypeIcons/Robber");
+                break;
+            case Type.Templar:
+                playerTypeIcon.sprite = Resources.Load<Sprite>("Test Sprites/TypeIcons/Templar");
+                break;
+            case Type.Skeleton:
+                playerTypeIcon.sprite = Resources.Load<Sprite>("Test Sprites/TypeIcons/Skeleton");
+                break;
+            case Type.Shade:
+                playerTypeIcon.sprite = Resources.Load<Sprite>("Test Sprites/TypeIcons/Spectre");
+                break;
+        }
+        // Set Stats
+        pStr.text = "STR: " + selectedUnit.STR;
+        pEnd.text = "END: " + selectedUnit.END;
+        pInt.text = "INT: " + selectedUnit.INT;
+        pAgi.text = "AGI: " + selectedUnit.AGI;
+        pDex.text = "DEX: " + selectedUnit.DEX;
+
     }
 
     public void SetEnemyHP(Unit selectedUnit)
     {
         enemyElements.style.display = DisplayStyle.Flex;
         enemyHPText.text = "Enemy HP: " + selectedUnit.CurrentHP + "/" + selectedUnit.MaxHP;
+        enemyExpYield.text = "Drops " + selectedUnit.expYield + " EXP";
+    }
+
+    public void DisplayPlayerStats()
+    {
+        if(!isPDown)
+        {
+            Tween.Position(playerStatTray.transform, playerStatTray.transform.position + new Vector3(0, 240, 0), 0.5f);    
+        } else
+        {
+            Tween.Position(playerStatTray.transform, playerStatTray.transform.position - new Vector3(0, 240, 0), 0.5f);
+        }
+        isPDown = !isPDown;
     }
 
 

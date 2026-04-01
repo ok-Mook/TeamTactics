@@ -136,7 +136,7 @@ public class GridActionResolver : MonoBehaviour
 
         if (defender != null && defender.Team == attacker.Team && defender.IsAlive)
         {
-	        if (ability.IsHeal)
+	        if (ability.isHeal)
 	        {
 		        if (defender.HealDamage(ability.damage))
 		        {
