@@ -113,6 +113,7 @@ public class EnemyTurnController : MonoBehaviour
         yield return new WaitForSeconds(1f);
         Debug.Log("Switching back to player turn");
         moveOverlay.HideTiles();
+        turnController.ProcessTeamStatusEffects(Team.Player);
         turnController.turn = Turn.Player;
         enemyRoutine = null;
     }

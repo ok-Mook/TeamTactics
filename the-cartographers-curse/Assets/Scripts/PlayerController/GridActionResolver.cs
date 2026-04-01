@@ -140,6 +140,13 @@ public class GridActionResolver : MonoBehaviour
 		        Debug.Log("Heal failed...");
 		        return false;
 	        }
+
+	        if (ability.isBuff)
+	        {
+		        defender.ApplyEffect(attacker, ability);
+		        attacker.hasActed = true;
+		        return true;
+	        }
 	        
 	        Debug.Log("Ability is not a buff / healing spell...");
 	        return false;

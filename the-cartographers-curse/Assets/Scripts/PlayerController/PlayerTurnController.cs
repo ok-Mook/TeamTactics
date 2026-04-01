@@ -95,6 +95,7 @@ public class PlayerTurnController : MonoBehaviour
 			mode = ActionMode.None;
 			selectedAbility = null;
 			turnController.turn = Turn.Enemy;
+			turnController.ProcessTeamStatusEffects(Team.Enemy); // Process Enemy Status Effects
 		}
 
 		if (turnController.turn == Turn.Enemy) {return;}
@@ -295,6 +296,8 @@ public class PlayerTurnController : MonoBehaviour
 				break;
 		}
 	}
+
+
 
 
 }

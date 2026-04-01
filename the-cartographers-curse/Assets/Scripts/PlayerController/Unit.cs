@@ -1,268 +1,386 @@
-using System;
+using System.Collections.Generic;
+using Combat;
 using UnityEngine;
 using UnityEngine.Tilemaps;
-using Combat;
-using System.Collections.Generic;
 
-public enum Team { Player, Enemy, Neutral }
+public enum Team
+{ Player, Enemy, Neutral }
 
-public enum Type { Shade, Skeleton, Revanent, Robber, Templar }
+public enum Type
+{ Shade, Skeleton, Revanent, Robber, Templar }
 
 public class Unit : MonoBehaviour, IMovable, IDamageable
 {
+	// Base Stats
+	[Header("Base Stats")] 
+	[Min(1)] public int STR = 1;
+	[Min(1)] public int END = 1;
+	[Min(1)] public int INT = 1;
+	[Min(1)] public int AGI = 1;
+	[Min(1)] public int DEX = 1;
 
-    // Base Stats
-    [Header("Base Stats")]
-    [Min(1)] public int STR = 1;
-    [Min(1)] public int END = 1;
-    [Min(1)] public int INT = 1;
-    [Min(1)] public int AGI = 1;
-    [Min(1)] public int DEX = 1;
-    
-    // Growth Rates
-    [Header("Growth Rates")]
-    [Range(0, 100)]public int strGrowth = 0;
-    [Range(0, 100)]public int endGrowth = 0;
-    [Range(0, 100)]public int intGrowth = 0;
-    [Range(0, 100)]public int agiGrowth = 0;
-    [Range(0, 100)]public int dexGrowth = 0;
+	// Stat Modifiers
+	public int currentStr
+	{
+		get
+		{
+			int total = STR;
+			foreach (var effect in activeEffects)
+			{total += effect.ability.strModifier;
+			}
+			return Mathf.Max(1, total);
+		}
+	}
+	
+	public int currentEnd
+	{
+		get
+		{
+			int total = END;
+			foreach (var effect in activeEffects)
+			{total += effect.ability.endModifier;
+			}
+			return Mathf.Max(1, total);
+		}
+	}
+	
+	public int currentInt
+	{
+		get
+		{
+			int total = INT;
+			foreach (var effect in activeEffects)
+			{total += effect.ability.intModifier;
+			}
+			return Mathf.Max(1, total);
+		}
+	}
+	
+	public int currentAgi
+	{
+		get
+		{
+			int total = AGI;
+			foreach (var effect in activeEffects)
+			{total += effect.ability.agiModifier;
+			}
+			return Mathf.Max(1, total);
+		}
+	}
+	
+	public int currentDex
+	{
+		get
+		{
+			int total = DEX;
+			foreach (var effect in activeEffects)
+			{total += effect.ability.dexModifier;
+			}
+			return total;
+		}
+	}
 
-    // Leveling stuff
-    [Header("Level Stats")]
-    [Min(1)] public int level = 1;
-    public int maxExp = 100;
-    public int currExp = 0;
-    public int expYield = 0;
+	public int unitActions = 1;
+	
+	// Movement Stats
+	public int MovementRange => currentAgi;
+	public bool CanMove => IsAlive;
+	
+	// HP
+	public int MaxHP => currentEnd * 3;
+	public int CurrentHP { get; private set; }
+	public bool IsAlive => CurrentHP > 0;
+	
+	// Mana
+	public int MaxMana => currentInt * 3;
+	public int currentMana { get; private set; }
 
-    // Attack Data
-    [SerializeField] private List<UnitAbility> abilities = new();
-    public IReadOnlyList<UnitAbility> Abilities => abilities;
-    public UnitAbility DefaultAbility => (abilities != null && abilities.Count > 0) ? abilities[0] : null;
-    
-    // GroundMap
-    [SerializeField] private Tilemap groundMap;
-    
-    // Team
-    [SerializeField] private Team team;
-    public Team Team => team;
-    
-    // Unit Type
-    [SerializeField] private Type type;
-    public Type Type => type;
-    
-    // HP
-    private int hp;
-    public int MaxHP => END * 3;
-    public int CurrentHP => hp;
-    public bool IsAlive => hp > 0;
-    
-    // Mana
-    private int mana;
-    public int MaxMana => INT * 3;
-    public int currentMana => mana;
-    
-    // Stats
-    public int MovementRange => AGI;
-    public int Strength => STR;
-    public int StrengthDamageBonus => STR / 2; // +1 melee attackdamage per 2 strength
-    public int DexterityDamageBonus => DEX / 2; // +1 ranged attackdamage per 2 dex
-    public float CriticalStrikeChance => DEX * 0.02f; // TODO
-    
-    // Actions
-	public bool hasMoved = false;
-	public bool hasActed = false;
-	public bool hasWaited = false;
-    public bool CanMove => IsAlive;
+	// Growth Rates
+	[Header("Growth Rates")] 
+	[Range(0, 100)] public int strGrowth;
+	[Range(0, 100)] public int endGrowth;
+	[Range(0, 100)] public int intGrowth;
+	[Range(0, 100)] public int agiGrowth;
+	[Range(0, 100)] public int dexGrowth;
 
-    [Header("Death")]
-    public Sprite deathSprite;
-    private SpriteRenderer spriteRenderer;
-    private Collider2D col;
+	// Leveling stuff
+	[Header("Level Stats")] 
+	[Min(1)] public int level = 1;
+	public int maxExp = 100;
+	public int currExp;
+	public int expYield;
 
-    private void Awake()
-    {
-        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-        col = GetComponentInChildren<Collider2D>();
-        hp = MaxHP / 2;
-        mana = MaxMana;
-    }
+	// Attack Data
+	[SerializeField] private List<UnitAbility> abilities = new();
 
-    public void AssignGroundMap()
-    {
-        groundMap = GameObject.Find("Tilemap").GetComponent<Tilemap>();
-    }
+	// GroundMap
+	[SerializeField] private Tilemap groundMap;
 
-    public float GetResistanceMultiplier(DamageType damageType)
-    {
-        switch (type)
-        {
-            case Type.Shade:
-                switch (damageType)
-                {
-                    // TODO : Add Weapon Materials (ex: would be weak to silver]
-                    // Weak
-                    case DamageType.Spirit:
-                        return 1.25f;
-                    
-                    // Resitant
-                    case DamageType.Ash:
-                        return 0.5f;
-                    
-                    // Immune
-                    case DamageType.Stab:
-                    case DamageType.Slash:
-                    case DamageType.Blunt:
-                    case DamageType.Bone:
-                        return 0f;
-                    
-                    default:
-                        return 1f;
-                }
-                
-            case Type.Skeleton:
-                switch (damageType)
-                {
-                    // Weak
-                    case DamageType.Blunt:
-                    case DamageType.Bone:
-                        return 1.25f;
-                    
-                    // Resitant
-                    case DamageType.Stab:
-                    case DamageType.Slash:
-                    case DamageType.Ash: // Unsure 
-                        return 0.5f;
-                    
-                    default:
-                        return 1f;
-                }
+	// Team
+	[SerializeField] private Team team;
+	public Team Team => team;
 
-            case Type.Revanent:
-                switch (damageType)
-                {
-                    // Weak
-                    case DamageType.Ash:
-                    case DamageType.Spirit:
-                        return 1.25f;
-                    
-                    default:
-                        return 1f;
-                }
-                
-            case Type.Robber:
-                switch (damageType)
-                {
-                    // Weak
-                    case DamageType.Ash:
-                    case DamageType.Bone:
-                        return 1.25f;
-                    
-                    default:
-                        return 1f;
-                }
-                    
-            case Type.Templar:
-                switch (damageType)
-                {
-                    // Weak
-                    case DamageType.Ash:
-                    case DamageType.Bone:
-                        return 1.25f;
-                    
-                    // Resistant
-                    case DamageType.Slash:
-                    case DamageType.Stab:
-                    case DamageType.Blunt:
-                        return .5f;
-                    
-                    // Immune
-                    case DamageType.Spirit:
-                        return 0f;
-                    
-                    default:
-                        return 1f;
-                }
-            default:
-                return 1f;
-        }
-    }
-    
-    public bool TakeDamage(int amount, DamageType damageType)
-    {
-        if (!IsAlive) return false;
-        if (amount <= 0) return false;
-        float multiplier = GetResistanceMultiplier(damageType);
-        int damage = Mathf.FloorToInt(amount * multiplier);
-        Debug.Log("Original Damage: {" + amount + "} -- Damage Multiplier: {" + multiplier + "} -- Final Damage: {" + damage + "}");
+	// Unit Type
+	[SerializeField] private Type type;
+	public Type Type => type;
 
-        hp = Mathf.Max(0, hp - damage);
-        Debug.Log($"{name} of unitType {type} took {damage} of damageType {damageType}. HP is now {hp}/{MaxHP}");
-        //Debug.Log("Name: {" + name + "} of unitType: {" + type + "} took {" + damage + "} damage of type {" + damageType + "}. HP now {hp}/{MaxHP}");
+	// Actions
+	public bool hasMoved;
+	public bool hasActed;
+	public bool hasWaited;
 
-        if (hp == 0) Die();
-        return true;
-    }
+	[Header("Death")]
+	public Sprite deathSprite;
 
-	public bool HealDamage(int amount) {
+	// Active Effects
+	private readonly List<ActiveEffect> activeEffects = new();
+	private Collider2D col;
+	private SpriteRenderer spriteRenderer;
+	
+	// Abilities
+	public IReadOnlyList<UnitAbility> Abilities => abilities;
+	public UnitAbility DefaultAbility => abilities != null && abilities.Count > 0 ? abilities[0] : null;
+	
+	// Bonuses
+	public int StrengthDamageBonus => currentStr / 2; // +1 melee attackdamage per 2 strength
+	public int DexterityDamageBonus => currentDex / 2; // +1 ranged attackdamage per 2 dex
+	public float CriticalStrikeChance => currentDex * 0.02f; // TODO
+
+
+	private void Awake()
+	{
+		spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+		col = GetComponentInChildren<Collider2D>();
+		CurrentHP = MaxHP;
+		currentMana = MaxMana;
+	}
+
+	public bool TakeDamage(int amount, DamageType damageType)
+	{
 		if (!IsAlive) return false;
 		if (amount <= 0) return false;
-        if (hp == MaxHP)
-        {
-            Debug.Log("Unit is already at full health...");
-            return false;
-        }
-		hp = Mathf.Clamp(hp + amount,  0, MaxHP);
-		Debug.Log($"{name} healed {amount}. HP now {hp}/{MaxHP}");
-        return true;
-    }
+		var multiplier = GetResistanceMultiplier(damageType);
+		var damage = Mathf.FloorToInt(amount * multiplier);
+		Debug.Log("Original Damage: {" + amount + "} -- Damage Multiplier: {" + multiplier + "} -- Final Damage: {" +
+		          damage + "}");
 
-    private void Die()
-    {
-        Debug.Log($"{name} died.");
+		CurrentHP = Mathf.Max(0, CurrentHP - damage);
+		Debug.Log($"{name} of unitType {type} took {damage} of damageType {damageType}. HP is now {CurrentHP}/{MaxHP}");
+		//Debug.Log("Name: {" + name + "} of unitType: {" + type + "} took {" + damage + "} damage of type {" + damageType + "}. HP now {hp}/{MaxHP}");
 
-        if (spriteRenderer != null && deathSprite != null)
-            spriteRenderer.sprite = deathSprite;
+		if (CurrentHP == 0) Die();
+		return true;
+	}
 
-        if (col != null)
-            col.enabled = false;
-    }
-    
-    public void MoveTo(Vector3Int cell)
-    {
-        if (groundMap == null)
-        {
-            Debug.LogError($"{name} has no groundMap assigned.");
-            return;
-        }
-        
-        Vector3 pos = groundMap.GetCellCenterWorld(cell);
-        pos.z = transform.position.z;
-        transform.position = pos;
-        //Debug.Log($"{name} moved to {pos}");
-    }
-    
-    public void AddAbility(UnitAbility ability)
-    {
-        if (!abilities.Contains(ability))
-            abilities.Add(ability);
-    }
+	public bool HealDamage(int amount)
+	{
+		if (!IsAlive) return false;
+		if (amount <= 0) return false;
+		if (CurrentHP == MaxHP)
+		{
+			Debug.Log("Unit is already at full health...");
+			return false;
+		}
 
-    public void RemoveAbility(UnitAbility ability)
-    {
-        abilities.Remove(ability);
-    }
+		CurrentHP = Mathf.Clamp(CurrentHP + amount, 0, MaxHP);
+		Debug.Log($"{name} healed {amount}. HP now {CurrentHP}/{MaxHP}");
+		return true;
+	}
 
-    public void LevelUp()
-    {
-        level += 1;
-        currExp = currExp - maxExp;
-        maxExp += 100;
+	public void MoveTo(Vector3Int cell)
+	{
+		if (groundMap == null)
+		{
+			Debug.LogError($"{name} has no groundMap assigned.");
+			return;
+		}
 
-        // Calculate stat gains
-        if(UnityEngine.Random.Range(0, 100) <= strGrowth) STR++; // str
-        if(UnityEngine.Random.Range(0, 100) <= endGrowth) END++; // end
-        if(UnityEngine.Random.Range(0, 100) <= intGrowth) INT++; // int
-        if(UnityEngine.Random.Range(0, 100) <= agiGrowth) AGI++; // agi
-        if(UnityEngine.Random.Range(0, 100) <= dexGrowth) DEX++; // dex
-    }
+		var pos = groundMap.GetCellCenterWorld(cell);
+		pos.z = transform.position.z;
+		transform.position = pos;
+		//Debug.Log($"{name} moved to {pos}");
+	}
+
+	public void AssignGroundMap()
+	{
+		groundMap = GameObject.Find("Tilemap").GetComponent<Tilemap>();
+	}
+
+	public void ApplyEffect(Unit source, UnitAbility ability)
+	{
+		if (ability == null || !ability.appliesTimedEffect) return;
+
+		if (!ability.isStackable)
+		{
+			foreach (var effect in activeEffects)
+			{
+				if (effect.ability == ability)
+				{
+					effect.turnsRemaining = ability.numberOfTurns;
+					return;
+				}
+			}
+		}
+
+		activeEffects.Add(new ActiveEffect(source, ability));
+		Debug.Log($"Defender: {name} has had {ability.abilityName} applied to them for {ability.numberOfTurns}");
+	}
+
+	public void ProcessStatusEffects()
+	{
+		for (int i = activeEffects.Count - 1; i >= 0; i--)
+		{
+			ActiveEffect effect = activeEffects[i];
+
+			if (effect.ability == null)
+			{
+				activeEffects.RemoveAt(i);
+				continue;
+			}
+
+			if (effect.ability.damagePerTurn > 0)
+			{
+				TakeDamage(effect.ability.damagePerTurn, effect.ability.type);
+			}
+
+			effect.turnsRemaining--;
+
+			if (effect.turnsRemaining <= 0)
+			{
+				activeEffects.RemoveAt(i);
+			}
+		}
+	}
+
+	public float GetResistanceMultiplier(DamageType damageType)
+	{
+		switch (type)
+		{
+			case Type.Shade:
+				switch (damageType)
+				{
+					// TODO : Add Weapon Materials (ex: would be weak to silver]
+					// Weak
+					case DamageType.Spirit:
+						return 1.25f;
+
+					// Resitant
+					case DamageType.Ash:
+						return 0.5f;
+
+					// Immune
+					case DamageType.Stab:
+					case DamageType.Slash:
+					case DamageType.Blunt:
+					case DamageType.Bone:
+						return 0f;
+
+					default:
+						return 1f;
+				}
+
+			case Type.Skeleton:
+				switch (damageType)
+				{
+					// Weak
+					case DamageType.Blunt:
+					case DamageType.Bone:
+						return 1.25f;
+
+					// Resitant
+					case DamageType.Stab:
+					case DamageType.Slash:
+					case DamageType.Ash: // Unsure 
+						return 0.5f;
+
+					default:
+						return 1f;
+				}
+
+			case Type.Revanent:
+				switch (damageType)
+				{
+					// Weak
+					case DamageType.Ash:
+					case DamageType.Spirit:
+						return 1.25f;
+
+					default:
+						return 1f;
+				}
+
+			case Type.Robber:
+				switch (damageType)
+				{
+					// Weak
+					case DamageType.Ash:
+					case DamageType.Bone:
+						return 1.25f;
+
+					default:
+						return 1f;
+				}
+
+			case Type.Templar:
+				switch (damageType)
+				{
+					// Weak
+					case DamageType.Ash:
+					case DamageType.Bone:
+						return 1.25f;
+
+					// Resistant
+					case DamageType.Slash:
+					case DamageType.Stab:
+					case DamageType.Blunt:
+						return .5f;
+
+					// Immune
+					case DamageType.Spirit:
+						return 0f;
+
+					default:
+						return 1f;
+				}
+			default:
+				return 1f;
+		}
+	}
+
+	private void Die()
+	{
+		Debug.Log($"{name} died.");
+
+		if (spriteRenderer != null && deathSprite != null)
+			spriteRenderer.sprite = deathSprite;
+
+		if (col != null)
+			col.enabled = false;
+	}
+
+	// For Item Abilities Later TODO
+	public void AddAbility(UnitAbility ability)
+	{
+		if (!abilities.Contains(ability))
+			abilities.Add(ability);
+	}
+	public void RemoveAbility(UnitAbility ability)
+	{
+		abilities.Remove(ability);
+	}
+	// For Item Abilities Later TODO
+
+	public void LevelUp()
+	{
+		level += 1;
+		currExp = currExp - maxExp;
+		maxExp += 100;
+
+		// Calculate stat gains
+		if (Random.Range(0, 100) < strGrowth) STR++; // str
+		if (Random.Range(0, 100) < endGrowth) END++; // end
+		if (Random.Range(0, 100) < intGrowth) INT++; // int
+		if (Random.Range(0, 100) < agiGrowth) AGI++; // agi
+		if (Random.Range(0, 100) < dexGrowth) DEX++; // dex
+	}
 }
