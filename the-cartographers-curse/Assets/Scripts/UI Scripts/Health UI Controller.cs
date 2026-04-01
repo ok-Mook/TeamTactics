@@ -35,6 +35,17 @@ public class HealthUIController : MonoBehaviour
     // Enemy UI Elements
     private Label enemyHPText;
     private Label enemyExpYield;
+    private Image enemyTypeIcon;
+
+    // Enemy Stat Elements
+    private VisualElement enemyStatTray;
+    private Button enemyStatView;
+    private bool isEDown = false;
+    private Label eStr;
+    private Label eEnd;
+    private Label eInt;
+    private Label eAgi;
+    private Label eDex;
     
     // Damage Number
     private Label dmgNumber;
@@ -64,9 +75,21 @@ public class HealthUIController : MonoBehaviour
 
         playerStatView.clicked += () => DisplayPlayerStats();
 
+        // Enemy UI Elements
         enemyHPText = enemyElements.Q<Label>("EnemyHealthLabel");
         enemyExpYield = enemyElements.Q<Label>("EnemyEXP");
+        enemyTypeIcon = enemyElements.Q<Image>("EnemyTypeIcon");
 
+        // Enemy Stat Tray
+        enemyStatTray = enemyElements.Q<VisualElement>("StatTray");
+        enemyStatView = enemyStatTray.Q<Button>("EStatDisplayButton");
+        eStr = enemyStatTray.Q<Label>("STR");
+        eEnd = enemyStatTray.Q<Label>("END");
+        eInt = enemyStatTray.Q<Label>("INT");
+        eAgi = enemyStatTray.Q<Label>("AGI");
+        eDex = enemyStatTray.Q<Label>("DEX");
+
+        enemyStatView.clicked += () => DisplayEnemyStats();
 
         HideUI();
     }
@@ -102,6 +125,7 @@ public class HealthUIController : MonoBehaviour
     {
         currentEnemyUnit = null;
         enemyElements.style.display = DisplayStyle.None;
+        if(isEDown) DisplayPlayerStats();
     }
 
     public void SetPlayerHP(Unit selectedUnit)
@@ -145,6 +169,31 @@ public class HealthUIController : MonoBehaviour
         enemyElements.style.display = DisplayStyle.Flex;
         enemyHPText.text = "Enemy HP: " + selectedUnit.CurrentHP + "/" + selectedUnit.MaxHP;
         enemyExpYield.text = "Drops " + selectedUnit.expYield + " EXP";
+
+        switch(selectedUnit.Type)
+        {
+            case Type.Revanent:
+                enemyTypeIcon.sprite = Resources.Load<Sprite>("Test Sprites/TypeIcons/Revenant");
+                break;
+            case Type.Robber:
+                enemyTypeIcon.sprite = Resources.Load<Sprite>("Test Sprites/TypeIcons/Robber");
+                break;
+            case Type.Templar:
+                enemyTypeIcon.sprite = Resources.Load<Sprite>("Test Sprites/TypeIcons/Templar");
+                break;
+            case Type.Skeleton:
+                enemyTypeIcon.sprite = Resources.Load<Sprite>("Test Sprites/TypeIcons/Skeleton");
+                break;
+            case Type.Shade:
+                enemyTypeIcon.sprite = Resources.Load<Sprite>("Test Sprites/TypeIcons/Spectre");
+                break;
+        }
+        // Set Stats
+        eStr.text = "STR: " + selectedUnit.STR;
+        eEnd.text = "END: " + selectedUnit.END;
+        eInt.text = "INT: " + selectedUnit.INT;
+        eAgi.text = "AGI: " + selectedUnit.AGI;
+        eDex.text = "DEX: " + selectedUnit.DEX;
     }
 
     public void DisplayPlayerStats()
@@ -157,6 +206,18 @@ public class HealthUIController : MonoBehaviour
             Tween.Position(playerStatTray.transform, playerStatTray.transform.position - new Vector3(0, 240, 0), 0.5f);
         }
         isPDown = !isPDown;
+    }
+
+    public void DisplayEnemyStats()
+    {
+        if(!isEDown)
+        {
+            Tween.Position(enemyStatTray.transform, enemyStatTray.transform.position + new Vector3(0, 240, 0), 0.5f);    
+        } else
+        {
+            Tween.Position(enemyStatTray.transform, enemyStatTray.transform.position - new Vector3(0, 240, 0), 0.5f);
+        }
+        isEDown = !isEDown;
     }
 
 

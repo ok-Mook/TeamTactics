@@ -26,7 +26,7 @@ public class LobbyController : MonoBehaviour
     void Awake()
 	{
 		interact = InputSystem.actions.FindAction("Interact");
-        openmenu = InputSystem.actions.FindAction("OpenMenuTest");
+        openmenu = InputSystem.actions.FindAction("Crouch");
     }
 
     // Update is called once per frame
