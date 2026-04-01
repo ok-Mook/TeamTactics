@@ -85,6 +85,7 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
         col = GetComponentInChildren<Collider2D>();
         hp = MaxHP;
         mana = MaxMana;
+        AssignGroundMap();
     }
 
     public void AssignGroundMap()
