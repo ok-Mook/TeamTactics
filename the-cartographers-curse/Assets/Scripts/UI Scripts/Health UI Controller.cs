@@ -6,6 +6,11 @@ public class HealthUIController : MonoBehaviour
 {
     [SerializeField] private UIDocument HealthUI;
 
+    
+    private Unit currentPlayerUnit;
+    private Unit currentEnemyUnit;
+    
+    
     // Hierarchy Elements for different UI collections
     private VisualElement root;
     private VisualElement playerElements;
@@ -88,6 +93,22 @@ public class HealthUIController : MonoBehaviour
 
         HideUI();
     }
+    
+    void Update()
+    {
+        if (currentPlayerUnit != null)
+        {
+            playerHPText.text = "Player HP: " + currentPlayerUnit.CurrentHP + "/" + currentPlayerUnit.MaxHP;
+            playerLevelText.text = "Level " + currentPlayerUnit.level;
+            playerExpText.text = "Exp: " + currentPlayerUnit.currExp + "/" + currentPlayerUnit.maxExp;
+        }
+
+        if (currentEnemyUnit != null)
+        {
+            enemyHPText.text = "Enemy HP: " + currentEnemyUnit.CurrentHP + "/" + currentEnemyUnit.MaxHP;
+            enemyExpYield.text = "Drops " + currentEnemyUnit.expYield + " EXP";
+        }
+    }
 
     public void HideUI()
     {
@@ -96,17 +117,20 @@ public class HealthUIController : MonoBehaviour
     }
     public void HidePlayerUI()
     {
+        currentPlayerUnit = null;
         playerElements.style.display = DisplayStyle.None;
         if(isPDown) DisplayPlayerStats();
     }
     public void HideEnemyUI()
     {
+        currentEnemyUnit = null;
         enemyElements.style.display = DisplayStyle.None;
         if(isEDown) DisplayPlayerStats();
     }
 
     public void SetPlayerHP(Unit selectedUnit)
     {
+        currentPlayerUnit = selectedUnit;
         playerElements.style.display = DisplayStyle.Flex;
         playerHPText.text = "Player HP: " + selectedUnit.CurrentHP + "/" + selectedUnit.MaxHP;
         playerLevelText.text = "Level " + selectedUnit.level;
@@ -141,6 +165,7 @@ public class HealthUIController : MonoBehaviour
 
     public void SetEnemyHP(Unit selectedUnit)
     {
+        currentEnemyUnit = selectedUnit;
         enemyElements.style.display = DisplayStyle.Flex;
         enemyHPText.text = "Enemy HP: " + selectedUnit.CurrentHP + "/" + selectedUnit.MaxHP;
         enemyExpYield.text = "Drops " + selectedUnit.expYield + " EXP";
