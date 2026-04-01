@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Combat;
@@ -20,11 +21,12 @@ public class GridActionResolver : MonoBehaviour
 
     // implement this a bit more professionally later
     private bool keyCollected = false;
+	public bool lobbyStaircase = false;
 
 
 	// TODO : Should be able to Move AND Attack
 
-	public bool TryMove(Unit unit, Vector3Int targetCell, MoveRangeOverlay moveOverlay) {
+	public bool TryMove(Unit unit, Vector3Int targetCell, MoveRangeOverlay moveOverlay, bool inLobby = false) {
 		
 		if (unit == null) return false;
 		
@@ -33,7 +35,7 @@ public class GridActionResolver : MonoBehaviour
 		Collider2D hit = Physics2D.OverlapPoint((Vector2)targetCenter, unitLayerMask);
 		
 		// Tile is out of range
-		if (!moveOverlay.IsInRange(targetCell))
+		if (!moveOverlay.IsInRange(targetCell) && !inLobby)
 		{
 			Debug.Log("Tile Out Of Range");
 			return false;
@@ -64,6 +66,11 @@ public class GridActionResolver : MonoBehaviour
 		{
 			if (keyCollected || !hit.GetComponent<Staircase>().needsKey)
 			{
+				if(inLobby)
+				{
+					lobbyStaircase = true;
+					return true;
+				}
 				SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
 				
 			}
@@ -89,12 +96,12 @@ public class GridActionResolver : MonoBehaviour
 		}
 		
         if (!defender.IsAlive) { // If Defender dead -> can move
-	        Debug.Log("Stop! They're already dead!");
+	        //Debug.Log("Stop! They're already dead!");
 			// mover.MoveTo(targetCell); 
 			return true;
 		}
         
-        if (defender != null && defender.Team != attacker.Team && defender.IsAlive)
+        if (defender != null && defender.IsAlive)
         {
             Vector3Int attackerCell = tilemap.WorldToCell(attacker.transform.position);
             Vector3Int defenderCell = tilemap.WorldToCell(defender.transform.position);
@@ -108,18 +115,24 @@ public class GridActionResolver : MonoBehaviour
 			if (ability.InRange(attackerCell, defenderCell, ability.maxRange))
 			{
 				Combat.Resolve(attacker, defender, ability);
-				Debug.Log($"Attacker attacked from {attackerCell} to {defenderCell} and did {ability.damage} damage.");
-				attacker.hasActed = true;
+				// add exp if killed
+				if(!defender.IsAlive && defender.Team != attacker.Team)
+				{
+					attacker.currExp += defender.expYield;
+					if(attacker.currExp >= attacker.maxExp)
+					{
+						attacker.LevelUp();
+					}
+				}
+				attacker.actionsRemaining -= 1;
+				if  (attacker.actionsRemaining <= 0) attacker.hasActed = true;
 				return true;
 			}
-			else
-			{
-				Debug.Log("Attacker is not in attack range.");
-				return false;
-			}
+			Debug.Log("Attacker is not in attack range.");
+			return false;
         }
-
-        Debug.Log("Tile occupied by friendly or non-unit");
+        
+        Debug.Log("Tile occupied by non-interactable entity.");
         return false;
     }
 }

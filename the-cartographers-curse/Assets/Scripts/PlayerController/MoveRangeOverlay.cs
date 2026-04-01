@@ -8,12 +8,15 @@ public class MoveRangeOverlay : MonoBehaviour
     [SerializeField] private Tilemap wallMap;
     [SerializeField] private Tilemap overlayMap;
     [SerializeField] private Tile moveOverlayTile;
-    [SerializeField] private Tile abilityOverlayTile;
+    [SerializeField] private Tile attackOverlayTile;
+    [SerializeField] private Tile healOverlayTile;
+    [SerializeField] private GridOccupancy occupancy;
     private Tile overlayTile;
     
 
     private readonly HashSet<Vector3Int> inRange = new();
     private readonly HashSet<Vector3Int> moveCells = new();
+    public readonly HashSet<Unit> inRangeUnits = new();
 
     public bool IsInRange(Vector3Int cell) => inRange.Contains(cell);
     public bool IsMoveCell(Vector3Int cell) => moveCells.Contains(cell);
@@ -21,11 +24,12 @@ public class MoveRangeOverlay : MonoBehaviour
     public IReadOnlyCollection<Vector3Int> InRangeCells => inRange;
     public IReadOnlyCollection<Vector3Int> MoveCells => moveCells;
 
-    public void FindPath(Vector3Int startCell, int minRange, int maxRange, HashSet<Vector3Int> occupiedCells, bool IsAbility)
+    public void FindPath(Vector3Int startCell, int minRange, int maxRange, HashSet<Vector3Int> occupiedCells, UnitAbility ability)
     {
         HideTiles();
         inRange.Clear();
         moveCells.Clear();
+        inRangeUnits.Clear();
 
         Queue<Vector3Int> queue = new();
         Dictionary<Vector3Int, int> dist = new();
@@ -36,7 +40,11 @@ public class MoveRangeOverlay : MonoBehaviour
         inRange.Add(startCell);
         moveCells.Add(startCell);
         overlayTile = moveOverlayTile;
-        if (IsAbility) overlayTile = abilityOverlayTile;
+        if (ability != null)
+        {
+            if (ability.isHeal || ability.isBuff) overlayTile = healOverlayTile;
+            else overlayTile = attackOverlayTile;
+        }
         overlayMap.SetTile(startCell, overlayTile);
 
         while (queue.Count > 0)
@@ -66,11 +74,18 @@ public class MoveRangeOverlay : MonoBehaviour
                 {
                     inRange.Add(cell); // Include Enemies
                     overlayMap.SetTile(cell, overlayTile);
+                    moveCells.Add(cell);  
                 }
 
                 // Can't path through occupied tiles [except starting cell]
-                if (occupiedCells.Contains(cell) && cell != startCell) continue;
-                moveCells.Add(cell);
+                if (occupiedCells.Contains(cell) && cell != startCell)
+                {
+                    occupancy.TryGetUnitAtCell(cell, out Unit curUnit);
+                    inRangeUnits.Add(curUnit);
+                    continue;
+                }
+                
+                 
                 
                 if (newDist < maxRange)
                 {

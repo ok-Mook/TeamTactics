@@ -1,23 +1,65 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public enum Turn
 {
-    Player,
-    Enemy
+	Player,
+	Enemy,
+	Lobby
 }
 
 public class TurnController : MonoBehaviour
 {
-    [SerializeField] public Turn turn = Turn.Player;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
+	private InputAction closeGame;
+	[SerializeField] public Turn turn = Turn.Player;
+	[SerializeField] public GameObject spawnPoints = null;
+	[SerializeField] private GameObject playerList;
+	// Start is called once before the first execution of Update after the MonoBehaviour is created
+	void Start()
+	{
+		closeGame = InputSystem.actions.FindAction("CloseGame");
+		// only case this doesn't happen is if the turn is manually set to a different one. Say, in the lobby
+		if(turn == Turn.Player)
+		{
+			// TODO: Initialize player spawns and turns
+			playerList = GameObject.Find("PlayerList");
+			int ctr = 0;
+			foreach(Transform player in playerList.transform)
+			{
+				var playerUnit = player.GetComponent<Unit>();
+				playerUnit.hasMoved = false;
+				playerUnit.actionsRemaining = playerUnit.currentMaxActions;
+				playerUnit.hasMoved = false;
+				playerUnit.hasWaited = false;
+				playerUnit.AssignGroundMap();
+				player.position = spawnPoints.transform.GetChild(ctr).position;
+				ctr++;
+			}
+			Destroy(spawnPoints);
+		}
         
-    }
+	}
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+	// Update is called once per frame
+	void Update()
+	{
+        if(closeGame.WasPressedThisFrame())
+		{
+			Application.Quit();
+		}
+	}
+	
+	public void ProcessTeamStatusEffects(Team team)
+	{
+		var allUnits = FindObjectsOfType<Unit>();
+		foreach (var unit in allUnits)
+		{
+			if (unit == null) continue;
+			if (!unit.IsAlive) continue;
+			if (unit.Team != team) continue;
+
+			unit.ProcessStatusEffects();
+		}
+	}
+	
 }

@@ -30,6 +30,21 @@ public class GridOccupancy : MonoBehaviour
         }
     }
 
+    public void PrintOccupiedCells()
+    {
+        if (occupiedCells.Count > 0)
+        {
+            foreach (var c in occupiedCells)
+            {   
+                TryGetUnitAtCell(c, out Unit curOccupant);
+                Debug.Log(curOccupant.Team + " at " + c);
+            }
+        } else
+        {
+            Debug.Log("No occupied tiles");
+        }
+    }
+
     public bool IsOccupied(Vector3Int cell) => occupiedCells.Contains(cell);
 
     public bool TryGetUnitAtCell(Vector3Int cell, out Unit unit) =>
