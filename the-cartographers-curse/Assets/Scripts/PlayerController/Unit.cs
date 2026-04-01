@@ -110,6 +110,7 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 	public bool CanMove => IsAlive;
 	
 	// HP
+	public int BaseMaxHP => END * 3;
 	public int MaxHP => currentEnd * 3;
 	public int CurrentHP { get; private set; }
 	public bool IsAlive => CurrentHP > 0;
@@ -197,7 +198,7 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 	{
 		if (!IsAlive) return false;
 		if (amount <= 0) return false;
-		if (CurrentHP == MaxHP)
+		if (CurrentHP >= MaxHP)
 		{
 			Debug.Log("Unit is already at full health...");
 			return false;
@@ -227,9 +228,39 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 		groundMap = GameObject.Find("Tilemap").GetComponent<Tilemap>();
 	}
 
+	private void ReconcileHP(int oldMaxHP, int oldBaseMaxHP)
+	{
+		int newMaxHP = MaxHP;
+		int newBaseMaxHP = BaseMaxHP;
+
+		// Max HP decreased: clamp down
+		if (newMaxHP < oldMaxHP)
+		{
+			CurrentHP = Mathf.Min(CurrentHP, newMaxHP);
+		}
+		
+		// Max HP increased: only grant HP for bonus max above base
+		else if (newMaxHP > oldMaxHP)
+		{
+			int oldBonusHP = Mathf.Max(0, oldMaxHP - oldBaseMaxHP);
+			int newBonusHP = Mathf.Max(0, newMaxHP - newBaseMaxHP);
+
+			int bonusIncrease = newBonusHP - oldBonusHP;
+			if (bonusIncrease > 0)
+			{
+				CurrentHP += bonusIncrease;
+			}
+
+			CurrentHP = Mathf.Clamp(CurrentHP, 0, newMaxHP);
+		}
+	}
+	
 	public void ApplyEffect(Unit source, UnitAbility ability)
 	{
 		if (ability == null || !ability.appliesTimedEffect) return;
+
+		int oldMaxHP = MaxHP;
+		int oldBaseMaxHP = BaseMaxHP;
 
 		if (!ability.isStackable)
 		{
@@ -244,11 +275,16 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 		}
 
 		activeEffects.Add(new ActiveEffect(source, ability));
-		Debug.Log($"Defender: {name} has had {ability.abilityName} applied to them for {ability.numberOfTurns}");
+		ReconcileHP(oldMaxHP, oldBaseMaxHP);
+
+		Debug.Log($"Defender: {name} has had {ability.abilityName} applied to them for {ability.numberOfTurns} turns.");
 	}
 
 	public void ProcessStatusEffects()
 	{
+		int oldMaxHP = MaxHP;
+		int oldBaseMaxHP = BaseMaxHP;
+
 		for (int i = activeEffects.Count - 1; i >= 0; i--)
 		{
 			ActiveEffect effect = activeEffects[i];
@@ -271,6 +307,8 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 				activeEffects.RemoveAt(i);
 			}
 		}
+
+		ReconcileHP(oldMaxHP, oldBaseMaxHP);
 	}
 
 	public float GetResistanceMultiplier(DamageType damageType)
