@@ -81,4 +81,35 @@ public class Inventory : MonoBehaviour
     }
 
     public InventorySlot GetSlot(int index) => slots[index];
+
+    public void UseItem(int index, Unit user, Unit target)
+    {
+        if (index < 0 || index >= slots.Length) return;
+
+        InventorySlot slot = slots[index];
+
+        if (slot.IsEmpty) return;
+
+        ItemData item = slot.item;
+
+        if (item.useAbility != null)
+        {
+            var ability = item.useAbility;
+
+            if (ability.IsHeal)
+            {
+                target.HealDamage(ability.damage);
+            }
+            else
+            {
+                // TODO: other item types
+            }
+
+            slot.amount--;
+
+            if (slot.amount <= 0)
+                slot.Clear();
+        }
+        OnChanged?.Invoke();
+    }
 }

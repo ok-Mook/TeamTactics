@@ -48,8 +48,12 @@ public class InventoryUI : MonoBehaviour
 
     public void Refresh()
     {
+        if (currentInventory == null || slotUIs == null) return;
+
         for (int i = 0; i < slotUIs.Length; i++)
-            slotUIs[i].Render(inventory.GetSlot(i));
+        {
+            slotUIs[i].Render(currentInventory.GetSlot(i));
+        }
     }
 
     public void OnSlotLeftClick(int index)
@@ -100,9 +104,27 @@ public class InventoryUI : MonoBehaviour
         }
     }
 
+    private Inventory currentInventory;
+    public void SetInventory(Inventory inv)
+    {
+        if (currentInventory != null)
+        {
+            currentInventory.OnChanged -= Refresh;
+        }
+
+        currentInventory = inv;
+
+        if (currentInventory != null)
+        {
+            currentInventory.OnChanged += Refresh;
+        }
+
+        BuildGrid();
+        Refresh();
+    }
+
         public void OnSlotRightClick(int index)
     {
-        
+        // TODO: add functionality for right clicking an item
     }
-    
 }

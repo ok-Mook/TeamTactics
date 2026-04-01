@@ -6,10 +6,8 @@ public class InventoryToggleUI : MonoBehaviour
     public static bool IsInventoryOpen { get; private set; }
     public GameObject inventoryScreen;
 
-    void Awake()
-    {
-        DontDestroyOnLoad(gameObject);
-    }
+    [SerializeField] private InventoryUI inventoryUI;
+    [SerializeField] private PlayerTurnController playerController;
 
     private void Start()
     {
@@ -32,8 +30,41 @@ public class InventoryToggleUI : MonoBehaviour
     {
         if (inventoryScreen == null) return;
 
+        if (inventoryScreen.activeSelf)
+        {
+            CloseInventory();
+            return;
+        }
+
+        Unit selectedUnit = playerController.GetSelectedUnit();
+
+        if (selectedUnit == null)
+        {
+            Debug.Log("No unit selected!");
+            return;
+        }
+
+        if (selectedUnit.Inventory == null)
+        {
+            Debug.Log("Selected unit has no inventory!");
+            return;
+        }
+
         bool newState = !inventoryScreen.activeSelf;
         inventoryScreen.SetActive(newState);
         IsInventoryOpen = newState;
+
+        if (newState)
+        {
+            inventoryUI.SetInventory(selectedUnit.Inventory);
+        }
+    }
+
+    public void CloseInventory()
+    {
+        if (inventoryScreen == null) return;
+
+        inventoryScreen.SetActive(false);
+        IsInventoryOpen = false;
     }
 }

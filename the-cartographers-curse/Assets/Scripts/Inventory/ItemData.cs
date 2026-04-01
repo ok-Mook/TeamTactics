@@ -2,7 +2,7 @@ using UnityEngine;
 
 // Item types
 public enum ItemType {
-    Cosumable,
+    Consumable,
     KeyItem,
     Equipment,
     Material
@@ -18,4 +18,7 @@ public class ItemData : ScriptableObject
     public ItemType type;
 
     [Min(1)] public int maxStack = 1;
+
+    [Header("Consumable")]
+    public UnitAbility useAbility;
 }

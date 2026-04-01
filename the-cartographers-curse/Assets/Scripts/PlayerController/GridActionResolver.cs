@@ -18,7 +18,6 @@ public class GridActionResolver : MonoBehaviour
     [SerializeField] private Tilemap tilemap;
     [SerializeField] private LayerMask unitLayerMask;
 	[SerializeField] private CombatSystem Combat;
-	[SerializeField] private Inventory inventory;
 
     // implement this a bit more professionally later
     private bool keyCollected = false;
@@ -97,7 +96,7 @@ public class GridActionResolver : MonoBehaviour
     	// Pick up item if present
     	if (worldItemOnTile != null)
     	{
-        	worldItemOnTile.TryPickUp(inventory);
+        	worldItemOnTile.TryPickUp(unit.Inventory);
     	}
 
     	return true;

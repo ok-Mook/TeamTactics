@@ -49,6 +49,10 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
     // Unit Type
     [SerializeField] private Type type;
     public Type Type => type;
+
+    // Unit Inventory
+    [SerializeField] private Inventory inventory;
+    public Inventory Inventory => inventory;
     
     // HP
     private int hp;
@@ -85,6 +89,8 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
         col = GetComponentInChildren<Collider2D>();
         hp = MaxHP / 2;
         mana = MaxMana;
+
+        inventory = GetComponent<Inventory>();
     }
 
     public void AssignGroundMap()

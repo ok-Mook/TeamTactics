@@ -53,7 +53,7 @@ public class PlayerTurnController : MonoBehaviour
 	private void Update()
 	{  
 		// check if inventory open
-		if (InventoryToggleUI.IsInventoryOpen) return;
+		bool inventoryOpen = InventoryToggleUI.IsInventoryOpen;
 
 		// The "are you dead" check
 		bool allDead = true;
@@ -95,7 +95,10 @@ public class PlayerTurnController : MonoBehaviour
 			turnController.turn = Turn.Enemy;
 		}
 
-		if (turnController.turn == Turn.Enemy) {return;}
+		// TEMP: disable turn blocking
+		// if (turnController.turn == Turn.Enemy) {return;}
+
+		if (inventoryOpen) return;
 
 		// Right Click Exit
 		if (Mouse.current.rightButton.wasPressedThisFrame)
@@ -259,9 +262,16 @@ public class PlayerTurnController : MonoBehaviour
 	
 	private void OnWaitPressed() {
 		if (!hasSelection || selectedUnit == null) return;
+
 		selectedUnit.hasMoved = true;
 		selectedUnit.hasActed = true;
+		selectedUnit.hasWaited = true;
+
 		moveOverlay.HideTiles();
+
+		selectedAbility = null;
+		mode = ActionMode.None;
+
 		ClearSelection();
 	}
 	
@@ -293,5 +303,8 @@ public class PlayerTurnController : MonoBehaviour
 		}
 	}
 
-
+	public Unit GetSelectedUnit()
+	{
+		return selectedUnit;
+	}
 }
