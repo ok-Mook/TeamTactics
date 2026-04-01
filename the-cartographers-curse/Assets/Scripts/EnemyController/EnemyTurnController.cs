@@ -43,7 +43,7 @@ public class EnemyTurnController : MonoBehaviour
             {
                 occupancy.Rebuild();
                 // Draw UI Elements
-                Debug.Log(enemy.name + " pos: " + groundMap.WorldToCell(enemy.position));
+                //Debug.Log(enemy.name + " pos: " + groundMap.WorldToCell(enemy.position));
                 moveOverlay.FindPath(groundMap.WorldToCell(enemy.position), 0, enemy.GetComponent<Unit>().AGI, occupancy.OccupiedCells, null);
                 healthUI.SetEnemyHP(enemy.GetComponent<Unit>());
 
@@ -117,8 +117,8 @@ public class EnemyTurnController : MonoBehaviour
         yield return new WaitForSeconds(1f);
         Debug.Log("Switching back to player turn");
         moveOverlay.HideTiles();
-        turnController.ProcessTeamStatusEffects(Team.Player);
         turnController.turn = Turn.Player;
+        turnController.ProcessTeamStatusEffects(Team.Player);
         enemyRoutine = null;
     }
     

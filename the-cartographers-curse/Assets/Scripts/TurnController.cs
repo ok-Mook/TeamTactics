@@ -25,7 +25,8 @@ public class TurnController : MonoBehaviour
 			{
 				var playerUnit = player.GetComponent<Unit>();
 				playerUnit.hasMoved = false;
-				playerUnit.hasActed = false;
+				playerUnit.actionsRemaining = playerUnit.currentMaxActions;
+				playerUnit.hasMoved = false;
 				playerUnit.hasWaited = false;
 				playerUnit.AssignGroundMap();
 				player.position = spawnPoints.transform.GetChild(ctr).position;

@@ -33,6 +33,7 @@ public class UnitAbility : ScriptableObject
 	public int strModifier;
 	public int dexModifier;
 	public int endModifier;
+	public int actionModifier;
 	
 
 

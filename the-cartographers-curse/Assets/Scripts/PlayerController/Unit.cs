@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using Combat;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using Random = UnityEngine.Random;
 
 public enum Team
 { Player, Enemy, Neutral }
@@ -81,6 +83,27 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 	}
 
 	public int unitActions = 1;
+	public int currentMaxActions
+	{
+		get
+		{
+			int total = unitActions;
+			foreach (var effect in activeEffects)
+			{
+				total += effect.ability.actionModifier;
+			}
+			return Mathf.Max(0, total);
+		}
+	}
+
+	public int actionsRemaining;
+	
+	public void RefreshTurnResources()
+	{
+		hasActed = false;
+		hasMoved = false;
+		actionsRemaining = currentMaxActions;
+	}
 	
 	// Movement Stats
 	public int MovementRange => currentAgi;
@@ -161,12 +184,10 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 		if (amount <= 0) return false;
 		var multiplier = GetResistanceMultiplier(damageType);
 		var damage = Mathf.FloorToInt(amount * multiplier);
-		Debug.Log("Original Damage: {" + amount + "} -- Damage Multiplier: {" + multiplier + "} -- Final Damage: {" +
-		          damage + "}");
+		Debug.Log("Original Damage: {" + amount + "} -- Damage Multiplier: {" + multiplier + "} -- Final Damage: {" + damage + "}");
 
 		CurrentHP = Mathf.Max(0, CurrentHP - damage);
 		Debug.Log($"{name} of unitType {type} took {damage} of damageType {damageType}. HP is now {CurrentHP}/{MaxHP}");
-		//Debug.Log("Name: {" + name + "} of unitType: {" + type + "} took {" + damage + "} damage of type {" + damageType + "}. HP now {hp}/{MaxHP}");
 
 		if (CurrentHP == 0) Die();
 		return true;

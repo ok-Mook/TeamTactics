@@ -90,6 +90,7 @@ public class PlayerTurnController : MonoBehaviour
 				var u = t.GetComponent<Unit>();
 				u.hasMoved = false;
 				u.hasActed = false;
+				u.actionsRemaining = u.currentMaxActions;
 			}
 			ClearSelection();
 			mode = ActionMode.None;
@@ -103,8 +104,8 @@ public class PlayerTurnController : MonoBehaviour
 		// Right Click Exit
 		if (Mouse.current.rightButton.wasPressedThisFrame)
 		{
-		CancelCurrentAction();
-		return;
+			CancelCurrentAction();
+			return;
 		}
 
 		if (interact == null || !interact.WasPressedThisFrame()) return;
@@ -130,10 +131,7 @@ public class PlayerTurnController : MonoBehaviour
 
 		switch (mode)
 		{
-			// TODO : Clicking elsewhere cancels 
-			// Click another unit -> Switch Selection
-			// Click empty space -> Clear
-			// Click selected unit again -> Keep Menu
+			// TODO : Clicking elsewhere cancels / Click another unit -> Switch Selection / Click empty space -> Clear / Click selected unit again -> Keep Menu
 
 			case ActionMode.MainCombatMenu:
 				if (selectedUnit.hasActed && selectedUnit.hasMoved)
@@ -158,7 +156,7 @@ public class PlayerTurnController : MonoBehaviour
 			case ActionMode.ChooseAttackTarget:
 				if (actionResolver.TryAttack(selectedUnit, selectedAbility, targetCell))
 				{
-					selectedUnit.hasActed = true;
+					if (selectedUnit.actionsRemaining <= 0) selectedUnit.hasActed = true;
 					selectedAbility = null;
 					moveOverlay.HideTiles();
 					mode = ActionMode.MainCombatMenu;
@@ -169,7 +167,7 @@ public class PlayerTurnController : MonoBehaviour
 				break;
 			
 			case ActionMode.ItemMenu:
-				// DisplayItemMenu();
+				// TODO : DisplayItemMenu();
 				break;
 		}
 	}
