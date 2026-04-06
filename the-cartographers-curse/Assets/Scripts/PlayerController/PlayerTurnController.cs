@@ -52,7 +52,8 @@ public class PlayerTurnController : MonoBehaviour
 		//combatMenu.ItemsPressed += OnItemsPressed; TODO
 	}
 
-	private void Update()
+    [System.Obsolete]
+    private void Update()
 	{  
 		// check if inventory open
 		if (InventoryToggleUI.IsInventoryOpen) return;
@@ -90,11 +91,13 @@ public class PlayerTurnController : MonoBehaviour
 				var u = t.GetComponent<Unit>();
 				u.hasMoved = false;
 				u.hasActed = false;
+				u.actionsRemaining = u.currentMaxActions;
 			}
 			ClearSelection();
 			mode = ActionMode.None;
 			selectedAbility = null;
 			turnController.turn = Turn.Enemy;
+			turnController.ProcessTeamStatusEffects(Team.Enemy); // Process Enemy Status Effects
 		}
 
 		if (turnController.turn == Turn.Enemy) {return;}
@@ -102,8 +105,8 @@ public class PlayerTurnController : MonoBehaviour
 		// Right Click Exit
 		if (Mouse.current.rightButton.wasPressedThisFrame)
 		{
-		CancelCurrentAction();
-		return;
+			CancelCurrentAction();
+			return;
 		}
 
 		if (interact == null || !interact.WasPressedThisFrame()) return;
@@ -129,10 +132,7 @@ public class PlayerTurnController : MonoBehaviour
 
 		switch (mode)
 		{
-			// TODO : Clicking elsewhere cancels 
-			// Click another unit -> Switch Selection
-			// Click empty space -> Clear
-			// Click selected unit again -> Keep Menu
+			// TODO : Clicking elsewhere cancels / Click another unit -> Switch Selection / Click empty space -> Clear / Click selected unit again -> Keep Menu
 
 			case ActionMode.MainCombatMenu:
 				if (selectedUnit.hasActed && selectedUnit.hasMoved)
@@ -150,25 +150,25 @@ public class PlayerTurnController : MonoBehaviour
 					mode = ActionMode.MainCombatMenu;
 					combatMenu.DisplayMenu();
 					//combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
-					combatMenu.PositionInCenter();
+					combatMenu.PositionNearUnit(selectedUnit.transform);
 				}
 				break;
 			
 			case ActionMode.ChooseAttackTarget:
 				if (actionResolver.TryAttack(selectedUnit, selectedAbility, targetCell))
 				{
-					selectedUnit.hasActed = true;
+					if (selectedUnit.actionsRemaining <= 0) selectedUnit.hasActed = true;
 					selectedAbility = null;
 					moveOverlay.HideTiles();
 					mode = ActionMode.MainCombatMenu;
 					combatMenu.DisplayMenu();
 					//combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
-					combatMenu.PositionInCenter();
+					combatMenu.PositionNearUnit(selectedUnit.transform);
 				}
 				break;
 			
 			case ActionMode.ItemMenu:
-				// DisplayItemMenu();
+				// TODO : DisplayItemMenu();
 				break;
 		}
 	}
@@ -185,7 +185,7 @@ public class PlayerTurnController : MonoBehaviour
 			return;
 		}
 
-		Debug.Log($"Selected Unit {selectedUnit}");
+		//Debug.Log($"Selected Unit {selectedUnit}");
 		startCell = groundMap.WorldToCell(selectedUnit.transform.position);
 		
 		if(selectedUnit.Team == Team.Player)
@@ -199,7 +199,7 @@ public class PlayerTurnController : MonoBehaviour
 			// Display Combat Menu
 			combatMenu.DisplayMenu();
 			// combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
-			combatMenu.PositionInCenter();
+			combatMenu.PositionNearUnit(selectedUnit.transform);
 			hasSelection = true;
 			
 		} else if(selectedUnit.Team == Team.Enemy)
@@ -232,7 +232,7 @@ public class PlayerTurnController : MonoBehaviour
 		occupancy.Rebuild();
 		
 		combatMenu.HideMenu();
-		int range = selectedUnit.MovementRange;
+		int range = selectedUnit.movementRange;
 		moveOverlay.FindPath(startCell, 0, range, occupancy.OccupiedCells, null);
 		mode = ActionMode.ChooseMoveTarget;
 		//Debug.Log($"ActionMode = {mode}");
@@ -297,6 +297,8 @@ public class PlayerTurnController : MonoBehaviour
 				break;
 		}
 	}
+
+
 
 
 }

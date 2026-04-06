@@ -1,37 +1,53 @@
-using UnityEngine;
 using Combat;
+using UnityEngine;
 
 [CreateAssetMenu(fileName = "UnitAbility", menuName = "Scriptable Objects/UnitAbility")]
 public class UnitAbility : ScriptableObject
 {
-    public Texture2D icon;
-    public string abilityName;
+	[Header("Ability Descriptors")]
+	public Texture2D icon;
+	public string abilityName;
 	public string description;
-    public int damage;
-    public int manaCost;
+	public bool isRanged;
+	public bool requiresLineOfSight; // Cant shoot through walls or units (Projectiles)
+	public int minRange; // i.e. Bows cant shoot adjacent
+	public int maxRange;
+	public int manaCost;
+	public bool isMelee;
+	public bool isHeal;
+	public bool isBuff;
+
+	[Header("Direct Damage")]
+	public int damage;
+	public DamageType type;
+
+	[Header("Timed Effect")]
+	public bool appliesTimedEffect;
 	public int numberOfTurns;
-    public DamageType type;
-    public bool isMelee;
-    public bool isHeal;
-    
-    // Ranged Attacks
-    public bool isRanged;
-    public bool requiresLineOfSight; // Cant shoot through walls or units (Projectiles)
-    public int minRange; // i.e. Bows cant shoot adjacent
-    public int maxRange;
-    
+	public bool isStackable;
 
-    public bool InRange(Vector3Int from, Vector3Int to, int range)
-    {
-        int dist = Mathf.Abs(from.x - to.x) + Mathf.Abs(from.y - to.y);
-        return dist >= minRange && dist <= maxRange;
-    }
+	[Header("Effect Per Turn")]
+	public int damagePerTurn;
+	public int agiModifier;
+	public int intModifier;
+	public int strModifier;
+	public int dexModifier;
+	public int endModifier;
+	public int actionModifier;
+	
 
-    // TODO
-    public bool HasLineOfSight(Vector3Int from, Vector3Int to)
-    {
-        return true;
-    }
-    
-    // Add other prefabs later -- sfx, vfx, etc. 
+
+	public bool InRange(Vector3Int from, Vector3Int to, int range)
+	{
+		var dist = Mathf.Abs(from.x - to.x) + Mathf.Abs(from.y - to.y);
+		return dist >= minRange && dist <= maxRange;
+	}
+
+	// TODO
+	public bool HasLineOfSight(Vector3Int from, Vector3Int to)
+	{
+		return true;
+	}
+
+	// Add other prefabs later -- sfx, vfx, etc. 
 }

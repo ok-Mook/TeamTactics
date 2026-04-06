@@ -3,7 +3,6 @@ using UnityEngine.Tilemaps;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using Unity.VisualScripting;
-using Unity.AppUI.Redux;
 
 public class LobbyController : MonoBehaviour
 {
@@ -26,7 +25,7 @@ public class LobbyController : MonoBehaviour
     void Awake()
 	{
 		interact = InputSystem.actions.FindAction("Interact");
-        openmenu = InputSystem.actions.FindAction("OpenMenuTest");
+        openmenu = InputSystem.actions.FindAction("Crouch");
     }
 
     // Update is called once per frame

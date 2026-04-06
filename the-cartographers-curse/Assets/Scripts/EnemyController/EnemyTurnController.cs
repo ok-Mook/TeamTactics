@@ -43,7 +43,7 @@ public class EnemyTurnController : MonoBehaviour
             {
                 occupancy.Rebuild();
                 // Draw UI Elements
-                Debug.Log(enemy.name + " pos: " + groundMap.WorldToCell(enemy.position));
+                //Debug.Log(enemy.name + " pos: " + groundMap.WorldToCell(enemy.position));
                 moveOverlay.FindPath(groundMap.WorldToCell(enemy.position), 0, enemy.GetComponent<Unit>().AGI, occupancy.OccupiedCells, null);
                 healthUI.SetEnemyHP(enemy.GetComponent<Unit>());
 
@@ -74,7 +74,7 @@ public class EnemyTurnController : MonoBehaviour
                     int randomPos = Random.Range(0, moveOverlay.MoveCells.Count);
 
                     // Move to it and refresh occupancy
-                    Debug.Log("New Position: " + moveOverlay.MoveCells.ElementAt(randomPos));
+                    //Debug.Log("New Position: " + moveOverlay.MoveCells.ElementAt(randomPos));
                     enemy.GetComponent<Unit>().MoveTo(moveOverlay.MoveCells.ElementAt(randomPos));   
                 } else
                 {
@@ -83,10 +83,10 @@ public class EnemyTurnController : MonoBehaviour
                     Unit lowestHealthUnit = null;
                     foreach(var u in playersInRange)
                     {
-                        if(u.CurrentHP < lowestHealth)
+                        if(u.currentHP < lowestHealth)
                         {
                             lowestHealthUnit = u;
-                            lowestHealth = u.CurrentHP;
+                            lowestHealth = u.currentHP;
                         }
                     }
                     
@@ -118,6 +118,7 @@ public class EnemyTurnController : MonoBehaviour
         Debug.Log("Switching back to player turn");
         moveOverlay.HideTiles();
         turnController.turn = Turn.Player;
+        turnController.ProcessTeamStatusEffects(Team.Player);
         enemyRoutine = null;
     }
     

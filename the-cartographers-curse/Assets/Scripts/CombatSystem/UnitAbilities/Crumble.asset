@@ -15,13 +15,22 @@ MonoBehaviour:
   icon: {fileID: 2800000, guid: ad7bcc722b5ea46ad988e02bf938a9d0, type: 3}
   abilityName: Crumble
   description: 'Disgentigrates bone into ash. 2pts bone dmg for 2 turns [Stackable]'
-  damage: 2
-  manaCost: 4
-  numberOfTurns: 2
-  type: 4
-  isMelee: 0
-  isHeal: 0
   isRanged: 1
   requiresLineOfSight: 0
   minRange: 0
   maxRange: 4
+  manaCost: 4
+  isMelee: 0
+  isHeal: 0
+  isBuff: 0
+  damage: 0
+  type: 4
+  appliesTimedEffect: 1
+  numberOfTurns: 2
+  isStackable: 1
+  damagePerTurn: 2
+  agiModifier: -1
+  intModifier: 0
+  strModifier: 0
+  dexModifier: 0
+  endModifier: 0
