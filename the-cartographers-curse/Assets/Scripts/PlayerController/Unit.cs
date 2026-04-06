@@ -103,6 +103,7 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 	{
 		hasActed = false;
 		hasMoved = false;
+		hasWaited = false;
 		actionsRemaining = currentMaxActions;
 	}
 	

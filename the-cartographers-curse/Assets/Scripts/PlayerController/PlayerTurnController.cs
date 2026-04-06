@@ -89,9 +89,7 @@ public class PlayerTurnController : MonoBehaviour
 			foreach(Transform t in playerList.transform)
 			{
 				var u = t.GetComponent<Unit>();
-				u.hasMoved = false;
-				u.hasActed = false;
-				u.actionsRemaining = u.currentMaxActions;
+				u.RefreshTurnResources();
 			}
 			ClearSelection();
 			mode = ActionMode.None;
@@ -266,6 +264,7 @@ public class PlayerTurnController : MonoBehaviour
 		if (!hasSelection || selectedUnit == null) return;
 		selectedUnit.hasMoved = true;
 		selectedUnit.hasActed = true;
+		selectedUnit.hasWaited = true;
 		moveOverlay.HideTiles();
 		ClearSelection();
 	}
