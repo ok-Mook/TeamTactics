@@ -52,7 +52,8 @@ public class PlayerTurnController : MonoBehaviour
 		//combatMenu.ItemsPressed += OnItemsPressed; TODO
 	}
 
-	private void Update()
+    [System.Obsolete]
+    private void Update()
 	{  
 		// check if inventory open
 		if (InventoryToggleUI.IsInventoryOpen) return;
@@ -149,7 +150,7 @@ public class PlayerTurnController : MonoBehaviour
 					mode = ActionMode.MainCombatMenu;
 					combatMenu.DisplayMenu();
 					//combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
-					combatMenu.PositionInCenter();
+					combatMenu.PositionNearUnit(selectedUnit.transform);
 				}
 				break;
 			
@@ -162,7 +163,7 @@ public class PlayerTurnController : MonoBehaviour
 					mode = ActionMode.MainCombatMenu;
 					combatMenu.DisplayMenu();
 					//combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
-					combatMenu.PositionInCenter();
+					combatMenu.PositionNearUnit(selectedUnit.transform);
 				}
 				break;
 			
@@ -198,7 +199,7 @@ public class PlayerTurnController : MonoBehaviour
 			// Display Combat Menu
 			combatMenu.DisplayMenu();
 			// combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
-			combatMenu.PositionInCenter();
+			combatMenu.PositionNearUnit(selectedUnit.transform);
 			hasSelection = true;
 			
 		} else if(selectedUnit.Team == Team.Enemy)

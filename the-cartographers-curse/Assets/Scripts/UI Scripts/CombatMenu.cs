@@ -85,31 +85,13 @@ public class CombatMenu : MonoBehaviour
     }
     
     // TODO : FIX
-    public void PositionNearUnit(Transform unit, Camera worldCam)
+    public void PositionNearUnit(Transform unit)
     {
-        //Debug.Log("Unit Position: {" + unit.position + "}");
-        // Convert World Pos to Screen Pos via Tilemap bounds (Top left [0, 0]) Measured in pixels
-        Vector3 screen = worldCam.WorldToScreenPoint(unit.position);
-        //Debug.Log("Unit Screen Position: {" + screen + "}");
-        // Transforms a screen absolute position to its equivalent local coordinate on given panel.
-        Vector2 menuPos = RuntimePanelUtils.ScreenToPanel(menuContainer.panel, screen);
-        //Debug.Log("Menu Position: {" + menuPos.x + ", "+ menuPos.y + "}");
-        //float w = menuContainer.worldBound.width;
-        //float h = menuContainer.worldBound.height;
-        //Debug.Log("Menu Container World Bounds: {" + w + ":" + h + "}");
+        Camera cam = Camera.main;
+        Vector3 viewPos = RuntimePanelUtils.CameraTransformWorldToPanel(root.panel, unit.position, cam);
+        menuContainer.style.translate = new Translate(viewPos.x, viewPos.y - 20, 0);
+        Debug.Log(viewPos);
 
-        //float panelW = menuContainer.panel.visualTree.worldBound.width;
-        //float panelH = menuContainer.panel.visualTree.worldBound.height;
-        //Debug.Log("Menu Container Panel VisualTree: {" + panelW + ":" + panelH + "}");
-
-        // TODO : Fix pos ! 
-        // TODO : Add flip logic
-        float x = menuPos.x;
-        float y = menuPos.y;
-        //Debug.Log("Menu Container Calc'd Position: {" + x + ":" + y + "}");
-        
-        menuContainer.style.left = x;
-        menuContainer.style.top = y;
     }
 
     public void PositionInCenter()

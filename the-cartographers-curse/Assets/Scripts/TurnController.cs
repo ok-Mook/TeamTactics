@@ -48,8 +48,9 @@ public class TurnController : MonoBehaviour
 			Application.Quit();
 		}
 	}
-	
-	public void ProcessTeamStatusEffects(Team team)
+
+    [System.Obsolete]
+    public void ProcessTeamStatusEffects(Team team)
 	{
 		var allUnits = FindObjectsOfType<Unit>();
 		foreach (var unit in allUnits)
