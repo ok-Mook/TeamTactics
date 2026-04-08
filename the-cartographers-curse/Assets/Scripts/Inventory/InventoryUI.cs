@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 
 public class InventoryUI : MonoBehaviour
 {
@@ -13,6 +14,16 @@ public class InventoryUI : MonoBehaviour
 
     private InventorySlotUI[] slotUIs;
 
+    [Header("Unit UI")]
+    [SerializeField] private TMP_Text characterNameText;
+    [SerializeField] private TMP_Text healthText;
+    [SerializeField] private TMP_Text manaText;
+    [SerializeField] private TMP_Text statsText;
+
+    [Header("Equipment / Spells")]
+    [SerializeField] private TMP_Text equippedWeaponText;
+    [SerializeField] private TMP_Text equippedSpellsText;
+ 
     private void OnEnable() {
         if (currentInventory != null)
             currentInventory.OnChanged += Refresh;
@@ -28,6 +39,15 @@ public class InventoryUI : MonoBehaviour
     {
         BuildGrid();
         Refresh();
+    }
+
+    private void Update()
+    {
+        // updates HP/mana labels live
+        if (currentUnit != null)
+        {
+            RefreshUnitInfo();
+        }
     }
 
     private void BuildGrid()
@@ -52,11 +72,73 @@ public class InventoryUI : MonoBehaviour
 
     public void Refresh()
     {
+        RefreshUnitInfo();
+
         if (currentInventory == null || slotUIs == null) return;
 
         for (int i = 0; i < slotUIs.Length; i++)
         {
             slotUIs[i].Render(currentInventory.GetSlot(i));
+        }
+    }
+
+    private void RefreshUnitInfo()
+    {
+        if (currentUnit == null)
+        {
+            if (characterNameText != null) characterNameText.text = "";
+            if (healthText != null) healthText.text = "";
+            if (manaText != null) manaText.text = "";
+            if (statsText != null) statsText.text = "";
+            if (equippedWeaponText != null) equippedWeaponText.text = "";
+            if (equippedSpellsText != null) equippedSpellsText.text = "";
+            return;
+        }
+
+        if (characterNameText != null)
+            characterNameText.text = currentUnit.name;
+
+        if (healthText != null)
+            healthText.text = $"Health: {currentUnit.CurrentHP}/{currentUnit.MaxHP}";
+        
+        if (manaText != null)
+            manaText.text = $"Mana: {currentUnit.currentMana}/{currentUnit.MaxMana}";
+
+        if (statsText != null)
+        {
+            statsText.text = 
+                $"Stats:\n" +
+                $"{currentUnit.STR} Strength\n" +
+                $"{currentUnit.END} Defense\n" +
+                $"{currentUnit.INT} Intelligence\n" +
+                $"{currentUnit.AGI} Agility\n" +
+                $"{currentUnit.DEX} Dexterity";
+        }
+
+        if (equippedSpellsText != null)
+        {
+            if (currentUnit.Abilities != null && currentUnit.Abilities.Count > 0)
+            {
+                System.Text.StringBuilder sb = new System.Text.StringBuilder();
+                sb.AppendLine("Equipped Spells:");
+
+                foreach (var ability in currentUnit.Abilities)
+                {
+                    if (ability == null) continue;
+                    sb.AppendLine($"{ability.abilityName}: {ability.manaCost} MP");
+                }
+
+                equippedSpellsText.text = sb.ToString();
+            }
+            else
+            {
+                equippedSpellsText.text = "Equipped Spells:\nNone";
+            }
+        }
+
+        if (equippedWeaponText != null)
+        {
+            equippedWeaponText.text = "Equipped Weapon:\nNone";
         }
     }
 
@@ -128,6 +210,7 @@ public class InventoryUI : MonoBehaviour
 
         heldItem = tempItem;
         heldAmount = tempAmount;
+        RefreshUnitInfo();
     }
 
     public void OnSlotRightClick(int index)
@@ -166,6 +249,7 @@ public class InventoryUI : MonoBehaviour
         {
             Debug.Log("Calling UseItem now");
             currentInventory.UseItem(index, currentUnit, currentUnit);
+            RefreshUnitInfo();
         }
     }
 
