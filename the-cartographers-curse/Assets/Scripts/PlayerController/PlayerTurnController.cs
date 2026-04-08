@@ -55,6 +55,11 @@ public class PlayerTurnController : MonoBehaviour
     [System.Obsolete]
     private void Update()
 	{  
+		// check if a unit has an animation playing
+		foreach(Transform t in playerList.transform)
+		{
+			if (t.GetComponent<Unit>().playingAnim) return;
+		}
 		// check if inventory open
 		if (InventoryToggleUI.IsInventoryOpen) return;
 
@@ -265,6 +270,7 @@ public class PlayerTurnController : MonoBehaviour
 		selectedUnit.hasMoved = true;
 		selectedUnit.hasActed = true;
 		selectedUnit.hasWaited = true;
+		selectedUnit.SetWaited();
 		moveOverlay.HideTiles();
 		ClearSelection();
 	}

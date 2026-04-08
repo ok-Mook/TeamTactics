@@ -15,7 +15,6 @@ public enum Type
 
 public class Unit : MonoBehaviour, IMovable, IDamageable
 {
-    private static WaitForSeconds _waitForSeconds0_4 = new WaitForSeconds(0.4f);
 
     // Base Stats
     [Header("Base Stats")] 
@@ -107,6 +106,7 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 		hasActed = false;
 		hasMoved = false;
 		hasWaited = false;
+		SetUnwaited();
 		actionsRemaining = currentMaxActions;
 	}
 	
@@ -182,6 +182,8 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
     private int mana;
 
     public int Strength => STR;
+
+	public bool playingAnim = false;
 
     private void Awake()
     {
@@ -447,20 +449,26 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 		if (col != null)
 			col.enabled = false;
 
+		DmgNumber.HideHealthBar();
 		Transform sprite = transform.Find("Sprite Renderer");
 		sprite.Rotate(new Vector3(90, 0, 0));
 		sprite.Translate(new Vector3(0, 0, -0.2f));
 	}
 
-	public IEnumerator AddExp(int exp)
+	public IEnumerator AddExp(int exp, HealthUIController hUI)
 	{
-		currExp += exp;
-		if(currExp > maxExp)
-		{
-			LevelUp();
-		}
+		playingAnim = true;
+		int newExp = currExp + exp;
 		yield return new WaitForSeconds(0.8f);
 		DmgNumber.DisplayExpNum(transform, exp);
+		while(currExp < newExp) 
+		{
+			hUI.SetPlayerHP(this);
+			currExp += 1;
+			yield return new WaitForSeconds(0.01f);
+		}
+
+		if(currExp >= maxExp) StartCoroutine(LevelUp(hUI)); else playingAnim = false;
 	}
 
 	// For Item Abilities Later TODO
@@ -475,19 +483,45 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 	}
 	// For Item Abilities Later TODO
 
-	public void LevelUp()
+	public IEnumerator LevelUp(HealthUIController hUI)
 	{
 		level += 1;
-		currExp = currExp - maxExp;
-		maxExp += 100;
+		currExp -= maxExp;
+		maxExp += 25 * level;
 
+		yield return new WaitForSeconds(0.8f);
+		hUI.DisplayPlayerStats();
+		yield return new WaitForSeconds(0.6f);
 		// Calculate stat gains
-		if (Random.Range(0, 100) < strGrowth) STR++; // str
-		if (Random.Range(0, 100) < endGrowth) END++; // end
-		if (Random.Range(0, 100) < intGrowth) INT++; // int
-		if (Random.Range(0, 100) < agiGrowth) AGI++; // agi
-		if (Random.Range(0, 100) < dexGrowth) DEX++; // dex
-
+		if (Random.Range(0, 100) < strGrowth) { STR++; hUI.ShowPlus("STR"); // str
+		hUI.SetPlayerHP(this);
+		yield return new WaitForSeconds(0.6f); }
+		if (Random.Range(0, 100) < endGrowth) { END++; hUI.ShowPlus("END"); // end
 		currentHP = maxHP; // Heal on lvl up
+		hUI.SetPlayerHP(this);
+		yield return new WaitForSeconds(0.6f); }
+		if (Random.Range(0, 100) < intGrowth) { INT++; hUI.ShowPlus("INT"); // int
+		hUI.SetPlayerHP(this);
+		yield return new WaitForSeconds(0.6f); }
+		if (Random.Range(0, 100) < agiGrowth) { AGI++; hUI.ShowPlus("AGI"); // agi
+		hUI.SetPlayerHP(this);
+		yield return new WaitForSeconds(0.6f); }
+		if (Random.Range(0, 100) < dexGrowth) { DEX++; hUI.ShowPlus("DEX"); }// dex
+		hUI.SetPlayerHP(this);
+		yield return new WaitForSeconds(2.5f);
+		hUI.HideAllPlus();
+		hUI.DisplayPlayerStats();
+
+		playingAnim = false;
+
+	}
+
+	public void SetWaited()
+	{
+		spriteRenderer.color = Color.darkGray;
+	}
+	public void SetUnwaited()
+	{
+		spriteRenderer.color = Color.white;
 	}
 }

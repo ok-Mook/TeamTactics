@@ -32,6 +32,12 @@ public class HealthUIController : MonoBehaviour
     private Label pAgi;
     private Label pDex;
 
+    private Label pStrPlus;
+    private Label pEndPlus;
+    private Label pIntPlus;
+    private Label pAgiPlus;
+    private Label pDexPlus;
+
     // Enemy UI Elements
     private Label enemyHPText;
     private Label enemyExpYield;
@@ -70,6 +76,12 @@ public class HealthUIController : MonoBehaviour
         pAgi = playerStatTray.Q<Label>("AGI");
         pDex = playerStatTray.Q<Label>("DEX");
 
+        pStrPlus = playerStatTray.Q<Label>("STRPLUS");
+        pEndPlus = playerStatTray.Q<Label>("ENDPLUS");
+        pIntPlus = playerStatTray.Q<Label>("INTPLUS");
+        pAgiPlus = playerStatTray.Q<Label>("AGIPLUS");
+        pDexPlus = playerStatTray.Q<Label>("DEXPLUS");
+
         playerStatView.clicked += () => DisplayPlayerStats();
 
         // Enemy UI Elements
@@ -87,6 +99,8 @@ public class HealthUIController : MonoBehaviour
         eDex = enemyStatTray.Q<Label>("DEX");
 
         enemyStatView.clicked += () => DisplayEnemyStats();
+
+        HideAllPlus();
 
         HideUI();
     }
@@ -217,5 +231,34 @@ public class HealthUIController : MonoBehaviour
         isEDown = !isEDown;
     }
 
+    public void ShowPlus(string stat)
+    {
+        switch (stat)
+        {
+            case "STR":
+                pStrPlus.style.display = DisplayStyle.Flex;
+                break;
+            case "END":
+                pEndPlus.style.display = DisplayStyle.Flex;
+                break;
+            case "INT":
+                pIntPlus.style.display = DisplayStyle.Flex;
+                break;
+            case "AGI":
+                pAgiPlus.style.display = DisplayStyle.Flex;
+                break;
+            case "DEX":
+                pDexPlus.style.display = DisplayStyle.Flex;
+                break;
+        }
+    }
+    public void HideAllPlus()
+    {
+        pStrPlus.style.display = DisplayStyle.None;
+        pEndPlus.style.display = DisplayStyle.None;
+        pIntPlus.style.display = DisplayStyle.None;
+        pAgiPlus.style.display = DisplayStyle.None;
+        pDexPlus.style.display = DisplayStyle.None;
+    }
 
 }

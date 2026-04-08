@@ -11,13 +11,13 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Tree Scene.unity
     guid: 32149a550c003cf03a7631c42c16367a
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/TemplateScene.unity
     guid: 2b2632a4e1c14dfdcaba85e189a11408
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/TestScenePersistence.unity
     guid: f52deb1faa4c4edb88bea98bf9e26b43
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/TestTransitionScene.unity
     guid: b9706cf5b4e85eb98ab27ad8888a5e00
   - enabled: 1

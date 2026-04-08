@@ -1,12 +1,17 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
     <ui:VisualElement name="PlayerDisplay" style="flex-grow: 0; width: 390px; position: absolute;">
-        <ui:VisualElement name="StatTray" style="flex-grow: 1; position: absolute; height: 241px; width: 245px; top: -120px; left: 6px; background-color: rgb(0, 0, 0); border-top-width: 3px; border-right-width: 3px; border-bottom-width: 3px; border-left-width: 3px; border-left-color: rgb(255, 255, 255); border-right-color: rgb(255, 255, 255); border-top-color: rgb(255, 255, 255); border-bottom-color: rgb(255, 255, 255);">
+        <ui:VisualElement name="StatTray" style="flex-grow: 1; position: absolute; height: 241px; width: 245px; top: -119px; left: 1px; background-color: rgb(0, 0, 0); border-top-width: 3px; border-right-width: 3px; border-bottom-width: 3px; border-left-width: 3px; border-left-color: rgb(255, 255, 255); border-right-color: rgb(255, 255, 255); border-top-color: rgb(255, 255, 255); border-bottom-color: rgb(255, 255, 255);">
             <ui:Button text="Player Stats" name="PStatDisplayButton" style="width: 194px; height: 40px; font-size: 29px; position: absolute; top: 236px; left: 18px;"/>
             <ui:Label text="STR" name="STR" style="color: rgb(255, 255, 255); -unity-font-style: bold; font-size: 26px;"/>
+            <ui:Label text="+1" name="STRPLUS" style="position: absolute; top: 4px; left: 193px; color: rgb(0, 231, 9); font-size: 20px; -unity-font-style: bold;"/>
             <ui:Label text="END" name="END" style="color: rgb(255, 255, 255); font-size: 26px; -unity-font-style: bold;"/>
+            <ui:Label text="+1" name="ENDPLUS" style="position: absolute; top: 48px; left: 193px; color: rgb(0, 231, 9); font-size: 20px; -unity-font-style: bold;"/>
             <ui:Label text="INT" name="INT" style="color: rgb(255, 255, 255); font-size: 26px; -unity-font-style: bold;"/>
-            <ui:Label text="AGI" name="AGI" style="color: rgb(255, 255, 255); font-size: 26px; -unity-font-style: bold;"/>
+            <ui:Label text="+1" name="INTPLUS" style="position: absolute; top: 95px; left: 193px; color: rgb(0, 231, 9); font-size: 20px; -unity-font-style: bold;"/>
+            <ui:Label text="AGI" name="AGI" style="color: rgb(255, 255, 255); font-size: 26px; -unity-font-style: bold; height: 41px;"/>
+            <ui:Label text="+1" name="AGIPLUS" style="position: absolute; top: 139px; left: 193px; color: rgb(0, 231, 9); font-size: 20px; -unity-font-style: bold;"/>
             <ui:Label text="DEX" name="DEX" style="color: rgb(255, 255, 255); font-size: 26px; -unity-font-style: bold;"/>
+            <ui:Label text="+1" name="DEXPLUS" style="position: absolute; top: 185px; left: 193px; color: rgb(0, 231, 9); font-size: 20px; -unity-font-style: bold;"/>
         </ui:VisualElement>
         <ui:VisualElement style="flex-grow: 1; position: absolute; height: 138px; width: 523px; top: -15px; left: -10px; background-color: rgb(0, 0, 0); border-top-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; border-bottom-left-radius: 5px; border-top-width: 3px; border-right-width: 3px; border-bottom-width: 3px; border-left-width: 3px; border-left-color: rgb(255, 255, 255); border-right-color: rgb(255, 255, 255); border-top-color: rgb(255, 255, 255); border-bottom-color: rgb(255, 255, 255);"/>
         <ui:Label text="Player HP: 20/20" name="PlayerHealthLabel" style="font-size: 52px; -unity-text-outline-color: rgb(255, 255, 255); -unity-text-outline-width: 1px; -unity-font-style: bold; color: rgb(255, 255, 255);"/>

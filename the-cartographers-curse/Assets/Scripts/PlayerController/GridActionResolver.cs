@@ -18,6 +18,7 @@ public class GridActionResolver : MonoBehaviour
     [SerializeField] private Tilemap tilemap;
     [SerializeField] private LayerMask unitLayerMask;
 	[SerializeField] private CombatSystem Combat;
+	[SerializeField] private HealthUIController healthUI;
 
     // implement this a bit more professionally later
     private bool keyCollected = false;
@@ -118,7 +119,7 @@ public class GridActionResolver : MonoBehaviour
 				// add exp if killed
 				if(!defender.IsAlive && defender.Team != attacker.Team)
 				{
-					StartCoroutine(attacker.AddExp(defender.expYield));
+					StartCoroutine(attacker.AddExp(defender.expYield, healthUI));
 				}
 				attacker.actionsRemaining -= 1;
 				if  (attacker.actionsRemaining <= 0) attacker.hasActed = true;
