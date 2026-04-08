@@ -178,6 +178,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: EnemySkeleBoi
       objectReference: {fileID: 0}
+    - target: {fileID: 8593744210519309912, guid: 4bae806b38a127c399cbbcc0a5920d4b, type: 3}
+      propertyPath: END
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8600148889123212311, guid: 4bae806b38a127c399cbbcc0a5920d4b, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -192,7 +196,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8600148889123212311, guid: 4bae806b38a127c399cbbcc0a5920d4b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -17.7
+      value: -29.63
       objectReference: {fileID: 0}
     - target: {fileID: 8600148889123212311, guid: 4bae806b38a127c399cbbcc0a5920d4b, type: 3}
       propertyPath: m_LocalPosition.y
@@ -683,6 +687,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: EnemySkeleBoi (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 1803223270118591546, guid: 4bae806b38a127c399cbbcc0a5920d4b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8600148889123212311, guid: 4bae806b38a127c399cbbcc0a5920d4b, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -894,7 +902,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &468858433
 Transform:
   m_ObjectHideFlags: 0
@@ -1193,6 +1201,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: EnemyRobber
       objectReference: {fileID: 0}
+    - target: {fileID: 1902067337322191979, guid: 01c4188757f7ff80283b3e8e4584b30f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6593440522845538383, guid: 01c4188757f7ff80283b3e8e4584b30f, type: 3}
       propertyPath: m_LocalScale.x
       value: 4
@@ -1269,6 +1281,10 @@ PrefabInstance:
     - target: {fileID: 1038851971318482636, guid: 2321814397a7765a9a5fa26e34975a92, type: 3}
       propertyPath: m_Name
       value: EnemyRevenant
+      objectReference: {fileID: 0}
+    - target: {fileID: 1038851971318482636, guid: 2321814397a7765a9a5fa26e34975a92, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3460013947851208828, guid: 2321814397a7765a9a5fa26e34975a92, type: 3}
       propertyPath: m_LocalScale.x
@@ -4265,6 +4281,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 468858433}
     m_Modifications:
     - target: {fileID: 1962473251230630752, guid: 07b1288eb5a5437c68327cfdeb553f84, type: 3}
+      propertyPath: INT
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1962473251230630752, guid: 07b1288eb5a5437c68327cfdeb553f84, type: 3}
+      propertyPath: STR
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1962473251230630752, guid: 07b1288eb5a5437c68327cfdeb553f84, type: 3}
       propertyPath: end
       value: 4
       objectReference: {fileID: 0}
@@ -4356,6 +4380,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 2698929122791505824, guid: 33f3bd48cb7eaa68185254484041f095, type: 3}
+    - target: {fileID: 8102472956240190157, guid: 07b1288eb5a5437c68327cfdeb553f84, type: 3}
+      propertyPath: m_Name
+      value: Sprite Renderer
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4567,6 +4595,10 @@ PrefabInstance:
     - target: {fileID: 2534101558731193670, guid: 5e2a02fc68a2522ac9ca8caec269af8c, type: 3}
       propertyPath: m_Name
       value: EnemyShade
+      objectReference: {fileID: 0}
+    - target: {fileID: 2534101558731193670, guid: 5e2a02fc68a2522ac9ca8caec269af8c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4964381174087336669, guid: 5e2a02fc68a2522ac9ca8caec269af8c, type: 3}
       propertyPath: m_LocalScale.x
@@ -5206,6 +5238,10 @@ PrefabInstance:
     - target: {fileID: 1038851971318482636, guid: 2321814397a7765a9a5fa26e34975a92, type: 3}
       propertyPath: m_Name
       value: EnemyRevenant (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1038851971318482636, guid: 2321814397a7765a9a5fa26e34975a92, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3460013947851208828, guid: 2321814397a7765a9a5fa26e34975a92, type: 3}
       propertyPath: m_LocalScale.x

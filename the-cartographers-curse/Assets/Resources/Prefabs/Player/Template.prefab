@@ -313,7 +313,7 @@ GameObject:
   - component: {fileID: 1029661883747484309}
   - component: {fileID: 5183267334076599148}
   m_Layer: 3
-  m_Name: CharacterSprite
+  m_Name: Sprite Renderer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
