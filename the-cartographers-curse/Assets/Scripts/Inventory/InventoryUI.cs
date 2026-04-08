@@ -9,18 +9,19 @@ public class InventoryUI : MonoBehaviour
     private ItemData heldItem;
     private int heldAmount;
     private Unit currentUnit;
+    private Inventory currentInventory;
 
     private InventorySlotUI[] slotUIs;
 
     private void OnEnable() {
-        if (inventory != null)
-            inventory.OnChanged += Refresh;
+        if (currentInventory != null)
+            currentInventory.OnChanged += Refresh;
     }
 
     private void OnDisable()
     {
-        if (inventory != null)
-            inventory.OnChanged -= Refresh;
+        if (currentInventory != null)
+            currentInventory.OnChanged -= Refresh;
     }
 
     private void Start()
@@ -31,11 +32,13 @@ public class InventoryUI : MonoBehaviour
 
     private void BuildGrid()
     {
+        if (currentInventory == null || gridParent == null || slotPrefab == null) return;
+
         // clear existing children
         for (int i = gridParent.childCount - 1; i >= 0; i--)
             Destroy(gridParent.GetChild(i).gameObject);
 
-        int total = inventory.columns * inventory.rows;
+        int total = currentInventory.columns * currentInventory.rows;
         slotUIs = new InventorySlotUI[total];
 
         for (int i = 0; i < total; i++)
@@ -74,22 +77,26 @@ public class InventoryUI : MonoBehaviour
 
     public void OnSlotLeftClick(int index)
     {
-        var slot = inventory.GetSlot(index);
+        if (currentInventory == null) return;
+
+        InventorySlot slot = currentInventory.GetSlot(index);
+        if (slot == null) return;
 
         // pick up
         if (heldItem == null)
         {
             if (slot.IsEmpty) return;
+
             heldItem = slot.item;
             heldAmount = slot.amount;
-            inventory.SetSlot(index, null, 0);
+            currentInventory.SetSlot(index, null, 0);
             return;
         }
 
         // place
         if (slot.IsEmpty)
         {
-            inventory.SetSlot(index, heldItem, heldAmount);
+            currentInventory.SetSlot(index, heldItem, heldAmount);
             heldItem = null;
             heldAmount = 0;
             return;
@@ -109,18 +116,59 @@ public class InventoryUI : MonoBehaviour
                 heldAmount = 0;
             }
 
-            // swap
-            ItemData tempItem = slot.item;
-            int tempAmount = slot.amount;
+            Refresh();
+            return;
+        }
 
-            inventory.SetSlot(index, heldItem, heldAmount);
+        // swap
+        ItemData tempItem = slot.item;
+        int tempAmount = slot.amount;
 
-            heldItem = tempItem;
-            heldAmount = tempAmount;
+        currentInventory.SetSlot(index, heldItem, heldAmount);
+
+        heldItem = tempItem;
+        heldAmount = tempAmount;
+    }
+
+    public void OnSlotRightClick(int index)
+    {
+        Debug.Log($"OnSlotRightClick reached. index = {index}");
+
+        if (currentInventory == null)
+        {
+            Debug.LogError("currentInventory is NULL");
+            return;
+        }
+
+        if (currentUnit == null)
+        {
+            Debug.LogError("currentUnit is NULL");
+            return;
+        }
+
+        InventorySlot slot = currentInventory.GetSlot(index);
+
+        if (slot == null)
+        {
+            Debug.LogError("slot is NULL");
+            return;
+        }
+
+        if (slot.IsEmpty)
+        {
+            Debug.LogWarning("slot is empty");
+            return;
+        }
+
+        Debug.Log($"Slot item = {slot.item.displayName}, type = {slot.item.type}");
+
+        if (slot.item.type == ItemType.Consumable)
+        {
+            Debug.Log("Calling UseItem now");
+            currentInventory.UseItem(index, currentUnit, currentUnit);
         }
     }
 
-    private Inventory currentInventory;
     public void SetInventory(Inventory inv)
     {
         if (currentInventory != null)
@@ -137,18 +185,5 @@ public class InventoryUI : MonoBehaviour
 
         BuildGrid();
         Refresh();
-    }
-
-        public void OnSlotRightClick(int index)
-    {
-        if (currentInventory == null || currentUnit == null) return;
-
-        InventorySlot slot = currentInventory.GetSlot(index);
-        if (slot == null || slot.IsEmpty) return;
-
-        if (slot.item.type == ItemType.Consumable)
-        {
-            currentInventory.UseItem(index, currentUnit, currentUnit);
-        }
     }
 }

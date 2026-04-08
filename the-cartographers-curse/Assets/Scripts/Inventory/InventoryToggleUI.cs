@@ -53,6 +53,7 @@ public class InventoryToggleUI : MonoBehaviour
         bool newState = !inventoryScreen.activeSelf;
         inventoryScreen.SetActive(newState);
         IsInventoryOpen = newState;
+        inventoryUI.SetUnit(selectedUnit);
 
         if (newState)
         {
