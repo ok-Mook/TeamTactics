@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using Combat;
 using Unity.Mathematics;
@@ -14,8 +15,10 @@ public enum Type
 
 public class Unit : MonoBehaviour, IMovable, IDamageable
 {
-	// Base Stats
-	[Header("Base Stats")] 
+    private static WaitForSeconds _waitForSeconds0_4 = new WaitForSeconds(0.4f);
+
+    // Base Stats
+    [Header("Base Stats")] 
 	[Min(1)] public int STR = 1;
 	[Min(1)] public int END = 1;
 	[Min(1)] public int INT = 1;
@@ -103,6 +106,7 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 	{
 		hasActed = false;
 		hasMoved = false;
+		hasWaited = false;
 		actionsRemaining = currentMaxActions;
 	}
 	
@@ -188,6 +192,20 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
         AssignGroundMap();
         Debug.Log(currentHP);
     }
+
+	private void Update()
+	{
+		// healthBar
+		// only show if hp below max
+		if(currentHP < maxHP)
+		{
+			DmgNumber.ResolveHealthBar(this, transform);
+		} else
+		{
+			DmgNumber.HideHealthBar();
+		}
+		
+	}
 
     public void AssignGroundMap()
     {
@@ -428,6 +446,21 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 
 		if (col != null)
 			col.enabled = false;
+
+		Transform sprite = transform.Find("Sprite Renderer");
+		sprite.Rotate(new Vector3(90, 0, 0));
+		sprite.Translate(new Vector3(0, 0, -0.2f));
+	}
+
+	public IEnumerator AddExp(int exp)
+	{
+		currExp += exp;
+		if(currExp > maxExp)
+		{
+			LevelUp();
+		}
+		yield return new WaitForSeconds(0.8f);
+		DmgNumber.DisplayExpNum(transform, exp);
 	}
 
 	// For Item Abilities Later TODO

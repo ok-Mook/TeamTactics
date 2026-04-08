@@ -118,11 +118,7 @@ public class GridActionResolver : MonoBehaviour
 				// add exp if killed
 				if(!defender.IsAlive && defender.Team != attacker.Team)
 				{
-					attacker.currExp += defender.expYield;
-					if(attacker.currExp >= attacker.maxExp)
-					{
-						attacker.LevelUp();
-					}
+					StartCoroutine(attacker.AddExp(defender.expYield));
 				}
 				attacker.actionsRemaining -= 1;
 				if  (attacker.actionsRemaining <= 0) attacker.hasActed = true;

@@ -89,9 +89,7 @@ public class PlayerTurnController : MonoBehaviour
 			foreach(Transform t in playerList.transform)
 			{
 				var u = t.GetComponent<Unit>();
-				u.hasMoved = false;
-				u.hasActed = false;
-				u.actionsRemaining = u.currentMaxActions;
+				u.RefreshTurnResources();
 			}
 			ClearSelection();
 			mode = ActionMode.None;
@@ -266,6 +264,7 @@ public class PlayerTurnController : MonoBehaviour
 		if (!hasSelection || selectedUnit == null) return;
 		selectedUnit.hasMoved = true;
 		selectedUnit.hasActed = true;
+		selectedUnit.hasWaited = true;
 		moveOverlay.HideTiles();
 		ClearSelection();
 	}
@@ -276,11 +275,34 @@ public class PlayerTurnController : MonoBehaviour
 	}
 
 	private void CancelCurrentAction() {
+		Debug.Log("Current Mode Before RC: " + mode);
 		switch (mode)
 		{
 			case ActionMode.ChooseMoveTarget:
+				moveOverlay.HideTiles();
+				selectedAbility = null;
+
+				mode = ActionMode.MainCombatMenu;
+
+				combatMenu.DisplayMenu();
+				break;
 			case ActionMode.ChooseAttackTarget:
+				moveOverlay.HideTiles();
+				selectedAbility = null;
+
+				mode = ActionMode.ChooseAbility;
+
+				combatMenu.DisplayMenu();
+				combatMenu.DisplayAbilitiesMenu();
+				break;
 			case ActionMode.ChooseAbility:
+				moveOverlay.HideTiles();
+				selectedAbility = null;
+
+				mode = ActionMode.MainCombatMenu;
+
+				combatMenu.DisplayMenu();				
+				break;
 			case ActionMode.ItemMenu:
 				moveOverlay.HideTiles();
 				selectedAbility = null;
@@ -288,7 +310,6 @@ public class PlayerTurnController : MonoBehaviour
 				mode = ActionMode.MainCombatMenu;
 
 				combatMenu.DisplayMenu();
-				combatMenu.PositionInCenter();
 				break;
 
 			case ActionMode.MainCombatMenu:
@@ -296,6 +317,7 @@ public class PlayerTurnController : MonoBehaviour
 				mode = ActionMode.None;
 				break;
 		}
+		Debug.Log("Current Mode After RC: " + mode);
 	}
 
 

@@ -11,7 +11,7 @@ public class UnitSelector : MonoBehaviour
 
         // Player-only selection
         Unit unit = hit.GetComponent<Unit>();
-        if (unit == null || unit.hasMoved) return null;
+        if (unit == null || unit.hasWaited) return null;
 
         return unit;
     }
