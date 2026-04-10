@@ -5,7 +5,8 @@ public enum Turn
 {
 	Player,
 	Enemy,
-	Lobby
+	Lobby,
+	Tutorial
 }
 
 public class TurnController : MonoBehaviour
@@ -19,7 +20,7 @@ public class TurnController : MonoBehaviour
 	{
 		closeGame = InputSystem.actions.FindAction("CloseGame");
 		// only case this doesn't happen is if the turn is manually set to a different one. Say, in the lobby
-		if(turn == Turn.Player)
+		if(turn == Turn.Player || turn == Turn.Tutorial)
 		{
 			// TODO: Initialize player spawns and turns
 			playerList = GameObject.Find("PlayerList");

@@ -261,4 +261,10 @@ public class HealthUIController : MonoBehaviour
         pDexPlus.style.display = DisplayStyle.None;
     }
 
+    // helper functions for tutorial
+    public bool GetPDown()
+    {
+        return isPDown;
+    }
+
 }
