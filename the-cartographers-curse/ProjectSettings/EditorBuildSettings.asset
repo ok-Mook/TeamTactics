@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Launch Scene.unity
+    guid: 399175e2c6cfafe9289f450d9499b655
+  - enabled: 1
     path: Assets/Scenes/Lobby Scene.unity
     guid: ffb285852a0d94ef4af348628eed66f0
   - enabled: 1
@@ -23,6 +26,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/TestGameOver.unity
     guid: f15eb22b57f161a2fa966d1395897640
+  - enabled: 1
+    path: Assets/Scenes/Tutorial Scene.unity
+    guid: 1e8f0c68db79b6f759efa85a7342878a
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

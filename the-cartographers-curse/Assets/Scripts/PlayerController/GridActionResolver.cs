@@ -78,6 +78,12 @@ public class GridActionResolver : MonoBehaviour
 			return true;
 		}
 
+		if (hit.GetComponent<TutorialPath>())
+		{
+		
+			SceneManager.LoadScene("Tutorial Scene");
+		}
+
 		Debug.Log("Failed to move");
 		return false;
 	}
