@@ -853,7 +853,7 @@ GameObject:
   m_Component:
   - component: {fileID: 468858433}
   m_Layer: 0
-  m_Name: PlayerList
+  m_Name: Tutorial List
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

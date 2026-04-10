@@ -15,17 +15,36 @@ public class TurnController : MonoBehaviour
 	[SerializeField] public Turn turn = Turn.Player;
 	[SerializeField] public GameObject spawnPoints = null;
 	[SerializeField] private GameObject playerList;
+	[SerializeField] private GameObject tutorialList;
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
 	void Start()
 	{
 		closeGame = InputSystem.actions.FindAction("CloseGame");
 		// only case this doesn't happen is if the turn is manually set to a different one. Say, in the lobby
-		if(turn == Turn.Player || turn == Turn.Tutorial)
+		if(turn == Turn.Player)
 		{
 			// TODO: Initialize player spawns and turns
 			playerList = GameObject.Find("PlayerList");
 			int ctr = 0;
 			foreach(Transform player in playerList.transform)
+			{
+				var playerUnit = player.GetComponent<Unit>();
+				playerUnit.hasMoved = false;
+				playerUnit.actionsRemaining = playerUnit.currentMaxActions;
+				playerUnit.hasMoved = false;
+				playerUnit.hasWaited = false;
+				playerUnit.AssignGroundMap();
+				player.position = spawnPoints.transform.GetChild(ctr).position;
+				ctr++;
+			}
+			Destroy(spawnPoints);
+		}
+
+		if(turn == Turn.Tutorial)
+		{
+			tutorialList = GameObject.Find("Tutorial List");
+			int ctr = 0;
+			foreach(Transform player in tutorialList.transform)
 			{
 				var playerUnit = player.GetComponent<Unit>();
 				playerUnit.hasMoved = false;

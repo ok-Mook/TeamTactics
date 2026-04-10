@@ -1,18 +1,18 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
-using Unity.AppUI.UI;
-using UnityEngine.UI;
 using UnityEngine;
 using Unity.VisualScripting;
 using UnityEngine.Tilemaps;
 using UnityEngine.InputSystem;
 using System;
 using System.Numerics;
+using UnityEngine.SceneManagement;
 
 public class TutorialController : MonoBehaviour
 {
     private InputAction interact;
+    private InputAction lobby;
     private Queue<string> sentences;
     [SerializeField] private DialogueTrigger dialogueTrigger;
     [SerializeField] private TextMeshProUGUI dialogueText;
@@ -47,6 +47,7 @@ public class TutorialController : MonoBehaviour
     void Start()
     {
         interact = InputSystem.actions.FindAction("Interact");
+        lobby = InputSystem.actions.FindAction("SwitchToLobby");
         sentences = new Queue<string>();
         dialogueTrigger.TriggerDialogue();
     }
@@ -205,6 +206,11 @@ public class TutorialController : MonoBehaviour
         if(textID == 23)
         {
             continueButton.interactable = false;
+        }
+
+        if(lobby.WasPressedThisFrame())
+        {
+            SceneManager.LoadScene("Lobby Scene");
         }
     }
 
