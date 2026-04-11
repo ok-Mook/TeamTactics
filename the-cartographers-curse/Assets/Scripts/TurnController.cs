@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 public enum Turn
 {
@@ -82,5 +83,21 @@ public class TurnController : MonoBehaviour
 			unit.ProcessStatusEffects();
 		}
 	}
+
+    private void ResetPlayerUnits()
+    {
+        if (playerList == null) return;
+
+        foreach (Transform player in playerList.transform)
+        {
+            Unit unit = player.GetComponent<Unit>();
+            if (unit == null || !unit.IsAlive)
+                continue;
+
+            unit.hasMoved = false;
+            unit.hasActed = false;
+            unit.hasWaited = false;
+        }
+    }
 	
 }
