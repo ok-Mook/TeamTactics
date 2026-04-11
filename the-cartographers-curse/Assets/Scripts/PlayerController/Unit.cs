@@ -154,7 +154,11 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 	// Unit Type
 	[SerializeField] private Type type;
 	public Type Type => type;
-
+	
+	// Unit Inventory
+    [SerializeField] private Inventory inventory;
+    public Inventory Inventory => inventory;
+	
 	// Actions
 	public bool hasMoved;
 	public bool hasActed;
@@ -177,31 +181,6 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 	public int DexterityDamageBonus => currentDex / 2; // +1 ranged attackdamage per 2 dex
 	public float CriticalStrikeChance => currentDex * 0.02f; // TODO
 
-    // Attack Data
-    [SerializeField] private List<UnitAbility> abilities = new();
-    public IReadOnlyList<UnitAbility> Abilities => abilities;
-    public UnitAbility DefaultAbility => (abilities != null && abilities.Count > 0) ? abilities[0] : null;
-    
-    // GroundMap
-    [SerializeField] private Tilemap groundMap;
-    
-    // Team
-    [SerializeField] private Team team;
-    public Team Team => team;
-    
-    // Unit Type
-    [SerializeField] private Type type;
-    public Type Type => type;
-
-    // Unit Inventory
-    [SerializeField] private Inventory inventory;
-    public Inventory Inventory => inventory;
-    
-    // HP
-    private int hp;
-    public int MaxHP => END * 3;
-    public int CurrentHP => hp;
-    public bool IsAlive => hp > 0;
     
     // Mana
     private int mana;
@@ -218,8 +197,6 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
         mana = maxMana;
         AssignGroundMap();
         Debug.Log(currentHP);
-
-		inventory = GetComponent<Inventory>();
     }
 
 	private void Update()

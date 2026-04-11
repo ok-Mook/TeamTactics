@@ -99,10 +99,10 @@ public class InventoryUI : MonoBehaviour
             characterNameText.text = currentUnit.name;
 
         if (healthText != null)
-            healthText.text = $"Health: {currentUnit.CurrentHP}/{currentUnit.MaxHP}";
-        
+            healthText.text = $"Health: {currentUnit.currentHP}/{currentUnit.maxHP}";
+    
         if (manaText != null)
-            manaText.text = $"Mana: {currentUnit.currentMana}/{currentUnit.MaxMana}";
+            manaText.text = $"Mana: {currentUnit.currentMana}/{currentUnit.maxMana}";
 
         if (statsText != null)
         {

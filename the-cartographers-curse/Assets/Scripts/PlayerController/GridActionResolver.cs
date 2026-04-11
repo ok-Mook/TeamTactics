@@ -48,6 +48,7 @@ public class GridActionResolver : MonoBehaviour
 		Key keyOnTile = null;
 		Staircase staircaseOnTile = null;
 		WorldItem worldItemOnTile = null;
+		TutorialPath tutorialPathOnTile = null;
 
 		foreach (Collider2D hit in hits)
 		{
@@ -64,6 +65,9 @@ public class GridActionResolver : MonoBehaviour
 
 			if (worldItemOnTile == null)
 				worldItemOnTile = hit.GetComponent<WorldItem>();
+
+			if (tutorialPathOnTile == null)
+				tutorialPathOnTile = hit.GetComponent<TutorialPath>();
 		}
 
 		// Block movement if another unit is there
@@ -88,7 +92,7 @@ public class GridActionResolver : MonoBehaviour
 			return true;
 		}
 
-		if (hit.GetComponent<TutorialPath>())
+		if (tutorialPathOnTile != null)
 		{
 		
 			SceneManager.LoadScene("Tutorial Scene");

@@ -96,7 +96,7 @@ public class Inventory : MonoBehaviour
         {
             var ability = item.useAbility;
 
-            if (ability.IsHeal)
+            if (ability.isHeal)
             {
                 target.HealDamage(ability.damage);
             }
