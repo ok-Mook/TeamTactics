@@ -20,6 +20,7 @@ public class LobbyController : MonoBehaviour
     void Start()
     {
         SelectorUI.HideUI();
+        PlayerList = GameObject.Find("PlayerList").GetComponent<PlayerListScript>();
     }
 
     void Awake()

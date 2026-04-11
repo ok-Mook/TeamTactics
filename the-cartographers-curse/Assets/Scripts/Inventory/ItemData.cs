@@ -2,13 +2,13 @@ using UnityEngine;
 
 // Item types
 public enum ItemType {
-    Cosumable,
+    Consumable,
     KeyItem,
     Equipment,
     Material
 }
 
-[CreateAssetMenu(menuName = "Inventory/Item")]
+[CreateAssetMenu(menuName = "Item/ItemData")]
 // ScriptableObject to hold item data
 public class ItemData : ScriptableObject
 {
@@ -18,4 +18,7 @@ public class ItemData : ScriptableObject
     public ItemType type;
 
     [Min(1)] public int maxStack = 1;
+
+    [Header("Consumable")]
+    public UnitAbility useAbility;
 }

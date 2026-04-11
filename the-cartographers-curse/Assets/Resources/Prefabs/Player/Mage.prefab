@@ -71,11 +71,12 @@ MonoBehaviour:
   groundMap: {fileID: 0}
   DmgNumber: {fileID: 4889278650907528408}
   team: 0
-  type: 0
+  type: 2
   hasMoved: 0
   hasActed: 0
   hasWaited: 0
   deathSprite: {fileID: 0}
+  playingAnim: 0
 --- !u!61 &1831090090191553526
 BoxCollider2D:
   m_ObjectHideFlags: 0
