@@ -53,5 +53,8 @@ TagManager:
   - name: Overlay
     uniqueID: 2640445389
     locked: 0
+  - name: Tutorial
+    uniqueID: 3178249895
+    locked: 0
   m_RenderingLayers:
   - Default

@@ -3,7 +3,6 @@ using UnityEngine.Tilemaps;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using Unity.VisualScripting;
-using Unity.AppUI.Redux;
 
 public class LobbyController : MonoBehaviour
 {
@@ -21,6 +20,7 @@ public class LobbyController : MonoBehaviour
     void Start()
     {
         SelectorUI.HideUI();
+        PlayerList = GameObject.Find("PlayerList").GetComponent<PlayerListScript>();
     }
 
     void Awake()

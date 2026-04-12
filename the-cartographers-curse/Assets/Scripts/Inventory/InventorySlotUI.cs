@@ -33,11 +33,19 @@ public class InventorySlotUI : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
+        Debug.Log($"Slot clicked. Button = {eventData.button}, index = {index}, owner null? {owner == null}");
+        
         if (owner == null) return;
         
         if (eventData.button == PointerEventData.InputButton.Left)
+        {
+            Debug.Log("Calling OnSlotLeftClick");
             owner.OnSlotLeftClick(index);
+        }
         else if (eventData.button == PointerEventData.InputButton.Right)
+        {
+            Debug.Log("Calling OnSlotRightClick");
             owner.OnSlotRightClick(index);
+        }
     }
 }

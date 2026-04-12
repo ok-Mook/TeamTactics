@@ -32,6 +32,12 @@ public class HealthUIController : MonoBehaviour
     private Label pAgi;
     private Label pDex;
 
+    private Label pStrPlus;
+    private Label pEndPlus;
+    private Label pIntPlus;
+    private Label pAgiPlus;
+    private Label pDexPlus;
+
     // Enemy UI Elements
     private Label enemyHPText;
     private Label enemyExpYield;
@@ -46,9 +52,6 @@ public class HealthUIController : MonoBehaviour
     private Label eInt;
     private Label eAgi;
     private Label eDex;
-    
-    // Damage Number
-    private Label dmgNumber;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -73,6 +76,12 @@ public class HealthUIController : MonoBehaviour
         pAgi = playerStatTray.Q<Label>("AGI");
         pDex = playerStatTray.Q<Label>("DEX");
 
+        pStrPlus = playerStatTray.Q<Label>("STRPLUS");
+        pEndPlus = playerStatTray.Q<Label>("ENDPLUS");
+        pIntPlus = playerStatTray.Q<Label>("INTPLUS");
+        pAgiPlus = playerStatTray.Q<Label>("AGIPLUS");
+        pDexPlus = playerStatTray.Q<Label>("DEXPLUS");
+
         playerStatView.clicked += () => DisplayPlayerStats();
 
         // Enemy UI Elements
@@ -91,6 +100,8 @@ public class HealthUIController : MonoBehaviour
 
         enemyStatView.clicked += () => DisplayEnemyStats();
 
+        HideAllPlus();
+
         HideUI();
     }
     
@@ -98,14 +109,14 @@ public class HealthUIController : MonoBehaviour
     {
         if (currentPlayerUnit != null)
         {
-            playerHPText.text = "Player HP: " + currentPlayerUnit.CurrentHP + "/" + currentPlayerUnit.MaxHP;
+            playerHPText.text = "Player HP: " + currentPlayerUnit.currentHP + "/" + currentPlayerUnit.maxHP;
             playerLevelText.text = "Level " + currentPlayerUnit.level;
             playerExpText.text = "Exp: " + currentPlayerUnit.currExp + "/" + currentPlayerUnit.maxExp;
         }
 
         if (currentEnemyUnit != null)
         {
-            enemyHPText.text = "Enemy HP: " + currentEnemyUnit.CurrentHP + "/" + currentEnemyUnit.MaxHP;
+            enemyHPText.text = "Enemy HP: " + currentEnemyUnit.currentHP + "/" + currentEnemyUnit.maxHP;
             enemyExpYield.text = "Drops " + currentEnemyUnit.expYield + " EXP";
         }
     }
@@ -132,7 +143,7 @@ public class HealthUIController : MonoBehaviour
     {
         currentPlayerUnit = selectedUnit;
         playerElements.style.display = DisplayStyle.Flex;
-        playerHPText.text = "Player HP: " + selectedUnit.CurrentHP + "/" + selectedUnit.MaxHP;
+        playerHPText.text = "Player HP: " + selectedUnit.currentHP + "/" + selectedUnit.maxHP;
         playerLevelText.text = "Level " + selectedUnit.level;
         playerExpText.text = "Exp: " + selectedUnit.currExp + "/" + selectedUnit.maxExp;
 
@@ -167,7 +178,7 @@ public class HealthUIController : MonoBehaviour
     {
         currentEnemyUnit = selectedUnit;
         enemyElements.style.display = DisplayStyle.Flex;
-        enemyHPText.text = "Enemy HP: " + selectedUnit.CurrentHP + "/" + selectedUnit.MaxHP;
+        enemyHPText.text = "Enemy HP: " + selectedUnit.currentHP + "/" + selectedUnit.maxHP;
         enemyExpYield.text = "Drops " + selectedUnit.expYield + " EXP";
 
         switch(selectedUnit.Type)
@@ -220,5 +231,40 @@ public class HealthUIController : MonoBehaviour
         isEDown = !isEDown;
     }
 
+    public void ShowPlus(string stat)
+    {
+        switch (stat)
+        {
+            case "STR":
+                pStrPlus.style.display = DisplayStyle.Flex;
+                break;
+            case "END":
+                pEndPlus.style.display = DisplayStyle.Flex;
+                break;
+            case "INT":
+                pIntPlus.style.display = DisplayStyle.Flex;
+                break;
+            case "AGI":
+                pAgiPlus.style.display = DisplayStyle.Flex;
+                break;
+            case "DEX":
+                pDexPlus.style.display = DisplayStyle.Flex;
+                break;
+        }
+    }
+    public void HideAllPlus()
+    {
+        pStrPlus.style.display = DisplayStyle.None;
+        pEndPlus.style.display = DisplayStyle.None;
+        pIntPlus.style.display = DisplayStyle.None;
+        pAgiPlus.style.display = DisplayStyle.None;
+        pDexPlus.style.display = DisplayStyle.None;
+    }
+
+    // helper functions for tutorial
+    public bool GetPDown()
+    {
+        return isPDown;
+    }
 
 }

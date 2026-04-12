@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2324060084608855187}
   - component: {fileID: 1962473251230630752}
   - component: {fileID: 1831090090191553526}
+  - component: {fileID: 4889278650907528408}
   m_Layer: 3
   m_Name: Mage
   m_TagString: Player
@@ -31,6 +32,7 @@ Transform:
   m_LocalScale: {x: 4, y: 4, z: 4}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 4061398879003764933}
   - {fileID: 1029661883747484309}
   - {fileID: 4026057490907323888}
   m_Father: {fileID: 0}
@@ -52,6 +54,8 @@ MonoBehaviour:
   INT: 4
   AGI: 3
   DEX: 3
+  unitActions: 1
+  actionsRemaining: 0
   strGrowth: 30
   endGrowth: 30
   intGrowth: 75
@@ -65,12 +69,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1b764e1dc43034dfd96cdc97273c8b31, type: 2}
   - {fileID: 11400000, guid: bc87321620dda4fce98771f220cd1038, type: 2}
   groundMap: {fileID: 0}
+  DmgNumber: {fileID: 4889278650907528408}
   team: 0
-  type: 0
+  type: 2
   hasMoved: 0
   hasActed: 0
   hasWaited: 0
   deathSprite: {fileID: 0}
+  playingAnim: 0
 --- !u!61 &1831090090191553526
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -117,6 +123,19 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &4889278650907528408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3047346040511755791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87ff1d1098bd1864b8fcdcd97e61dc63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DmgNumberScript
+  dmgUI: {fileID: 423067954527684513}
 --- !u!1 &4267916423991329536
 GameObject:
   m_ObjectHideFlags: 0
@@ -231,6 +250,61 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
+--- !u!1 &5295607252612333405
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4061398879003764933}
+  - component: {fileID: 423067954527684513}
+  m_Layer: 0
+  m_Name: DmgNumber
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4061398879003764933
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5295607252612333405}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -0.125}
+  m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2324060084608855187}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &423067954527684513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5295607252612333405}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: 757c9f6af2f1896a4b929faf54de6548, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: c3a47c7a30974fc2392cd60acd3b30e0, type: 3}
+  m_SortingOrder: 0
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
 --- !u!1 &8102472956240190157
 GameObject:
   m_ObjectHideFlags: 0
@@ -242,7 +316,7 @@ GameObject:
   - component: {fileID: 1029661883747484309}
   - component: {fileID: 5183267334076599148}
   m_Layer: 3
-  m_Name: CharacterSprite
+  m_Name: Sprite Renderer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

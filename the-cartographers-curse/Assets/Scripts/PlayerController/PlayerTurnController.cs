@@ -52,10 +52,17 @@ public class PlayerTurnController : MonoBehaviour
 		//combatMenu.ItemsPressed += OnItemsPressed; TODO
 	}
 
-	private void Update()
+    [System.Obsolete]
+    private void Update()
 	{  
+
+		// check if a unit has an animation playing
+		foreach(Transform t in playerList.transform)
+		{
+			if (t.GetComponent<Unit>().playingAnim) return;
+		}
 		// check if inventory open
-		if (InventoryToggleUI.IsInventoryOpen) return;
+		bool inventoryOpen = InventoryToggleUI.IsInventoryOpen;
 
 		// The "are you dead" check
 		bool allDead = true;
@@ -88,9 +95,7 @@ public class PlayerTurnController : MonoBehaviour
 			foreach(Transform t in playerList.transform)
 			{
 				var u = t.GetComponent<Unit>();
-				u.hasMoved = false;
-				u.hasActed = false;
-				u.actionsRemaining = u.currentMaxActions;
+				u.RefreshTurnResources();
 			}
 			ClearSelection();
 			mode = ActionMode.None;
@@ -99,7 +104,10 @@ public class PlayerTurnController : MonoBehaviour
 			turnController.ProcessTeamStatusEffects(Team.Enemy); // Process Enemy Status Effects
 		}
 
-		if (turnController.turn == Turn.Enemy) {return;}
+		// TEMP: disable turn blocking
+		// if (turnController.turn == Turn.Enemy) {return;}
+
+		if (inventoryOpen) return;
 
 		// Right Click Exit
 		if (Mouse.current.rightButton.wasPressedThisFrame)
@@ -149,7 +157,7 @@ public class PlayerTurnController : MonoBehaviour
 					mode = ActionMode.MainCombatMenu;
 					combatMenu.DisplayMenu();
 					//combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
-					combatMenu.PositionInCenter();
+					combatMenu.PositionNearUnit(selectedUnit.transform);
 				}
 				break;
 			
@@ -162,7 +170,7 @@ public class PlayerTurnController : MonoBehaviour
 					mode = ActionMode.MainCombatMenu;
 					combatMenu.DisplayMenu();
 					//combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
-					combatMenu.PositionInCenter();
+					combatMenu.PositionNearUnit(selectedUnit.transform);
 				}
 				break;
 			
@@ -184,7 +192,7 @@ public class PlayerTurnController : MonoBehaviour
 			return;
 		}
 
-		Debug.Log($"Selected Unit {selectedUnit}");
+		//Debug.Log($"Selected Unit {selectedUnit}");
 		startCell = groundMap.WorldToCell(selectedUnit.transform.position);
 		
 		if(selectedUnit.Team == Team.Player)
@@ -198,7 +206,7 @@ public class PlayerTurnController : MonoBehaviour
 			// Display Combat Menu
 			combatMenu.DisplayMenu();
 			// combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
-			combatMenu.PositionInCenter();
+			combatMenu.PositionNearUnit(selectedUnit.transform);
 			hasSelection = true;
 			
 		} else if(selectedUnit.Team == Team.Enemy)
@@ -231,7 +239,7 @@ public class PlayerTurnController : MonoBehaviour
 		occupancy.Rebuild();
 		
 		combatMenu.HideMenu();
-		int range = selectedUnit.MovementRange;
+		int range = selectedUnit.movementRange;
 		moveOverlay.FindPath(startCell, 0, range, occupancy.OccupiedCells, null);
 		mode = ActionMode.ChooseMoveTarget;
 		//Debug.Log($"ActionMode = {mode}");
@@ -263,9 +271,17 @@ public class PlayerTurnController : MonoBehaviour
 	
 	private void OnWaitPressed() {
 		if (!hasSelection || selectedUnit == null) return;
+
 		selectedUnit.hasMoved = true;
 		selectedUnit.hasActed = true;
+		selectedUnit.hasWaited = true;
+		selectedUnit.SetWaited();
+
 		moveOverlay.HideTiles();
+
+		selectedAbility = null;
+		mode = ActionMode.None;
+
 		ClearSelection();
 	}
 	
@@ -275,11 +291,34 @@ public class PlayerTurnController : MonoBehaviour
 	}
 
 	private void CancelCurrentAction() {
+		Debug.Log("Current Mode Before RC: " + mode);
 		switch (mode)
 		{
 			case ActionMode.ChooseMoveTarget:
+				moveOverlay.HideTiles();
+				selectedAbility = null;
+
+				mode = ActionMode.MainCombatMenu;
+
+				combatMenu.DisplayMenu();
+				break;
 			case ActionMode.ChooseAttackTarget:
+				moveOverlay.HideTiles();
+				selectedAbility = null;
+
+				mode = ActionMode.ChooseAbility;
+
+				combatMenu.DisplayMenu();
+				combatMenu.DisplayAbilitiesMenu();
+				break;
 			case ActionMode.ChooseAbility:
+				moveOverlay.HideTiles();
+				selectedAbility = null;
+
+				mode = ActionMode.MainCombatMenu;
+
+				combatMenu.DisplayMenu();				
+				break;
 			case ActionMode.ItemMenu:
 				moveOverlay.HideTiles();
 				selectedAbility = null;
@@ -287,7 +326,6 @@ public class PlayerTurnController : MonoBehaviour
 				mode = ActionMode.MainCombatMenu;
 
 				combatMenu.DisplayMenu();
-				combatMenu.PositionInCenter();
 				break;
 
 			case ActionMode.MainCombatMenu:
@@ -295,9 +333,11 @@ public class PlayerTurnController : MonoBehaviour
 				mode = ActionMode.None;
 				break;
 		}
+		Debug.Log("Current Mode After RC: " + mode);
 	}
 
-
-
-
+	public Unit GetSelectedUnit()
+	{
+		return selectedUnit;
+	}
 }

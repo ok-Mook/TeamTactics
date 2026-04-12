@@ -17,3 +17,4 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: ddcc178d69f194f27a50358dbab1e70f, type: 3}
   type: 0
   maxStack: 20
+  useAbility: {fileID: 11400000, guid: bffe8b7af410ac74aa4049c702d8de0e, type: 2}
