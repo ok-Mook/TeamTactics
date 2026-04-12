@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 using Combat;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 
 // Validates and performs actions
@@ -19,6 +20,7 @@ public class GridActionResolver : MonoBehaviour
     [SerializeField] private LayerMask unitLayerMask;
 	[SerializeField] private CombatSystem Combat;
 	[SerializeField] private HealthUIController healthUI;
+	[SerializeField] private TurnController turnController;
 
     // implement this a bit more professionally later
     private bool keyCollected = false;
@@ -80,16 +82,7 @@ public class GridActionResolver : MonoBehaviour
 		// Staircase interaction
 		if (staircaseOnTile != null)
 		{
-			if (keyCollected || !staircaseOnTile.needsKey)
-			{
-				if(inLobby)
-				{
-					lobbyStaircase = true;
-					return true;
-				}
-				SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
-			}
-			return true;
+			ValidateStaircase(staircaseOnTile, inLobby);
 		}
 
 		if (tutorialPathOnTile != null)
@@ -168,6 +161,33 @@ public class GridActionResolver : MonoBehaviour
         Debug.Log("Tile occupied by non-interactable entity.");
         return false;
     }
+
+	private bool ValidateStaircase(Staircase staircase, bool inLobby)
+	{
+		// check if it has conditions in the first place
+		if(staircase.needsKey)
+		{
+			if(!keyCollected)
+			{
+				return true;
+			}
+		}
+		if(staircase.needsAllEnemiesDead)
+		{
+			if(!turnController.allEnemiesDead)
+			{
+				return true;
+			}
+		}
+		
+		if(inLobby)
+		{
+			lobbyStaircase = true;
+			return true;
+		}
+		SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+		return true;
+	}
 }
 
 /* Melee Move Logic -- Shelved for now as moving first takes precedence. 

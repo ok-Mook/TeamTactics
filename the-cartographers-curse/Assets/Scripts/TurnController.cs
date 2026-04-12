@@ -17,6 +17,9 @@ public class TurnController : MonoBehaviour
 	[SerializeField] public GameObject spawnPoints = null;
 	[SerializeField] private GameObject playerList;
 	[SerializeField] private GameObject tutorialList;
+	[SerializeField] private GameObject enemyList;
+	private int enemyCount = 0;
+	public bool allEnemiesDead = false;
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
 	void Start()
 	{
@@ -64,9 +67,25 @@ public class TurnController : MonoBehaviour
 	// Update is called once per frame
 	void Update()
 	{
+		enemyCount = 0;
         if(closeGame.WasPressedThisFrame())
 		{
 			Application.Quit();
+		}
+
+		foreach(Transform enemy in enemyList.transform)
+		{
+			if(enemy.GetComponent<Unit>().IsAlive)
+			{
+				enemyCount += 1;
+			}
+		}
+		if (enemyCount == 0)
+		{
+			allEnemiesDead = true;
+		} else
+		{
+			allEnemiesDead = false;
 		}
 	}
 

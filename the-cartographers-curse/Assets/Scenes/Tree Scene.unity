@@ -903,7 +903,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &468858433
 Transform:
   m_ObjectHideFlags: 0
@@ -5188,6 +5188,7 @@ MonoBehaviour:
   turn: 0
   spawnPoints: {fileID: 177031986}
   playerList: {fileID: 0}
+  tutorialList: {fileID: 0}
 --- !u!1001 &1759210826
 PrefabInstance:
   m_ObjectHideFlags: 0
