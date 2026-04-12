@@ -55,6 +55,7 @@ public class PlayerTurnController : MonoBehaviour
     [System.Obsolete]
     private void Update()
 	{  
+
 		// check if a unit has an animation playing
 		foreach(Transform t in playerList.transform)
 		{
