@@ -19,6 +19,9 @@ public class ItemData : ScriptableObject
 
     [Min(1)] public int maxStack = 1;
 
+    [TextArea(2, 5)]
+    public string description;
+
     [Header("Consumable")]
     public UnitAbility useAbility;
 }

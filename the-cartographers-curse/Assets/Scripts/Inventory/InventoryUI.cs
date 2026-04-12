@@ -23,6 +23,7 @@ public class InventoryUI : MonoBehaviour
     [Header("Equipment / Spells")]
     [SerializeField] private TMP_Text equippedWeaponText;
     [SerializeField] private TMP_Text equippedSpellsText;
+    [SerializeField] private ItemTooltipUI tooltipUI;
  
     private void OnEnable() {
         if (currentInventory != null)
@@ -66,6 +67,7 @@ public class InventoryUI : MonoBehaviour
             var ui = Instantiate(slotPrefab, gridParent);
             ui.index = i;
             ui.owner = this;
+            ui.SetTooltip(tooltipUI);
             slotUIs[i] = ui;
         }
     }
