@@ -249,7 +249,7 @@ public class TutorialController : MonoBehaviour
                 moveOverlay.HideTiles();
 				mode = ActionMode.MainCombatMenu;
 				combatMenu.DisplayMenu();
-				combatMenu.PositionNearUnit(selectedUnit.transform);
+				StartCoroutine(combatMenu.PositionNearUnit(selectedUnit.transform, 0.6f));
                 pressedThisFrame = true;
 
             }
@@ -288,7 +288,7 @@ public class TutorialController : MonoBehaviour
 			// Display Combat Menu
 			combatMenu.DisplayMenu();
 			// combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
-			combatMenu.PositionNearUnit(selectedUnit.transform);
+			StartCoroutine(combatMenu.PositionNearUnit(selectedUnit.transform, 0.6f));
 			hasSelection = true;
 			
 		} else if(selectedUnit.Team == Team.Enemy)
@@ -310,7 +310,7 @@ public class TutorialController : MonoBehaviour
 		mode = ActionMode.MainCombatMenu;
 		combatMenu.DisplayMenu();
 		//combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
-		combatMenu.PositionNearUnit(selectedUnit.transform);
+		StartCoroutine(combatMenu.PositionNearUnit(selectedUnit.transform, 0.6f));
     }
 
     // these are all just copied over from PlayerTurnController and tweaked slightly
