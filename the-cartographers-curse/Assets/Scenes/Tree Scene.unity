@@ -495,12 +495,12 @@ GameObject:
   - component: {fileID: 78877107}
   - component: {fileID: 78877106}
   m_Layer: 0
-  m_Name: Staircase (1)
+  m_Name: Debug Staircase
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &78877106
 MonoBehaviour:
   m_ObjectHideFlags: 0

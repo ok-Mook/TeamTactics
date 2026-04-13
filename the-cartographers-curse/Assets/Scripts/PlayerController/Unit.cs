@@ -540,11 +540,11 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 
 	public void SetWaited()
 	{
-		spriteRenderer.color = Color.darkGray;
+		// set model to gray
 	}
 	public void SetUnwaited()
 	{
-		spriteRenderer.color = Color.white;
+		// unset model to gray
 	}
 
 	public void DifficultyStatBonus(int globalLevel)

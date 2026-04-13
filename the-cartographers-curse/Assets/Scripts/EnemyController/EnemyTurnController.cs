@@ -101,6 +101,7 @@ public class EnemyTurnController : MonoBehaviour
                         Debug.Log("New Position: " + newPos);
                         enemy.GetComponent<Unit>().MoveTo(newPos);
 
+                        yield return new WaitForSeconds(0.7f);
                         // Attack logic (uhhhh probably will work I think I hope)
                         actionResolver.TryAttack(enemy.GetComponent<Unit>(), enemy.GetComponent<Unit>().Abilities[0], playerPos);
                     }

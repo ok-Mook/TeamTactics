@@ -63,7 +63,7 @@ public class TurnController : MonoBehaviour
 				Debug.Log("Spawned index " + enemyIndex + " at spawn" + (spawnPoint + 1));
 				GameObject newEnemy = enemyList.CreateNewEnemy(enemyIndex, enemyList.transform);
 				newEnemy.transform.position = enemySpawnPoints.transform.GetChild(spawnPoint).position;
-				Destroy(enemySpawnPoints.transform.GetChild(spawnPoint).GameObject());
+				Destroy(enemySpawnPoints.transform.GetChild(spawnPoint).transform.gameObject);
 				eCtr++;
 			}
 			Destroy(enemySpawnPoints);
