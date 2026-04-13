@@ -171,6 +171,10 @@ public class GridActionResolver : MonoBehaviour
 
 	private bool ValidateStaircase(Staircase staircase, bool inLobby)
 	{
+		if(globalController.GlobalLevel == 5)
+		{
+			SceneManager.LoadScene(5);
+		}
 		// check if it has conditions in the first place
 		if(staircase.needsKey)
 		{
