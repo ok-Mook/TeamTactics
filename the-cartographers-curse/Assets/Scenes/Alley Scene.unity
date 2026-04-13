@@ -679,6 +679,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 162022833}
+  - component: {fileID: 162022834}
   m_Layer: 0
   m_Name: EnemyList
   m_TagString: Untagged
@@ -701,6 +702,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &162022834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 162022832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2f6e63cd6bfd73bca72a4b323494228, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyListScript
 --- !u!1 &177031986
 GameObject:
   m_ObjectHideFlags: 0
@@ -6922,8 +6935,8 @@ MonoBehaviour:
   spawnPoints: {fileID: 177031986}
   playerList: {fileID: 0}
   tutorialList: {fileID: 0}
-  enemyList: {fileID: 162022832}
-  enemySpawnPoints: {fileID: 0}
+  enemyList: {fileID: 162022834}
+  enemySpawnPoints: {fileID: 1845323183}
   globalTurnController: {fileID: 0}
   allEnemiesDead: 0
 --- !u!1 &1845323183
