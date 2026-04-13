@@ -4,6 +4,7 @@ using UnityEngine.Tilemaps;
 using Combat;
 using UnityEngine.SceneManagement;
 using TMPro;
+using System.Runtime.InteropServices.WindowsRuntime;
 
 
 // Validates and performs actions
@@ -82,7 +83,7 @@ public class GridActionResolver : MonoBehaviour
 		// Staircase interaction
 		if (staircaseOnTile != null)
 		{
-			ValidateStaircase(staircaseOnTile, inLobby);
+			return ValidateStaircase(staircaseOnTile, inLobby);
 		}
 
 		if (tutorialPathOnTile != null)
@@ -169,24 +170,35 @@ public class GridActionResolver : MonoBehaviour
 		{
 			if(!keyCollected)
 			{
-				return true;
+				return false;
 			}
 		}
 		if(staircase.needsAllEnemiesDead)
 		{
 			if(!turnController.allEnemiesDead)
 			{
-				return true;
+				return false;
 			}
 		}
 		
 		if(inLobby)
 		{
 			lobbyStaircase = true;
-			return true;
+			return false;
 		}
-		SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
-		return true;
+		int currentSceneID = SceneManager.GetActiveScene().buildIndex;
+		int rand;
+		// to make sure you don't just load into the same scene you're in again
+		while(true)
+		{
+			rand = Random.Range(2, 5);
+			if(rand != currentSceneID)
+			{
+				break;
+			}
+		}
+		SceneManager.LoadScene(rand);
+		return false;
 	}
 }
 
