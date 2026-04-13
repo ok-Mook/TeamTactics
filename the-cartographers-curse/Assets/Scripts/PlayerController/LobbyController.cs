@@ -56,7 +56,7 @@ public class LobbyController : MonoBehaviour
                 {
                     PlayerList.CreateNewUnit(unit.index);
                 }
-                SceneManager.LoadScene(Random.Range(2, 5));
+                SceneManager.LoadScene(2);
             }
         }
     }

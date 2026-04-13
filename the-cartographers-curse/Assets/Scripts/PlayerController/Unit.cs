@@ -546,4 +546,22 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 	{
 		spriteRenderer.color = Color.white;
 	}
+
+	public void DifficultyStatBonus(int globalLevel)
+	{
+		int ctr = 0;
+		while(ctr < globalLevel - 1)
+		{
+			STR += 1;
+			END += 1;
+			INT += 1;
+			AGI += 1;
+			DEX += 1;
+			currentHP = maxHP;
+			// that's just for aesthetic purposes really
+			level += 1;
+			expYield += 50;
+			ctr++;
+		}
+	}
 }
