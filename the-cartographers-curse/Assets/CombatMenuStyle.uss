@@ -90,3 +90,32 @@
     align-items: stretch;
     width: 100%;
 }
+
+.ability-tooltip {
+    position: absolute;
+    -unity-text-outline-width: 0;
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+    background-color: rgb(220, 200, 160);
+    color: rgb(45, 45, 45);
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    font-size: 15px;
+    white-space: normal;
+    unity-text-align: upper-left;
+
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-left-color: rgba(90, 80, 55, 0.35);
+    border-right-color: rgba(90, 80, 55, 0.35);
+    border-top-color: rgba(90, 80, 55, 0.35);
+    border-bottom-color: rgba(90, 80, 55, 0.35);
+
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+    border-bottom-left-radius: 3px;
+    border-bottom-right-radius: 3px;
+}
