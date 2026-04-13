@@ -21,6 +21,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Cemetery Scene.unity
     guid: e76291a7fb36f4d99b28cc387c9a4941
   - enabled: 1
+    path: Assets/Scenes/Victory Scene.unity
+    guid: 322d186c2783ed8aa97b27af3a8985bf
+  - enabled: 1
     path: Assets/Scenes/TestGameOver.unity
     guid: f15eb22b57f161a2fa966d1395897640
   - enabled: 1

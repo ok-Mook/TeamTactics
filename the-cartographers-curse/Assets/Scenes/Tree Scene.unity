@@ -4578,7 +4578,7 @@ Tilemap:
     m_Data: {r: 0.9287754, g: 0.37245154, b: 0.5051518, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_Origin: {x: -12, y: -14, z: 0}
   m_Size: {x: 23, y: 25, z: 1}
   m_TileAnchor: {x: 0.5, y: 0.5, z: 0}
@@ -4820,7 +4820,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c53949918c5deded8b231650fec4e282, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.3
+      value: 0.02
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c53949918c5deded8b231650fec4e282, type: 3}
       propertyPath: m_LocalRotation.w
