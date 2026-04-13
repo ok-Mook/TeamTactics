@@ -40,6 +40,11 @@ public class LobbyController : MonoBehaviour
         Vector3 worldClick = mouseWorld.GetMouseWorldOnTilemapPlane();
 		Vector3Int targetCell = ground.WorldToCell(worldClick);
         
+        if(player.GetComponent<Unit>().playingAnim)
+        {
+            return;
+        }
+
         if(ground.HasTile(targetCell))
         {
             resolver.TryMove(player.GetComponent<Unit>(), targetCell, overlay, true);

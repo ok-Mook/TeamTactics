@@ -73,13 +73,17 @@ public class TurnController : MonoBehaviour
 			Application.Quit();
 		}
 
-		foreach(Transform enemy in enemyList.transform)
+		if(turn == Turn.Enemy)
+		{
+			foreach(Transform enemy in enemyList.transform)
 		{
 			if(enemy.GetComponent<Unit>().IsAlive)
 			{
 				enemyCount += 1;
 			}
 		}
+		}
+		
 		if (enemyCount == 0)
 		{
 			allEnemiesDead = true;
