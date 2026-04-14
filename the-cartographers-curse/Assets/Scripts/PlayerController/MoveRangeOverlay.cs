@@ -122,4 +122,13 @@ public class MoveRangeOverlay : MonoBehaviour
         path.Reverse();
         return path;
     }
+    
+    public int GetPathDistance(Vector3Int start, Vector3Int end)
+    {
+        List<Vector3Int> path = GetPath(start, end);
+        if (path.Count == 0 && start != end)
+            return int.MaxValue;
+
+        return path.Count;
+    }
 }

@@ -52,12 +52,21 @@ public class DmgNumberScript : MonoBehaviour
     public void DisplayDamageNum(Transform unit, int damage, float multiplier, DamageType damageType)
     {
         dmgNumber.style.display = DisplayStyle.Flex;
+        Unit unitt = unit.GetComponent<Unit>();
         Camera cam = Camera.main;
         float time;
         Vector3 viewPos = RuntimePanelUtils.CameraTransformWorldToPanel(root.panel, unit.position, cam);
-        if (multiplier == 0) { dmgNumber.text = $"Immune to {damageType} damage :("; time = 1f;} // Immune
-        else if (multiplier > 0 && multiplier < 1) { dmgNumber.text = $"Enemy is resistant to {damageType} damage\n - {damage}"; time = 1f;} // Resistant
-        else {dmgNumber.text = "-" + damage; time = .5f;} // Normal
+        if (unitt.Team == Team.Enemy) {
+            if (multiplier == 0) { dmgNumber.text = $"Immune :("; time = 1f;} // Immune
+            else if (multiplier > 0 && multiplier < 1) { dmgNumber.text = $"Resistant  - {damage}"; time = 1f;} // Resistant
+            else {dmgNumber.text = "-" + damage; time = .5f;} // Normal
+        }
+        else
+        {
+            if (multiplier == 0) { dmgNumber.text = $"Immune :)"; time = 1f;} // Immune
+            else if (multiplier > 0 && multiplier < 1) { dmgNumber.text = $"Resistant  - {damage}"; time = 1f;} // Resistant
+            else {dmgNumber.text = "-" + damage; time = .5f;} // Normal
+        }
         dmgNumber.style.translate = new Translate(viewPos.x, viewPos.y - 20, 0);
         Tween.Position(dmgNumber.transform, dmgNumber.transform.position + new Vector3(0,-20,0), 0.3f);
         Invoke(nameof(HideDmgNum), time);

@@ -1,7 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
-using System.Numerics;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -43,191 +41,205 @@ public class EnemyTurnController : MonoBehaviour
         {
             Unit enemyUnit = enemy.GetComponent<Unit>();
 
-            if (enemyUnit.IsAlive)
+            if (!enemyUnit.IsAlive) continue;
+
+            occupancy.Rebuild();
+
+            // Get enemy position
+            Vector3Int enemyPos = groundMap.WorldToCell(enemyUnit.transform.position);
+            if (enemyUnit.Abilities == null || enemyUnit.Abilities.Count == 0) continue;
+            UnitAbility ability = enemyUnit.Abilities[0];
+            
+            // Find nearest player using path distance
+            Unit nearestUnit = null;
+            int bestDistance = int.MaxValue;
+
+            foreach (Transform player in playerList.transform)
             {
-                occupancy.Rebuild();
+                Unit playerUnit = player.GetComponent<Unit>();
+                if (!playerUnit.IsAlive) continue;
 
-                // Draw UI Elements
-                moveOverlay.FindPath(
-                    groundMap.WorldToCell(enemy.position),
-                    0,
-                    enemyUnit.AGI,
-                    occupancy.OccupiedCells,
-                    null
-                );
-                healthUI.SetEnemyHP(enemyUnit);
+                Vector3Int pPos = groundMap.WorldToCell(player.position);
+                int distToEnemy = Mathf.Abs(enemyPos.x - pPos.x) + Mathf.Abs(enemyPos.y - pPos.y);
 
-                // Get enemy position
-                Vector3Int enemyPos = groundMap.WorldToCell(enemyUnit.transform.position);
-                UnitAbility ability = enemyUnit.Abilities[0];
-
-                bool playerInRange = false;
-                HashSet<Unit> playersInRange = new();
-
-                // Find nearest player (used when no one is attackable this turn)
-                Unit nearestUnit = null;
-                int bestDistance = int.MaxValue;
-
-                foreach (Transform player in playerList.transform)
+                if (distToEnemy < bestDistance)
                 {
-                    Unit playerUnit = player.GetComponent<Unit>();
-                    if (!playerUnit.IsAlive) continue;
+                    bestDistance = distToEnemy;
+                    nearestUnit = playerUnit;
+                }
+            }
+            
+            // Draw UI Elements
+            moveOverlay.FindPath( enemyPos, 0, enemyUnit.AGI, occupancy.OccupiedCells, null );
+            healthUI.SetEnemyHP(enemyUnit);
 
-                    Vector3Int pPos = groundMap.WorldToCell(player.position);
+            bool playerInRange = false;
+            HashSet<Unit> playersInRange = new();
 
-                    // Track nearest living player
-                    int distToEnemy = Mathf.Abs(enemyPos.x - pPos.x) + Mathf.Abs(enemyPos.y - pPos.y);
-                    if (distToEnemy < bestDistance)
+            // Check if any player is attackable THIS TURN
+            foreach (Transform player in playerList.transform)
+            {
+                Unit playerUnit = player.GetComponent<Unit>();
+                if (!playerUnit.IsAlive) continue;
+
+                Vector3Int pPos = groundMap.WorldToCell(player.position);
+
+                foreach (var cell in moveOverlay.MoveCells)
+                {
+                    if (cell != enemyPos && occupancy.OccupiedCells.Contains(cell)) continue;
+
+                    int dist = Mathf.Abs(cell.x - pPos.x) + Mathf.Abs(cell.y - pPos.y);
+
+                    if (dist >= ability.minRange && dist <= ability.maxRange)
                     {
-                        bestDistance = distToEnemy;
-                        nearestUnit = playerUnit;
-                    }
-
-                    // Check if player can be attacked from any reachable move cell
-                    foreach (var cell in moveOverlay.MoveCells)
-                    {
-                        if (cell != enemyPos && occupancy.OccupiedCells.Contains(cell)) continue;
-                        int dist = Mathf.Abs(cell.x - pPos.x) + Mathf.Abs(cell.y - pPos.y);
-
-                        if (dist >= ability.minRange && dist <= ability.maxRange)
-                        {
-                            playerInRange = true;
-                            playersInRange.Add(playerUnit);
-                            break;
-                        }
+                        playerInRange = true;
+                        playersInRange.Add(playerUnit);
+                        break;
                     }
                 }
+            }
+            
+            // Target Selection
+            Unit bestTarget = null;
+            int bestScore = int.MinValue;
 
-                // Choose the best target (prioritize kills, then lowest HP)
-                Unit bestTarget = null;
-                int bestScore = int.MinValue;
+            foreach (var u in playersInRange)
+            {
+                if (!u.IsAlive) continue;
 
-                foreach (var u in playersInRange)
+                int score = 0;
+
+                if (u.currentHP <= ability.damage)
+                    score += 100;
+
+                score += (100 - u.currentHP);
+
+                if (score > bestScore)
                 {
-                    int score = 0;
-
-                    if (!u.IsAlive) continue;
-
-                    int damage = ability.damage;
-
-                    // Prefer targets we can kill
-                    if (u.currentHP <= damage)
-                        score += 100;
-
-                    // Prefer lower HP targets
-                    score += (100 - u.currentHP);
-
-                    if (score > bestScore)
-                    {
-                        bestScore = score;
-                        bestTarget = u;
-                    }
+                    bestScore = score;
+                    bestTarget = u;
                 }
+            }
 
-                // Select target:
-                // If someone is in range -> bestTarget
-                // Otherwise -> nearestUnit
-                Unit target = playerInRange ? bestTarget : nearestUnit;
+            Unit target = playerInRange ? bestTarget : nearestUnit;
 
-                // Safety check (no players alive, etc.)
-                if (target == null)
+            if (target == null)
+            {
+                Debug.Log("No valid target found.");
+                yield return _waitForSeconds1;
+                healthUI.HideEnemyUI();
+                continue;
+            }
+
+            Vector3Int targetPos = groundMap.WorldToCell(target.transform.position);
+
+            // Default: stay in place
+            Vector3Int bestMove = enemyPos;
+            
+            // If no player in range -> wander
+
+            if (!playerInRange)
+            {
+                int engageDistance = 8;
+
+                // Wander if far away
+                if (bestDistance > engageDistance)
                 {
-                    Debug.Log("No valid target found.");
-                    yield return _waitForSeconds1;
-                    healthUI.HideEnemyUI();
-                    continue;
-                }
-
-                Vector3Int targetPos = groundMap.WorldToCell(target.transform.position);
-
-                // Default: stay in current position
-                Vector3Int bestMove = enemyPos;
-
-                // If no player in range -> move toward nearest player
-                if (!playerInRange)
-                {
-                    int bestDist = int.MaxValue;
+                    List<Vector3Int> candidates = new();
 
                     foreach (var cell in moveOverlay.MoveCells)
                     {
                         if (cell != enemyPos && occupancy.OccupiedCells.Contains(cell)) continue;
-                        int dist = Mathf.Abs(cell.x - targetPos.x) + Mathf.Abs(cell.y - targetPos.y);
+                        if (cell == enemyPos) continue;
 
-                        if (dist < bestDist)
-                        {
-                            bestDist = dist;
-                            bestMove = cell;
-                        }
+                        candidates.Add(cell);
                     }
 
-                    yield return _waitForSeconds1;
-
-                    // Move to best position
-                    if (bestMove != enemyPos)
+                    if (candidates.Count > 0)
                     {
-                        Debug.Log("Enemy moving toward player: " + bestMove);
-                        List<Vector3Int> path = moveOverlay.GetPath(enemyPos, bestMove);
-                        yield return StartCoroutine(enemyUnit.MoveAlongPath(path));
+                        bestMove = candidates[Random.Range(0, candidates.Count)];
                     }
                 }
                 else
                 {
-                    // Player in range -> attempt to move into attack position
-                    bool foundInRange = false;
+                    // Close enough to care -> move toward nearest unit
                     int bestDist = int.MaxValue;
 
                     foreach (var cell in moveOverlay.MoveCells)
                     {
                         if (cell != enemyPos && occupancy.OccupiedCells.Contains(cell)) continue;
-                        
+
                         int dist = Mathf.Abs(cell.x - targetPos.x) + Mathf.Abs(cell.y - targetPos.y);
 
-                        // Ideal attack position
-                        if (dist >= ability.minRange && dist <= ability.maxRange)
-                        {
-                            bestMove = cell;
-                            foundInRange = true;
-                            break;
-                        }
-
-                        // Otherwise move as close as possible
                         if (dist < bestDist)
                         {
                             bestDist = dist;
                             bestMove = cell;
                         }
                     }
+                }
 
-                    yield return _waitForSeconds1;
+                yield return _waitForSeconds1;
 
-                    // Move to attack position
-                    if (bestMove != enemyPos)
+                if (bestMove != enemyPos)
+                {
+                    Debug.Log("Enemy moving: " + bestMove);
+                    List<Vector3Int> path = moveOverlay.GetPath(enemyPos, bestMove);
+                    if (path.Count > 0)
                     {
-                        Debug.Log("Enemy moving to attack position: " + bestMove);
-                        List<Vector3Int> path = moveOverlay.GetPath(enemyPos, bestMove);
                         yield return StartCoroutine(enemyUnit.MoveAlongPath(path));
+                        occupancy.Rebuild();
                     }
+                }
+            }
+            else // ATTACK >:(
+            {
+                
+                int bestDist = int.MaxValue;
 
-                    occupancy.Rebuild();
+                foreach (var cell in moveOverlay.MoveCells)
+                {
+                    if (cell != enemyPos && occupancy.OccupiedCells.Contains(cell)) continue;
 
-                    // Recalculate position after movement
-                    Vector3Int finalPos = groundMap.WorldToCell(enemyUnit.transform.position);
-                    int finalDist = Mathf.Abs(finalPos.x - targetPos.x) + Mathf.Abs(finalPos.y - targetPos.y);
+                    int dist = Mathf.Abs(cell.x - targetPos.x) + Mathf.Abs(cell.y - targetPos.y);
 
-                    // Attack if target is within ability range after moving
-                    if (finalDist >= ability.minRange && finalDist <= ability.maxRange)
+                    if (dist >= ability.minRange && dist <= ability.maxRange)
                     {
-                        Debug.Log("Enemy attacking target at: " + targetPos);
-                        actionResolver.TryAttack(enemyUnit, ability, targetPos);
+                        bestMove = cell;
+                        break;
                     }
+
+                    if (dist < bestDist)
+                    {
+                        bestDist = dist;
+                        bestMove = cell;
+                    }
+                }
+
+                yield return _waitForSeconds1;
+
+                if (bestMove != enemyPos)
+                {
+                    Debug.Log("Enemy moving to attack: " + bestMove);
+                    List<Vector3Int> path = moveOverlay.GetPath(enemyPos, bestMove);
+                    yield return StartCoroutine(enemyUnit.MoveAlongPath(path));
                 }
 
                 occupancy.Rebuild();
 
-                // Wait and hide UI
-                yield return _waitForSeconds1;
-                healthUI.HideEnemyUI();
+                Vector3Int finalPos = groundMap.WorldToCell(enemyUnit.transform.position);
+                int finalDist = Mathf.Abs(finalPos.x - targetPos.x) + Mathf.Abs(finalPos.y - targetPos.y);
+
+                if (finalDist >= ability.minRange && finalDist <= ability.maxRange)
+                {
+                    Debug.Log("Enemy attacking target at: " + targetPos);
+                    actionResolver.TryAttack(enemyUnit, ability, targetPos);
+                }
             }
+
+            occupancy.Rebuild();
+            
+            healthUI.HideEnemyUI();
         }
 
         yield return new WaitForSeconds(1f);
