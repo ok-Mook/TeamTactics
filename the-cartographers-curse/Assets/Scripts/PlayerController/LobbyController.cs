@@ -3,6 +3,7 @@ using UnityEngine.Tilemaps;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using Unity.VisualScripting;
+using PrimeTween;
 
 public class LobbyController : MonoBehaviour
 {
@@ -15,6 +16,7 @@ public class LobbyController : MonoBehaviour
     [SerializeField] private MoveRangeOverlay overlay; // necessary to make TryMove not kill me
     [SerializeField] private SelectorUIScript SelectorUI;
     [SerializeField] private PlayerListScript PlayerList;
+    [SerializeField] private UnityEngine.UI.Image fade;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -56,7 +58,8 @@ public class LobbyController : MonoBehaviour
                 {
                     PlayerList.CreateNewUnit(unit.index);
                 }
-                SceneManager.LoadScene(2);
+                fade.gameObject.SetActive(true);
+                Tween.Alpha(fade, endValue: 1, 0.5f).OnComplete(() => SceneManager.LoadScene(Random.Range(2,5)));
             }
         }
     }

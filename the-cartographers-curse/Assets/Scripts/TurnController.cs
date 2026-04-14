@@ -7,6 +7,8 @@ using Unity.VisualScripting;
 using System.Linq;
 using System;
 using System.Collections.Generic;
+using Microsoft.Unity.VisualStudio.Editor;
+using PrimeTween;
 
 public enum Turn
 {
@@ -26,11 +28,13 @@ public class TurnController : MonoBehaviour
 	[SerializeField] private EnemyListScript enemyList;
 	[SerializeField] private GameObject enemySpawnPoints;
 	[SerializeField] private GlobalTurnController globalTurnController;
+	[SerializeField] private UnityEngine.UI.Image fade;
 	private int enemyCount = 0;
 	public bool allEnemiesDead = false;
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
 	void Start()
 	{
+		Tween.Alpha(fade, 0, 0.4f).OnComplete(() => fade.gameObject.SetActive(false));
 		closeGame = InputSystem.actions.FindAction("CloseGame");
 		// only case this doesn't happen is if the turn is manually set to a different one. Say, in the lobby
 		if(turn == Turn.Player)
@@ -53,10 +57,10 @@ public class TurnController : MonoBehaviour
 			Destroy(spawnPoints);
 
 			// Initialize enemy spawns as well
-			int numTotalEnemies = 6 + (globalTurnController.GlobalLevel * 2);
-			if (numTotalEnemies > 16)
+			int numTotalEnemies = 3 + (globalTurnController.GlobalLevel * 2);
+			if (numTotalEnemies > 10)
 			{
-				numTotalEnemies = 16;
+				numTotalEnemies = 10;
 			}
 			int eCtr = 0;
 			List<int> exclude = new List<int>();

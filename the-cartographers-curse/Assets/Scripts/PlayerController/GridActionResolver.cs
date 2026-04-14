@@ -5,6 +5,7 @@ using Combat;
 using UnityEngine.SceneManagement;
 using TMPro;
 using System.Runtime.InteropServices.WindowsRuntime;
+using PrimeTween;
 
 
 // Validates and performs actions
@@ -23,6 +24,7 @@ public class GridActionResolver : MonoBehaviour
 	[SerializeField] private HealthUIController healthUI;
 	[SerializeField] private TurnController turnController;
 	[SerializeField] private GlobalTurnController globalController;
+	[SerializeField] private UnityEngine.UI.Image fade;
 
     // implement this a bit more professionally later
     private bool keyCollected = false;
@@ -151,7 +153,8 @@ public class GridActionResolver : MonoBehaviour
 			
 			if (ability.InRange(attackerCell, defenderCell, ability.maxRange))
 			{
-				Combat.Resolve(attacker, defender, ability);
+				StartCoroutine(attacker.AttackAnim(defenderCell));
+				Tween.Delay(0.7f).OnComplete(() => Combat.Resolve(attacker, defender, ability));
 				// add exp if killed
 				if(!defender.IsAlive && defender.Team != attacker.Team)
 				{
@@ -173,7 +176,8 @@ public class GridActionResolver : MonoBehaviour
 	{
 		if(globalController.GlobalLevel == 5)
 		{
-			SceneManager.LoadScene(5);
+			fade.gameObject.SetActive(true);
+			Tween.Alpha(fade, endValue: 1, 0.5f).OnComplete(() => SceneManager.LoadScene(5));
 		}
 		// check if it has conditions in the first place
 		if(staircase.needsKey)
@@ -208,7 +212,8 @@ public class GridActionResolver : MonoBehaviour
 			}
 		}
 		globalController.GlobalLevel++;
-		SceneManager.LoadScene(2);
+		fade.gameObject.SetActive(true);
+		Tween.Alpha(fade, endValue: 1, 0.5f).OnComplete(() => SceneManager.LoadScene(Random.Range(2,5)));
 		return false;
 	}
 }
