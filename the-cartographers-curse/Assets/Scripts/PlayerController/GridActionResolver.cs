@@ -4,6 +4,7 @@ using UnityEngine.Tilemaps;
 using Combat;
 using UnityEngine.SceneManagement;
 using TMPro;
+using System.Runtime.InteropServices.WindowsRuntime;
 
 
 // Validates and performs actions
@@ -21,15 +22,21 @@ public class GridActionResolver : MonoBehaviour
 	[SerializeField] private CombatSystem Combat;
 	[SerializeField] private HealthUIController healthUI;
 	[SerializeField] private TurnController turnController;
+	[SerializeField] private GlobalTurnController globalController;
 
     // implement this a bit more professionally later
     private bool keyCollected = false;
 	public bool lobbyStaircase = false;
 
 
-	// TODO : Should be able to Move AND Attack
+    // TODO : Should be able to Move AND Attack
 
-	public bool TryMove(Unit unit, Vector3Int targetCell, MoveRangeOverlay moveOverlay, bool inLobby = false) {
+    public void Start()
+    {
+        globalController = FindFirstObjectByType<GlobalTurnController>();
+    }
+
+    public bool TryMove(Unit unit, Vector3Int targetCell, MoveRangeOverlay moveOverlay, bool inLobby = false) {
 		
 		if (unit == null) return false;
 
@@ -82,7 +89,7 @@ public class GridActionResolver : MonoBehaviour
 		// Staircase interaction
 		if (staircaseOnTile != null)
 		{
-			ValidateStaircase(staircaseOnTile, inLobby);
+			return ValidateStaircase(staircaseOnTile, inLobby);
 		}
 
 		if (tutorialPathOnTile != null)
@@ -164,29 +171,45 @@ public class GridActionResolver : MonoBehaviour
 
 	private bool ValidateStaircase(Staircase staircase, bool inLobby)
 	{
+		if(globalController.GlobalLevel == 5)
+		{
+			SceneManager.LoadScene(5);
+		}
 		// check if it has conditions in the first place
 		if(staircase.needsKey)
 		{
 			if(!keyCollected)
 			{
-				return true;
+				return false;
 			}
 		}
 		if(staircase.needsAllEnemiesDead)
 		{
 			if(!turnController.allEnemiesDead)
 			{
-				return true;
+				return false;
 			}
 		}
 		
 		if(inLobby)
 		{
 			lobbyStaircase = true;
-			return true;
+			return false;
 		}
-		SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
-		return true;
+		int currentSceneID = SceneManager.GetActiveScene().buildIndex;
+		int rand;
+		// to make sure you don't just load into the same scene you're in again
+		while(true)
+		{
+			rand = Random.Range(2, 5);
+			if(rand != currentSceneID)
+			{
+				break;
+			}
+		}
+		globalController.GlobalLevel++;
+		SceneManager.LoadScene(2);
+		return false;
 	}
 }
 
