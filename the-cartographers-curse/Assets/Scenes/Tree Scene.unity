@@ -8577,6 +8577,8 @@ MonoBehaviour:
   spawnPoints: {fileID: 177031986}
   playerList: {fileID: 0}
   tutorialList: {fileID: 0}
+  enemyList: {fileID: 0}
+  allEnemiesDead: 0
 --- !u!1 &1738095267
 GameObject:
   m_ObjectHideFlags: 0
@@ -8823,6 +8825,8 @@ MonoBehaviour:
   spawnPoints: {fileID: 177031986}
   playerList: {fileID: 468858432}
   tutorialList: {fileID: 0}
+  enemyList: {fileID: 162022832}
+  allEnemiesDead: 0
 --- !u!4 &1900266531
 Transform:
   m_ObjectHideFlags: 0
@@ -9349,3 +9353,4 @@ SceneRoots:
   - {fileID: 1652370492}
   - {fileID: 1512612449}
   - {fileID: 412974542}
+  - {fileID: 1759210826}

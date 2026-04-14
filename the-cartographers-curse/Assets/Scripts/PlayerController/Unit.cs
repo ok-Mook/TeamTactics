@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 using Random = UnityEngine.Random;
 using PrimeTween;
+using UnityEngine.InputSystem;
 
 public enum Team
 { Player, Enemy, Neutral }
@@ -212,7 +213,11 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 		{
 			DmgNumber.HideHealthBar();
 		}
-		
+		// TEMP: for testing
+		// if (Keyboard.current.hKey.wasPressedThisFrame)
+		// {
+		// 	TakeDamage(5, DamageType.Slash);
+		// }
 	}
 
     public void AssignGroundMap()
