@@ -2,13 +2,13 @@
     <Style src="project://database/Assets/CombatMenuStyle.uss?fileID=7433441132597879392&amp;guid=ba42346aac4aa46adb78353303084972&amp;type=3#CombatMenuStyle"/>
     <ui:VisualElement name="MenuContainer" style="flex-grow: 1; position: absolute; top: 0; left: 0; align-items: flex-start; width: 150px; display: flex;">
         <ui:VisualElement name="MainCombatPanel" class="MainCombatPanel">
-            <ui:Button text="Move" name="MoveButton" icon-image="project://database/Assets/UI/Combat%20Menu/Sword.png?fileID=2800000&amp;guid=ad7bcc722b5ea46ad988e02bf938a9d0&amp;type=3#Sword"/>
-            <ui:Button text="Abilities" name="AbilitiesButton" icon-image="project://database/Assets/UI/Combat%20Menu/Sword.png?fileID=2800000&amp;guid=ad7bcc722b5ea46ad988e02bf938a9d0&amp;type=3#Sword"/>
-            <ui:Button text="Items&#10;" icon-image="project://database/Assets/UI/Combat%20Menu/Sword.png?fileID=2800000&amp;guid=ad7bcc722b5ea46ad988e02bf938a9d0&amp;type=3#Sword" name="ItemsButton"/>
-            <ui:Button text="Wait" name="WaitButton" icon-image="project://database/Assets/UI/Combat%20Menu/Sword.png?fileID=2800000&amp;guid=ad7bcc722b5ea46ad988e02bf938a9d0&amp;type=3#Sword"/>
+            <ui:Button text="Move" name="MoveButton" icon-image="project://database/Assets/UI/Combat%20Menu/Move.png?fileID=2800000&amp;guid=872d6b6ba35294be1bb23bfd5a9978e0&amp;type=3#Move"/>
+            <ui:Button text="Abilities" name="AbilitiesButton" icon-image="project://database/Assets/UI/Combat%20Menu/Stab.png?fileID=2800000&amp;guid=909986038358348d9896c79b4cc1d240&amp;type=3#Stab"/>
+            <ui:Button text="Items&#10;" icon-image="project://database/Assets/UI/Combat%20Menu/Items.png?fileID=2800000&amp;guid=48def6da864e2453eaba0d3672b18a2f&amp;type=3#Items" name="ItemsButton"/>
+            <ui:Button text="Wait" name="WaitButton" icon-image="project://database/Assets/UI/Combat%20Menu/Wait.png?fileID=2800000&amp;guid=a5df50673e18a466d803e93171320c41&amp;type=3#Wait"/>
         </ui:VisualElement>
         <ui:VisualElement name="AbilitiesPanel" class="AbilitiesPanel">
-            <ui:Button text="Abilities" name="BackButton" icon-image="project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=5923138177525885446&amp;guid=3727ffedc98e9489aa6561949b130833&amp;type=3#arrow-left" parse-escape-sequences="true" style="position: relative; flex-direction: row;"/>
+            <ui:Button text="Abilities" name="BackButton" icon-image="project://database/Assets/UI/Combat%20Menu/Back%20.png?fileID=2800000&amp;guid=e9cf7ca136be1499780d8d95368b1cfe&amp;type=3#Back " parse-escape-sequences="true" style="position: relative; flex-direction: row;"/>
             <ui:VisualElement name="AbilitiesList" class="AbilitiesList"/>
         </ui:VisualElement>
     </ui:VisualElement>

@@ -12,14 +12,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6cfd2b24463e45bea3e2503527764ed, type: 3}
   m_Name: AsshBlast
   m_EditorClassIdentifier: Assembly-CSharp::UnitAbility
-  icon: {fileID: 2800000, guid: ad7bcc722b5ea46ad988e02bf938a9d0, type: 3}
+  icon: {fileID: 2800000, guid: 24497008e2c0f49b38372b0d5ce6bb58, type: 3}
+  statusIcon: {fileID: 0}
   abilityName: Blast
-  damage: 3
-  manaCost: 0
-  type: 3
-  isMelee: 0
-  IsHeal: 0
+  description: 
   isRanged: 1
   requiresLineOfSight: 1
   minRange: 1
   maxRange: 4
+  manaCost: 0
+  isMelee: 0
+  isHeal: 0
+  isBuff: 0
+  isDebuff: 0
+  damage: 3
+  type: 3
+  appliesTimedEffect: 0
+  numberOfTurns: 0
+  isStackable: 0
+  damagePerTurn: 0
+  agiModifier: 0
+  intModifier: 0
+  strModifier: 0
+  dexModifier: 0
+  endModifier: 0
+  actionModifier: 0

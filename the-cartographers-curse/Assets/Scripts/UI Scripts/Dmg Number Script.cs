@@ -1,3 +1,4 @@
+using Combat;
 using UnityEngine;
 using UnityEngine.UIElements;
 using PrimeTween;
@@ -48,15 +49,27 @@ public class DmgNumberScript : MonoBehaviour
         healthBar.style.display = DisplayStyle.None;
     }
 
-    public void DisplayDamageNum(Transform unit, int damage)
+    public void DisplayDamageNum(Transform unit, int damage, float multiplier, DamageType damageType)
     {
         dmgNumber.style.display = DisplayStyle.Flex;
+        Unit unitt = unit.GetComponent<Unit>();
         Camera cam = Camera.main;
+        float time;
         Vector3 viewPos = RuntimePanelUtils.CameraTransformWorldToPanel(root.panel, unit.position, cam);
-        dmgNumber.text = "-" + damage;
+        if (unitt.Team == Team.Enemy) {
+            if (multiplier == 0) { dmgNumber.text = $"Immune :("; time = 1f;} // Immune
+            else if (multiplier > 0 && multiplier < 1) { dmgNumber.text = $"Resistant  - {damage}"; time = 1f;} // Resistant
+            else {dmgNumber.text = "-" + damage; time = .5f;} // Normal
+        }
+        else
+        {
+            if (multiplier == 0) { dmgNumber.text = $"Immune :)"; time = 1f;} // Immune
+            else if (multiplier > 0 && multiplier < 1) { dmgNumber.text = $"Resistant  - {damage}"; time = 1f;} // Resistant
+            else {dmgNumber.text = "-" + damage; time = .5f;} // Normal
+        }
         dmgNumber.style.translate = new Translate(viewPos.x, viewPos.y - 20, 0);
         Tween.Position(dmgNumber.transform, dmgNumber.transform.position + new Vector3(0,-20,0), 0.3f);
-        Invoke(nameof(HideDmgNum), 0.4f);
+        Invoke(nameof(HideDmgNum), time);
     }
 
     public void DisplayExpNum(Transform unit, int exp)

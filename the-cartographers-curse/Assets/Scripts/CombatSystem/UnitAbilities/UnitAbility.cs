@@ -1,11 +1,20 @@
 using Combat;
 using UnityEngine;
 
+public enum AbilityEffectType
+{
+	None,
+	DamageBuff,
+	Heal,
+	RestoreMana
+}
+
 [CreateAssetMenu(fileName = "UnitAbility", menuName = "Scriptable Objects/UnitAbility")]
 public class UnitAbility : ScriptableObject
 {
 	[Header("Ability Descriptors")]
 	public Texture2D icon;
+	public Texture2D statusIcon;
 	public string abilityName;
 	public string description;
 	public bool isRanged;
@@ -16,9 +25,16 @@ public class UnitAbility : ScriptableObject
 	public bool isMelee;
 	public bool isHeal;
 	public bool isBuff;
+	public bool isDebuff;
 
 	[Header("Direct Damage")]
 	public int damage;
+
+	[Header("Primary Effect")]
+	public AbilityEffectType effectType = AbilityEffectType.None;
+	public int effectAmount;
+
+	[Header("Direct Damage")]
 	public DamageType type;
 
 	[Header("Timed Effect")]
@@ -41,12 +57,6 @@ public class UnitAbility : ScriptableObject
 	{
 		var dist = Mathf.Abs(from.x - to.x) + Mathf.Abs(from.y - to.y);
 		return dist >= minRange && dist <= maxRange;
-	}
-
-	// TODO
-	public bool HasLineOfSight(Vector3Int from, Vector3Int to)
-	{
-		return true;
 	}
 
 	// Add other prefabs later -- sfx, vfx, etc. 

@@ -29,6 +29,7 @@ public class TutorialController : MonoBehaviour
     [SerializeField] private GridOccupancy occupancy;
     [SerializeField] private Unit player;
     [SerializeField] private Unit enemy;
+    [SerializeField] private InventoryToggleUI inventoryUI;
 
     private UnitAbility selectedAbility;
     private Vector3Int startCell;
@@ -40,7 +41,7 @@ public class TutorialController : MonoBehaviour
     private bool pressedThisFrame = false;
 
     // the humble event flags
-    public bool[] flags = new bool[4];
+    public bool[] flags = new bool[5];
 
     public int textID = 0;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -108,9 +109,10 @@ public class TutorialController : MonoBehaviour
         // move and attack enemy
         if(textID == 10)
         {
+            continueButton.interactable = false;
             combatMenu.WaitPressed -= OnWaitPressed;
             if(flags[1] == false) TutorialSelect(new Vector3Int(-2, 1, 0), false);
-            if(flags[2] == true) TutorialMove(new Vector3Int(-2, -2, 0));
+            if(flags[2] == true) TutorialMove(new Vector3Int(-1, -1, 0));
 
             if(pressedThisFrame && flags[1] == false)
             {
@@ -163,16 +165,17 @@ public class TutorialController : MonoBehaviour
             if(pressedThisFrame)
             {
                 dialogueTrigger.TriggerDialogue();
-                StartCoroutine(MoveEnemy(new Vector3Int(-2,-2,0), true));
+                StartCoroutine(MoveEnemy(new Vector3Int(-1,-1,0), true));
             }
             pressedThisFrame = false;
         }
 
         if(textID == 16)
         {
+            continueButton.interactable = false;
             combatMenu.WaitPressed -= OnWaitPressed;
             combatMenu.MovePressed -= OnMovePressed;
-            if(flags[0] == false) TutorialSelect(new Vector3Int(-2,-2,0), false);
+            if(flags[0] == false) TutorialSelect(new Vector3Int(-1,-1,0), false);
             if(flags[2] == true) TutorialSelect(new Vector3Int(-1, -2, 0), true);
 
 
@@ -187,7 +190,7 @@ public class TutorialController : MonoBehaviour
                 flags[2] = true;
             }else if(pressedThisFrame && flags[3] == false)
             {
-                StartCoroutine(delayDialogueTrigger(7.5f));
+                StartCoroutine(delayDialogueTrigger(9.5f));
                 Array.Fill(flags, false);
             }
             pressedThisFrame = false;
@@ -206,12 +209,57 @@ public class TutorialController : MonoBehaviour
         if(textID == 23)
         {
             continueButton.interactable = false;
+            combatMenu.WaitPressed += OnWaitPressed;
+            if(flags[0] == true && flags[1] == false) TutorialSelect(new Vector3Int(-1,-1,0), false);
+            if(flags[2] == true) TutorialMove(new Vector3Int(3, -1, 0));
+
+            if(pressedThisFrame && flags[0] == false)
+            {
+                Debug.Log("Waited");
+                player.RefreshTurnResources();
+                flags[0] = true;
+            } else if(pressedThisFrame && flags[1] == false)
+            {
+                Debug.Log("Selected");
+                combatMenu.MovePressed += OnMovePressed;
+                flags[1] = true;
+            } else if(pressedThisFrame && flags[2] == false)
+            {
+                Debug.Log("Open Move");
+                flags[2] = true;
+            }
+            else if(pressedThisFrame && flags[3] == false)
+            {
+                Debug.Log("Moved");
+                dialogueTrigger.TriggerDialogue();
+                Array.Fill(flags, false);
+            }
+            pressedThisFrame = false;
+        }
+
+        if(textID == 24)
+        {
+            combatMenu.WaitPressed -= OnWaitPressed;
+            combatMenu.AbilitiesPressed -= OnAbilitiesPressed;
+            combatMenu.ItemsPressed += OnItemsPressed;
+            if(pressedThisFrame)
+            {
+                continueButton.interactable = true;
+                dialogueTrigger.TriggerDialogue();
+            }
+            pressedThisFrame = false;
+        }
+
+        if(textID == 30)
+        {
+            continueButton.interactable = false;
         }
 
         if(lobby.WasPressedThisFrame())
         {
             SceneManager.LoadScene("Lobby Scene");
         }
+
     }
 
     private void TutorialSelect(Vector3Int targetTile, bool isAttack)
@@ -249,7 +297,7 @@ public class TutorialController : MonoBehaviour
                 moveOverlay.HideTiles();
 				mode = ActionMode.MainCombatMenu;
 				combatMenu.DisplayMenu();
-				combatMenu.PositionNearUnit(selectedUnit.transform);
+				StartCoroutine(combatMenu.PositionNearUnit(selectedUnit.transform, 0.6f));
                 pressedThisFrame = true;
 
             }
@@ -288,7 +336,7 @@ public class TutorialController : MonoBehaviour
 			// Display Combat Menu
 			combatMenu.DisplayMenu();
 			// combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
-			combatMenu.PositionNearUnit(selectedUnit.transform);
+			StartCoroutine(combatMenu.PositionNearUnit(selectedUnit.transform, 0.0f));
 			hasSelection = true;
 			
 		} else if(selectedUnit.Team == Team.Enemy)
@@ -310,7 +358,7 @@ public class TutorialController : MonoBehaviour
 		mode = ActionMode.MainCombatMenu;
 		combatMenu.DisplayMenu();
 		//combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
-		combatMenu.PositionNearUnit(selectedUnit.transform);
+		StartCoroutine(combatMenu.PositionNearUnit(selectedUnit.transform, 0.6f));
     }
 
     // these are all just copied over from PlayerTurnController and tweaked slightly
@@ -394,7 +442,7 @@ public class TutorialController : MonoBehaviour
         }
         yield return new WaitForSeconds(1.0f);
         moveOverlay.HideTiles();
-        dialogueTrigger.TriggerDialogue();
+        continueButton.interactable = true;
         
     }
 
@@ -403,5 +451,16 @@ public class TutorialController : MonoBehaviour
         yield return new WaitForSeconds(time);
         continueButton.interactable = true;
         dialogueTrigger.TriggerDialogue();
+    }
+
+    private void OnItemsPressed()
+	{
+        pressedThisFrame = true;
+		player.HealDamage(3);
+	}
+
+    public Unit GetSelectedUnit()
+    {
+        return player;
     }
 }

@@ -1,11 +1,18 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.Tilemaps;
+using System.Collections;
 
 
 public class CombatMenu : MonoBehaviour
 {
     [SerializeField] private UIDocument combatMenu;
+    
+    private Label tooltipLabel;
+    private IVisualElementScheduledItem tooltipSchedule;
+    private UnitAbility hoveredAbility;
+    private const int TooltipDelayMs = 250;
+    private Vector2 lastPointerPosition;
 
     private VisualElement root;
     private VisualElement menuContainer;
@@ -57,6 +64,19 @@ public class CombatMenu : MonoBehaviour
         waitButton.clicked += () => WaitPressed?.Invoke();
         itemsButton.clicked += () => ItemsPressed?.Invoke();
         backButton.clicked += DisplayMainCombatMenu;
+        
+        // Tooltip
+        tooltipLabel = new Label();
+        tooltipLabel.name = "AbilityTooltip";
+        tooltipLabel.style.position = Position.Absolute;
+        tooltipLabel.style.display = DisplayStyle.None;
+        tooltipLabel.style.whiteSpace = WhiteSpace.Normal;
+        tooltipLabel.style.maxWidth = 220;
+        tooltipLabel.pickingMode = PickingMode.Ignore; // prevents tooltip from blocking hover
+        tooltipLabel.AddToClassList("ability-tooltip");
+        
+        
+        root.Add(tooltipLabel);
     }
 
     public void DisplayMenu()
@@ -70,6 +90,7 @@ public class CombatMenu : MonoBehaviour
         //Debug.Log("DisplayingMainCombatMenu....");
         mainCombatPanel.style.display = DisplayStyle.Flex;
         abilitiesPanel.style.display = DisplayStyle.None;
+        HideTooltip();
     }
 
     public void DisplayAbilitiesMenu()
@@ -82,26 +103,18 @@ public class CombatMenu : MonoBehaviour
     public void HideMenu()
     {
         menuContainer.style.display = DisplayStyle.None;
+        HideTooltip();
     }
     
-    // TODO : FIX
-    public void PositionNearUnit(Transform unit)
+    public IEnumerator PositionNearUnit(Transform unit, float time)
     {
+        yield return new WaitForSeconds(time);
+        DisplayMenu();
         Camera cam = Camera.main;
         Vector3 viewPos = RuntimePanelUtils.CameraTransformWorldToPanel(root.panel, unit.position, cam);
         menuContainer.style.translate = new Translate(viewPos.x, viewPos.y - 20, 0);
         Debug.Log(viewPos);
 
-    }
-
-    public void PositionInCenter()
-    {
-        Vector2 screenCenter = new Vector2(Screen.width / 2f, Screen.height / 2f);
-
-        Vector2 panelPos = RuntimePanelUtils.ScreenToPanel(menuContainer.panel, screenCenter);
-
-        menuContainer.style.left = panelPos.x;
-        menuContainer.style.top = panelPos.y;
     }
 
     // TODO : Implement (Disables buttons visually when already acted)
@@ -128,8 +141,70 @@ public class CombatMenu : MonoBehaviour
             icon.image = ability.icon;
             icon.AddToClassList("unity-image");
             abilityButton.Insert(0, icon); // Inserts before Text
+            
+            var textElement = abilityButton.Q<Label>();
+            if (textElement != null)
+            {
+                textElement.style.paddingLeft = 50;
+            }
+            
+            //TODO : Add ability images -- fix formatting. 
+            abilityButton.RegisterCallback<PointerEnterEvent>(evt =>
+            {
+                hoveredAbility = ability;
+                lastPointerPosition = evt.position;
+
+                tooltipSchedule?.Pause();
+                tooltipSchedule = root.schedule.Execute(() =>
+                {
+                    if (hoveredAbility == ability)
+                    {
+                        ShowTooltip(ability.description, lastPointerPosition);
+                    }
+                }).StartingIn(TooltipDelayMs);
+            });
+
+            abilityButton.RegisterCallback<PointerMoveEvent>(evt =>
+            {
+                lastPointerPosition = evt.position;
+                if (tooltipLabel.style.display == DisplayStyle.Flex)
+                {
+                    MoveTooltip(evt.position);
+                }
+            });
+
+            abilityButton.RegisterCallback<PointerLeaveEvent>(evt =>
+            {
+                hoveredAbility = null;
+                tooltipSchedule?.Pause();
+                HideTooltip();
+            });
+            
+            
             abilitiesList.Add(abilityButton);
         }
+    }
+    
+    private void ShowTooltip(string text, Vector2 position)
+    {
+        tooltipLabel.text = text;
+        tooltipLabel.style.display = DisplayStyle.Flex;
+        tooltipLabel.BringToFront();
+        MoveTooltip(position);
+    }
+
+    private void HideTooltip()
+    {
+        tooltipLabel.style.display = DisplayStyle.None;
+    }
+
+    private void MoveTooltip(Vector2 position)
+    {
+        float offsetX = 18f;
+        float offsetY = 10f;
+
+        tooltipLabel.style.left = position.x + offsetX;
+        tooltipLabel.style.top = position.y + offsetY;
     }
 
 }

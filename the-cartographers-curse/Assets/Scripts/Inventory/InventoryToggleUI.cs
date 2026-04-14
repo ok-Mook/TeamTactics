@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,6 +9,8 @@ public class InventoryToggleUI : MonoBehaviour
 
     [SerializeField] private InventoryUI inventoryUI;
     [SerializeField] private PlayerTurnController playerController;
+    [SerializeField] private TurnController turnController;
+    [SerializeField] private TutorialController tutorialController;
 
     private void Start()
     {
@@ -20,10 +23,10 @@ public class InventoryToggleUI : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+        /*if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
         {
             ToggleInventory();
-        }
+        }*/
     }
 
     public void ToggleInventory()
@@ -36,7 +39,14 @@ public class InventoryToggleUI : MonoBehaviour
             return;
         }
 
-        Unit selectedUnit = playerController.GetSelectedUnit();
+        Unit selectedUnit;
+        if(turnController.turn == Turn.Tutorial)
+        {
+            selectedUnit = tutorialController.GetSelectedUnit();
+        } else
+        {
+            selectedUnit = playerController.GetSelectedUnit();
+        }
 
         if (selectedUnit == null)
         {
@@ -64,8 +74,7 @@ public class InventoryToggleUI : MonoBehaviour
     public void CloseInventory()
     {
         if (inventoryScreen == null) return;
-
-        inventoryScreen.SetActive(false);
         IsInventoryOpen = false;
+        inventoryScreen.SetActive(false);
     }
 }

@@ -1,7 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
-using System.Numerics;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -10,6 +8,7 @@ public class EnemyTurnController : MonoBehaviour
     private static WaitForSeconds _waitForSeconds1 = new WaitForSeconds(1f);
     [SerializeField] private TurnController turnController;
     [SerializeField] private GameObject enemyList;
+    [SerializeField] private GameObject playerList;
     [SerializeField] private MoveRangeOverlay moveOverlay;
     [SerializeField] private GridOccupancy occupancy;
     [SerializeField] private GridActionResolver actionResolver;
@@ -19,6 +18,7 @@ public class EnemyTurnController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        playerList = GameObject.Find("PlayerList");
         foreach(Transform enemy in enemyList.transform)
         {
             //Debug.Log("Enemy Name: " + enemy.name);
@@ -37,84 +37,214 @@ public class EnemyTurnController : MonoBehaviour
     IEnumerator enemyTurn()
     {
         Debug.Log("Now enemy turn");
-        foreach(Transform enemy in enemyList.transform)
+
+        foreach (Transform enemy in enemyList.transform)
         {
-            if(enemy.GetComponent<Unit>().IsAlive)
+            Unit enemyUnit = enemy.GetComponent<Unit>();
+
+            if (!enemyUnit.IsAlive) continue;
+
+            occupancy.Rebuild();
+
+            // Get enemy position
+            Vector3Int enemyPos = groundMap.WorldToCell(enemyUnit.transform.position);
+            if (enemyUnit.Abilities == null || enemyUnit.Abilities.Count == 0) continue;
+            UnitAbility ability = enemyUnit.Abilities[0];
+            
+            // Find nearest player using path distance
+            Unit nearestUnit = null;
+            int bestDistance = int.MaxValue;
+
+            foreach (Transform player in playerList.transform)
             {
-                occupancy.Rebuild();
-                // Draw UI Elements
-                //Debug.Log(enemy.name + " pos: " + groundMap.WorldToCell(enemy.position));
-                moveOverlay.FindPath(groundMap.WorldToCell(enemy.position), 0, enemy.GetComponent<Unit>().AGI, occupancy.OccupiedCells, null);
-                healthUI.SetEnemyHP(enemy.GetComponent<Unit>());
+                Unit playerUnit = player.GetComponent<Unit>();
+                if (!playerUnit.IsAlive) continue;
 
-                bool playerInRange = false;
-                Vector3Int playerPos = new(0, 0, 0);
-                HashSet<Unit> playersInRange = new();
+                Vector3Int pPos = groundMap.WorldToCell(player.position);
+                int distToEnemy = Mathf.Abs(enemyPos.x - pPos.x) + Mathf.Abs(enemyPos.y - pPos.y);
 
-                Debug.Log("Units in range of enemy: ");
-                foreach(var u in moveOverlay.inRangeUnits)
+                if (distToEnemy < bestDistance)
                 {
-                   Debug.Log(u.Team + ", " + groundMap.WorldToCell(u.gameObject.transform.position));
-                   // check for player
-                   if (u.IsAlive && u.Team == Team.Player)
+                    bestDistance = distToEnemy;
+                    nearestUnit = playerUnit;
+                }
+            }
+            
+            // Draw UI Elements
+            moveOverlay.FindPath( enemyPos, 0, enemyUnit.AGI, occupancy.OccupiedCells, null );
+            healthUI.SetEnemyHP(enemyUnit);
+
+            bool playerInRange = false;
+            HashSet<Unit> playersInRange = new();
+
+            // Check if any player is attackable THIS TURN
+            foreach (Transform player in playerList.transform)
+            {
+                Unit playerUnit = player.GetComponent<Unit>();
+                if (!playerUnit.IsAlive) continue;
+
+                Vector3Int pPos = groundMap.WorldToCell(player.position);
+
+                foreach (var cell in moveOverlay.MoveCells)
+                {
+                    if (cell != enemyPos && occupancy.OccupiedCells.Contains(cell)) continue;
+
+                    int dist = Mathf.Abs(cell.x - pPos.x) + Mathf.Abs(cell.y - pPos.y);
+
+                    if (dist >= ability.minRange && dist <= ability.maxRange)
                     {
-                        // for simplicity's sake, we're just gonna use whatever player's here, I'll test this with multiple later
                         playerInRange = true;
-                        playersInRange.Add(u);
-                        // playerPos = groundMap.WorldToCell(u.gameObject.transform.position);
+                        playersInRange.Add(playerUnit);
+                        break;
                     }
                 }
+            }
+            
+            // Target Selection
+            Unit bestTarget = null;
+            int bestScore = int.MinValue;
 
-                // If no player in range, then enemy moves to a random position
-                // If player in range, things get a little scary
-                if(!playerInRange)
-                {
-                    // Calculate movement position
-                    yield return _waitForSeconds1;
-                    int randomPos = Random.Range(0, moveOverlay.MoveCells.Count);
+            foreach (var u in playersInRange)
+            {
+                if (!u.IsAlive) continue;
 
-                    // Move to it and refresh occupancy
-                    //Debug.Log("New Position: " + moveOverlay.MoveCells.ElementAt(randomPos));
-                    enemy.GetComponent<Unit>().MoveTo(moveOverlay.MoveCells.ElementAt(randomPos));   
-                } else
+                int score = 0;
+
+                if (u.currentHP <= ability.damage)
+                    score += 100;
+
+                score += (100 - u.currentHP);
+
+                if (score > bestScore)
                 {
-                    // find the unit with the lowest health in the enemy range, and target them
-                    int lowestHealth = int.MaxValue;
-                    Unit lowestHealthUnit = null;
-                    foreach(var u in playersInRange)
+                    bestScore = score;
+                    bestTarget = u;
+                }
+            }
+
+            Unit target = playerInRange ? bestTarget : nearestUnit;
+
+            if (target == null)
+            {
+                Debug.Log("No valid target found.");
+                yield return _waitForSeconds1;
+                healthUI.HideEnemyUI();
+                continue;
+            }
+
+            Vector3Int targetPos = groundMap.WorldToCell(target.transform.position);
+
+            // Default: stay in place
+            Vector3Int bestMove = enemyPos;
+            
+            // If no player in range -> wander
+
+            if (!playerInRange)
+            {
+                int engageDistance = 8;
+
+                // Wander if far away
+                if (bestDistance > engageDistance)
+                {
+                    List<Vector3Int> candidates = new();
+
+                    foreach (var cell in moveOverlay.MoveCells)
                     {
-                        if(u.currentHP < lowestHealth)
+                        if (cell != enemyPos && occupancy.OccupiedCells.Contains(cell)) continue;
+                        if (cell == enemyPos) continue;
+
+                        candidates.Add(cell);
+                    }
+
+                    if (candidates.Count > 0)
+                    {
+                        bestMove = candidates[Random.Range(0, candidates.Count)];
+                    }
+                }
+                else
+                {
+                    // Close enough to care -> move toward nearest unit
+                    int bestDist = int.MaxValue;
+
+                    foreach (var cell in moveOverlay.MoveCells)
+                    {
+                        if (cell != enemyPos && occupancy.OccupiedCells.Contains(cell)) continue;
+
+                        int dist = Mathf.Abs(cell.x - targetPos.x) + Mathf.Abs(cell.y - targetPos.y);
+
+                        if (dist < bestDist)
                         {
-                            lowestHealthUnit = u;
-                            lowestHealth = u.currentHP;
+                            bestDist = dist;
+                            bestMove = cell;
                         }
                     }
-                    
-                    // Calculate movement position
-                    playerPos = groundMap.WorldToCell(lowestHealthUnit.gameObject.transform.position);
-                    yield return _waitForSeconds1;
-                    Vector3Int posModifier = FindNearestFreeTile(playerPos);
-                    Vector3Int zero = new(0,0,0);
-                    if (posModifier != zero)
-                    {
-                        var newPos = playerPos + posModifier;
-                        Debug.Log("New Position: " + newPos);
-                        enemy.GetComponent<Unit>().MoveTo(newPos);
+                }
 
-                        // Attack logic (uhhhh probably will work I think I hope)
-                        actionResolver.TryAttack(enemy.GetComponent<Unit>(), enemy.GetComponent<Unit>().Abilities[0], playerPos);
+                yield return _waitForSeconds1;
+
+                if (bestMove != enemyPos)
+                {
+                    Debug.Log("Enemy moving: " + bestMove);
+                    List<Vector3Int> path = moveOverlay.GetPath(enemyPos, bestMove);
+                    if (path.Count > 0)
+                    {
+                        yield return StartCoroutine(enemyUnit.MoveAlongPath(path));
+                        occupancy.Rebuild();
+                    }
+                }
+            }
+            else // ATTACK >:(
+            {
+                
+                int bestDist = int.MaxValue;
+
+                foreach (var cell in moveOverlay.MoveCells)
+                {
+                    if (cell != enemyPos && occupancy.OccupiedCells.Contains(cell)) continue;
+
+                    int dist = Mathf.Abs(cell.x - targetPos.x) + Mathf.Abs(cell.y - targetPos.y);
+
+                    if (dist >= ability.minRange && dist <= ability.maxRange)
+                    {
+                        bestMove = cell;
+                        break;
+                    }
+
+                    if (dist < bestDist)
+                    {
+                        bestDist = dist;
+                        bestMove = cell;
                     }
                 }
 
+                yield return _waitForSeconds1;
+
+                if (bestMove != enemyPos)
+                {
+                    Debug.Log("Enemy moving to attack: " + bestMove);
+                    List<Vector3Int> path = moveOverlay.GetPath(enemyPos, bestMove);
+                    yield return StartCoroutine(enemyUnit.MoveAlongPath(path));
+                }
 
                 occupancy.Rebuild();
 
-                // Wait and hide UI
-                yield return _waitForSeconds1;
-                healthUI.HideEnemyUI();   
+                Vector3Int finalPos = groundMap.WorldToCell(enemyUnit.transform.position);
+                int finalDist = Mathf.Abs(finalPos.x - targetPos.x) + Mathf.Abs(finalPos.y - targetPos.y);
+
+                if (finalDist >= ability.minRange && finalDist <= ability.maxRange)
+                {
+                    Debug.Log("Enemy attacking target at: " + targetPos);
+                    actionResolver.TryAttack(enemyUnit, ability, targetPos);
+                }
             }
+
+            occupancy.Rebuild();
+            yield return _waitForSeconds1;
+            healthUI.HideEnemyUI();
         }
+
         yield return new WaitForSeconds(1f);
+
         Debug.Log("Switching back to player turn");
         moveOverlay.HideTiles();
         turnController.turn = Turn.Player;
@@ -122,36 +252,4 @@ public class EnemyTurnController : MonoBehaviour
         enemyRoutine = null;
     }
     
-    private Vector3Int FindNearestFreeTile(Vector3Int targetTile)
-    {
-        // check above
-        Debug.Log(targetTile);
-        Vector3Int up = new(0,1,0);
-        if(moveOverlay.InRangeCells.Contains<Vector3Int>(up + targetTile))
-        {
-            return up;
-        }
-        // then right of
-        Debug.Log(targetTile);
-        Vector3Int right = new(1,0,0);
-        if(moveOverlay.InRangeCells.Contains<Vector3Int>(right + targetTile))
-        {
-            return right;
-        }
-        // then below
-        Debug.Log(targetTile);
-        Vector3Int below = new(0,-1,0);
-        if(moveOverlay.InRangeCells.Contains<Vector3Int>(below + targetTile))
-        {
-            return below;
-        }
-        // then left of
-        Debug.Log(targetTile);
-        Vector3Int left = new(-1,0,0);
-        if(moveOverlay.InRangeCells.Contains<Vector3Int>(left + targetTile))
-        {
-            return left;
-        }
-        return new(0,0,0);
-    }
 }

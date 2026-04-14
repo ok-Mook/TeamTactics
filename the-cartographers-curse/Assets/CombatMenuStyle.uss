@@ -2,10 +2,21 @@
 }
 
 .menu-container {
-    width: 60px;
+    width: auto;
     align-items: stretch;
+    align-self: flex-start;
     position: relative;
     flex-direction: column;
+    flex-shrink: 0;
+}
+
+.menu-container,
+.AbilitiesPanel,
+.AbilitiesList {
+    min-width: 170px;
+    width: auto;
+    align-self: flex-start;
+    flex-shrink: 0;
 }
 
 .unity-button:hover {
@@ -23,18 +34,11 @@
 
 .unity-image {
     flex-direction: row;
-    width: 35px;
+    width: 46px;
     height: 30px;
-    margin-top: 0;
     margin-right: 0;
-    margin-bottom: 0;
-    margin-left: 0;
-    padding-top: 0;
-    padding-right: 0;
-    padding-bottom: 0;
-    padding-left: 0;
     justify-content: flex-start;
-    align-self: auto;
+    align-self: center;
     align-content: auto;
     align-items: auto;
     flex-wrap: nowrap;
@@ -51,7 +55,7 @@
     border-right-color: rgba(76, 76, 76, 0);
     border-top-color: rgba(76, 76, 76, 0);
     border-bottom-color: rgba(76, 76, 76, 0);
-    width: 100%;
+    width: auto;
     max-width: none;
     max-height: none;
     flex-grow: 0;
@@ -65,6 +69,7 @@
     padding-right: 0;
     padding-bottom: 0;
     padding-left: 0;
+    gap: 100px;
     align-content: flex-start;
     flex-shrink: 0;
     justify-content: flex-start;
@@ -72,6 +77,7 @@
     min-height: 28px;
     text-overflow: ellipsis;
 }
+
 
 .MainCombatPanel {
     flex-direction: column;
@@ -89,4 +95,34 @@
     flex-direction: column;
     align-items: stretch;
     width: 100%;
+}
+
+.ability-tooltip {
+    position: absolute;
+    -unity-text-outline-width: 0;
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+    background-color: rgb(220, 200, 160);
+    color: rgb(45, 45, 45);
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    font-size: 15px;
+    max-width: 400px;
+    white-space: normal;
+    unity-text-align: upper-left;
+
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-left-color: rgba(90, 80, 55, 0.35);
+    border-right-color: rgba(90, 80, 55, 0.35);
+    border-top-color: rgba(90, 80, 55, 0.35);
+    border-bottom-color: rgba(90, 80, 55, 0.35);
+
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+    border-bottom-left-radius: 3px;
+    border-bottom-right-radius: 3px;
 }

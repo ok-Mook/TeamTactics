@@ -6,6 +6,8 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Random = UnityEngine.Random;
+using PrimeTween;
+using UnityEngine.InputSystem;
 
 public enum Team
 { Player, Enemy, Neutral }
@@ -168,7 +170,8 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 	public Sprite deathSprite;
 
 	// Active Effects
-	private readonly List<ActiveEffect> activeEffects = new();
+	private List<ActiveEffect> activeEffects = new();
+	public IReadOnlyList<ActiveEffect> ActiveEffects => activeEffects;
 	private Collider2D col;
 	private SpriteRenderer spriteRenderer;
 	
@@ -194,6 +197,7 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         col = GetComponentInChildren<Collider2D>();
         currentHP = maxHP;
+		inventory = GetComponentInChildren<Inventory>();
         mana = maxMana;
         AssignGroundMap();
         Debug.Log(currentHP);
@@ -210,7 +214,11 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 		{
 			DmgNumber.HideHealthBar();
 		}
-		
+		// TEMP: for testing
+		// if (Keyboard.current.hKey.wasPressedThisFrame)
+		// {
+		// 	TakeDamage(5, DamageType.Slash);
+		// }
 	}
 
     public void AssignGroundMap()
@@ -325,7 +333,7 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
         Debug.Log($"{name} of unitType {type} took {damage} of damageType {damageType}. CurrentHP is now {currentHP}/{maxHP}");
         //Debug.Log("Name: {" + name + "} of unitType: {" + type + "} took {" + damage + "} damage of type {" + damageType + "}. CurrentHP now {hp}/{MaxHP}");
 
-        DmgNumber.DisplayDamageNum(transform, damage);
+        DmgNumber.DisplayDamageNum(transform, damage, multiplier, damageType);
 
         if (currentHP == 0) Die();
         return true;
@@ -355,9 +363,58 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 		}
 
 		var pos = groundMap.GetCellCenterWorld(cell);
-		pos.z = transform.position.z;
-		transform.position = pos;
+		pos.z = transform.position.z + 0.8f;
+		Vector2 direction = new Vector2(pos.x, pos.y) - new Vector2(transform.position.x, transform.position.y);
+		float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+		Debug.Log("Angle before rounding: " + angle);
+		angle = ((float)Mathf.Round(angle / 90.0f) * 90.0f) + 90f;
+		Debug.Log("Angle after rounding: " + angle);
+		StartCoroutine(Move(pos, angle));
 		//Debug.Log($"{name} moved to {pos}");
+	}
+
+	private IEnumerator Move(Vector3 pos, float angle)
+	{
+		playingAnim = true;
+		Tween.Rotation(transform, new Vector3(0, 0, angle), 0.5f);
+		Tween.Position(transform, transform.position + new Vector3(0,0,0.8f), 0.1f);
+		Tween.Position(transform, pos, 0.5f);
+		yield return new WaitForSeconds(0.5f);
+		Tween.Position(transform, transform.position + new Vector3(0,0,-0.8f), 0.1f);
+		yield return new WaitForSeconds(0.15f);
+		playingAnim = false;
+	}
+	
+	public IEnumerator MoveAlongPath(List<Vector3Int> path)
+	{
+		foreach (var cell in path)
+		{
+			var pos = groundMap.GetCellCenterWorld(cell);
+			pos.z = transform.position.z + 0.8f;
+
+			Vector2 direction = new Vector2(pos.x, pos.y) - new Vector2(transform.position.x, transform.position.y);
+			float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+			angle = Mathf.Round(angle / 90.0f) * 90.0f + 90f;
+
+			yield return StartCoroutine(Move(pos, angle));
+		}
+	}
+
+	public IEnumerator AttackAnim(Vector3Int pos)
+	{
+		Vector3 targetWorld = groundMap.GetCellCenterWorld(pos);
+		Vector2 direction = (Vector2)(targetWorld - transform.position);
+		float angle = (Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg) + 90;
+		Debug.Log("Angle before rounding: " + angle);
+		playingAnim = true;
+
+		yield return Tween.Rotation(transform, new Vector3(0, 0, angle), 0.5f).ToYieldInstruction();
+		yield return new WaitForSeconds(0.1f);
+		Vector3 originalPos = transform.position;
+		Vector3 intermediatePos = Vector3.Lerp(transform.position, targetWorld, 0.1f);
+		yield return Tween.Position(transform, intermediatePos, 0.1f);
+		yield return Tween.Position(transform, originalPos, 0.3f);
+		playingAnim = false;
 	}
 
 	private void ReconcileHP(int oldMaxHP, int oldBaseMaxHP)
@@ -452,11 +509,9 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 
 		if (col != null)
 			col.enabled = false;
-
+	
 		DmgNumber.HideHealthBar();
-		Transform sprite = transform.Find("Sprite Renderer");
-		sprite.Rotate(new Vector3(90, 0, 0));
-		sprite.Translate(new Vector3(0, 0, -0.2f));
+		Tween.Scale(this.transform, 0, 0.8f);
 	}
 
 	public IEnumerator AddExp(int exp, HealthUIController hUI)
@@ -501,7 +556,7 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 		hUI.SetPlayerHP(this);
 		yield return new WaitForSeconds(0.6f); }
 		if (Random.Range(0, 100) < endGrowth) { END++; hUI.ShowPlus("END"); // end
-		currentHP = maxHP; // Heal on lvl up
+		currentHP += 3; // Heal on lvl up
 		hUI.SetPlayerHP(this);
 		yield return new WaitForSeconds(0.6f); }
 		if (Random.Range(0, 100) < intGrowth) { INT++; hUI.ShowPlus("INT"); // int
@@ -522,10 +577,30 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 
 	public void SetWaited()
 	{
-		spriteRenderer.color = Color.darkGray;
+		// set model to gray
+		Tween.Scale(transform, 2.5f, 0.5f);
 	}
 	public void SetUnwaited()
 	{
-		spriteRenderer.color = Color.white;
+		// unset model to gray
+		Tween.Scale(transform, 4.0f, 0.5f);
+	}
+
+	public void DifficultyStatBonus(int globalLevel)
+	{
+		int ctr = 0;
+		while(ctr < globalLevel - 1)
+		{
+			STR += 1;
+			END += 1;
+			INT += 1;
+			AGI += 1;
+			DEX += 1;
+			currentHP = maxHP;
+			// that's just for aesthetic purposes really
+			level += 1;
+			expYield += 50;
+			ctr++;
+		}
 	}
 }

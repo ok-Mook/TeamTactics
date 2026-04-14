@@ -23,6 +23,7 @@ public class InventoryUI : MonoBehaviour
     [Header("Equipment / Spells")]
     [SerializeField] private TMP_Text equippedWeaponText;
     [SerializeField] private TMP_Text equippedSpellsText;
+    [SerializeField] private ItemTooltipUI tooltipUI;
  
     private void OnEnable() {
         if (currentInventory != null)
@@ -54,6 +55,8 @@ public class InventoryUI : MonoBehaviour
     {
         if (currentInventory == null || gridParent == null || slotPrefab == null) return;
 
+        Debug.Log("Right before clear existing children");
+
         // clear existing children
         for (int i = gridParent.childCount - 1; i >= 0; i--)
             Destroy(gridParent.GetChild(i).gameObject);
@@ -61,11 +64,13 @@ public class InventoryUI : MonoBehaviour
         int total = currentInventory.columns * currentInventory.rows;
         slotUIs = new InventorySlotUI[total];
 
+        Debug.Log("Right before clear existing children");
         for (int i = 0; i < total; i++)
         {
             var ui = Instantiate(slotPrefab, gridParent);
             ui.index = i;
             ui.owner = this;
+            ui.SetTooltip(tooltipUI);
             slotUIs[i] = ui;
         }
     }
@@ -76,6 +81,7 @@ public class InventoryUI : MonoBehaviour
 
         if (currentInventory == null || slotUIs == null) return;
 
+        Debug.Log("Before slot UI rendering");
         for (int i = 0; i < slotUIs.Length; i++)
         {
             slotUIs[i].Render(currentInventory.GetSlot(i));
@@ -122,6 +128,7 @@ public class InventoryUI : MonoBehaviour
                 System.Text.StringBuilder sb = new System.Text.StringBuilder();
                 sb.AppendLine("Equipped Spells:");
 
+                Debug.Log("Before abilities");
                 foreach (var ability in currentUnit.Abilities)
                 {
                     if (ability == null) continue;
@@ -158,59 +165,32 @@ public class InventoryUI : MonoBehaviour
     }
 
     public void OnSlotLeftClick(int index)
-    {
-        if (currentInventory == null) return;
+    {  
+        if (currentInventory == null)
+        {
+            Debug.Log("currentInventory is null");
+            return;
+        }
+
+        if (currentUnit == null)
+        {
+            Debug.LogWarning("currentUnit is null before using item");
+            return;
+        }
 
         InventorySlot slot = currentInventory.GetSlot(index);
-        if (slot == null) return;
-
-        // pick up
-        if (heldItem == null)
+        if (slot == null || slot.item == null)
         {
-            if (slot.IsEmpty) return;
-
-            heldItem = slot.item;
-            heldAmount = slot.amount;
-            currentInventory.SetSlot(index, null, 0);
+            Debug.Log("slot or slot.item is null");
             return;
         }
 
-        // place
-        if (slot.IsEmpty)
+        if (slot.item.type == ItemType.Consumable)
         {
-            currentInventory.SetSlot(index, heldItem, heldAmount);
-            heldItem = null;
-            heldAmount = 0;
-            return;
+            Debug.Log("Calling UseItem now on unit: " + currentUnit.name);
+            currentInventory.UseItem(index, currentUnit, currentUnit);
+            RefreshUnitInfo();
         }
-
-        // stack
-        if (slot.item == heldItem && heldItem.maxStack > 1)
-        {
-            int space = heldItem.maxStack - slot.amount;
-            int move = Mathf.Min(space, heldAmount);
-            slot.amount += move;
-            heldAmount -= move;
-
-            if (heldAmount <= 0)
-            {
-                heldItem = null;
-                heldAmount = 0;
-            }
-
-            Refresh();
-            return;
-        }
-
-        // swap
-        ItemData tempItem = slot.item;
-        int tempAmount = slot.amount;
-
-        currentInventory.SetSlot(index, heldItem, heldAmount);
-
-        heldItem = tempItem;
-        heldAmount = tempAmount;
-        RefreshUnitInfo();
     }
 
     public void OnSlotRightClick(int index)
