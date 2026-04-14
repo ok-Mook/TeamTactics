@@ -254,12 +254,6 @@ public class TutorialController : MonoBehaviour
         {
             continueButton.interactable = false;
         }
-
-        if(lobby.WasPressedThisFrame())
-        {
-            SceneManager.LoadScene("Lobby Scene");
-        }
-
     }
 
     private void TutorialSelect(Vector3Int targetTile, bool isAttack)
