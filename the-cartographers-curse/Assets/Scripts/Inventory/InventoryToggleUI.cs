@@ -64,8 +64,7 @@ public class InventoryToggleUI : MonoBehaviour
     public void CloseInventory()
     {
         if (inventoryScreen == null) return;
-
-        inventoryScreen.SetActive(false);
         IsInventoryOpen = false;
+        inventoryScreen.SetActive(false);
     }
 }
