@@ -45,11 +45,5 @@ public class UnitAbility : ScriptableObject
 		return dist >= minRange && dist <= maxRange;
 	}
 
-	// TODO
-	public bool HasLineOfSight(Vector3Int from, Vector3Int to)
-	{
-		return true;
-	}
-
 	// Add other prefabs later -- sfx, vfx, etc. 
 }

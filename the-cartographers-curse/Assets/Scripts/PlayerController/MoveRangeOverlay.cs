@@ -16,6 +16,7 @@ public class MoveRangeOverlay : MonoBehaviour
 
     private readonly HashSet<Vector3Int> inRange = new();
     private readonly HashSet<Vector3Int> moveCells = new();
+    private Dictionary<Vector3Int, Vector3Int> cameFrom = new();
     public readonly HashSet<Unit> inRangeUnits = new();
 
     public bool IsInRange(Vector3Int cell) => inRange.Contains(cell);
@@ -30,6 +31,7 @@ public class MoveRangeOverlay : MonoBehaviour
         inRange.Clear();
         moveCells.Clear();
         inRangeUnits.Clear();
+        cameFrom.Clear();
 
         Queue<Vector3Int> queue = new();
         Dictionary<Vector3Int, int> dist = new();
@@ -91,6 +93,7 @@ public class MoveRangeOverlay : MonoBehaviour
                 {
                     queue.Enqueue(cell);
                 }
+                cameFrom[cell] = current;
             }
         }
     }
@@ -99,5 +102,24 @@ public class MoveRangeOverlay : MonoBehaviour
     {
         foreach (var pos in overlayMap.cellBounds.allPositionsWithin)
             overlayMap.SetTile(pos, null);
+    }
+    
+    public List<Vector3Int> GetPath(Vector3Int start, Vector3Int end)
+    {
+        List<Vector3Int> path = new();
+
+        if (!cameFrom.ContainsKey(end))
+            return path;
+
+        Vector3Int current = end;
+
+        while (current != start)
+        {
+            path.Add(current);
+            current = cameFrom[current];
+        }
+
+        path.Reverse();
+        return path;
     }
 }

@@ -378,6 +378,21 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 		yield return new WaitForSeconds(0.15f);
 		playingAnim = false;
 	}
+	
+	public IEnumerator MoveAlongPath(List<Vector3Int> path)
+	{
+		foreach (var cell in path)
+		{
+			var pos = groundMap.GetCellCenterWorld(cell);
+			pos.z = transform.position.z + 0.8f;
+
+			Vector2 direction = new Vector2(pos.x, pos.y) - new Vector2(transform.position.x, transform.position.y);
+			float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+			angle = Mathf.Round(angle / 90.0f) * 90.0f + 90f;
+
+			yield return StartCoroutine(Move(pos, angle));
+		}
+	}
 
 	private void ReconcileHP(int oldMaxHP, int oldBaseMaxHP)
 	{
