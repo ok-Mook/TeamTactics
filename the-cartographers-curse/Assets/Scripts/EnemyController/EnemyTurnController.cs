@@ -18,6 +18,7 @@ public class EnemyTurnController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        playerList = GameObject.Find("PlayerList");
         foreach(Transform enemy in enemyList.transform)
         {
             //Debug.Log("Enemy Name: " + enemy.name);
@@ -238,7 +239,7 @@ public class EnemyTurnController : MonoBehaviour
             }
 
             occupancy.Rebuild();
-            
+            yield return _waitForSeconds1;
             healthUI.HideEnemyUI();
         }
 
