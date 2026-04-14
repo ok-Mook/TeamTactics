@@ -13,6 +13,7 @@ public class Inventory : MonoBehaviour
 
     private void Awake()
     {
+        Debug.Log("Before slot declaration");
         slots = new InventorySlot[columns * rows];
         for (int i = 0; i < slots.Length; i++)
         {
