@@ -24,6 +24,7 @@ public class PlayerTurnController : MonoBehaviour
 	[SerializeField] private GameObject playerList;
 	[SerializeField] private CombatMenu combatMenu;
 	[SerializeField] private HealthUIController healthUI;
+	[SerializeField] private InventoryToggleUI inventoryUI;
 
 	private enum ActionMode { None, MainCombatMenu, ChooseMoveTarget, ChooseAbility, ChooseAttackTarget, ItemMenu }
 	private ActionMode mode = ActionMode.None;
@@ -51,6 +52,7 @@ public class PlayerTurnController : MonoBehaviour
 		combatMenu.AbilitiesPressed += OnAbilitiesPressed;
 		combatMenu.AbilitySelected += OnAbilitySelected;
 		combatMenu.WaitPressed += OnWaitPressed;
+		combatMenu.ItemsPressed += OnItemsPressed;
 		//combatMenu.ItemsPressed += OnItemsPressed; TODO
 
 		foreach(Transform t in playerList.transform)
@@ -293,7 +295,7 @@ public class PlayerTurnController : MonoBehaviour
 	
 	private void OnItemsPressed()
 	{
-		// TODO
+		inventoryUI.ToggleInventory();
 	}
 
 	private void CancelCurrentAction() {

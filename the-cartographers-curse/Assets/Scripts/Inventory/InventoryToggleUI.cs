@@ -20,10 +20,10 @@ public class InventoryToggleUI : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+        /*if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
         {
             ToggleInventory();
-        }
+        }*/
     }
 
     public void ToggleInventory()

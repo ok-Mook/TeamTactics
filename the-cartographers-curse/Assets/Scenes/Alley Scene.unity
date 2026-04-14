@@ -10136,6 +10136,7 @@ MonoBehaviour:
   playerList: {fileID: 0}
   combatMenu: {fileID: 36779574}
   healthUI: {fileID: 1625511389}
+  inventoryUI: {fileID: 265882312}
 --- !u!114 &1734953417
 MonoBehaviour:
   m_ObjectHideFlags: 0
