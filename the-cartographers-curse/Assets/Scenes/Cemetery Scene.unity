@@ -1058,59 +1058,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2324060084608855187, guid: 07b1288eb5a5437c68327cfdeb553f84, type: 3}
   m_PrefabInstance: {fileID: 1484432704}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &139932948
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 139932949}
-  - component: {fileID: 139932950}
-  m_Layer: 0
-  m_Name: TurnController
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &139932949
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 139932948}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -960, y: -540, z: 0}
-  m_LocalScale: {x: 0.75, y: 0.75, z: 0.75}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1156848606}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &139932950
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 139932948}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0d58339c86fe9b1349162ffcc2b565dd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TurnController
-  turn: 0
-  spawnPoints: {fileID: 0}
-  playerList: {fileID: 0}
-  tutorialList: {fileID: 0}
-  enemyList: {fileID: 0}
-  enemySpawnPoints: {fileID: 0}
-  globalTurnController: {fileID: 0}
-  fade: {fileID: 0}
-  allEnemiesDead: 0
 --- !u!1 &162022832
 GameObject:
   m_ObjectHideFlags: 0
@@ -2576,7 +2523,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4757a534d5123441af4658a8b8ce06c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryUseTester
-  playerController: {fileID: 1926890569}
+  playerController: {fileID: 1734953416}
 --- !u!1 &668635982
 GameObject:
   m_ObjectHideFlags: 0
@@ -2623,7 +2570,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InventoryToggleUI
   inventoryScreen: {fileID: 966116079}
   inventoryUI: {fileID: 1539279717}
-  playerController: {fileID: 1926890569}
+  playerController: {fileID: 1734953416}
 --- !u!1 &675810303
 GameObject:
   m_ObjectHideFlags: 0
@@ -3968,9 +3915,7 @@ RectTransform:
   - {fileID: 1651109900}
   - {fileID: 668635983}
   - {fileID: 370469646}
-  - {fileID: 1926890568}
   - {fileID: 37256832}
-  - {fileID: 139932949}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -10039,7 +9984,7 @@ MonoBehaviour:
   occupancy: {fileID: 719424376}
   groundMap: {fileID: 1255547518}
   turnController: {fileID: 1734953418}
-  playerList: {fileID: 468858432}
+  playerList: {fileID: 0}
   combatMenu: {fileID: 36779574}
   healthUI: {fileID: 1625511389}
 --- !u!114 &1734953417
@@ -10368,61 +10313,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1924115340}
   m_CullTransparentMesh: 1
---- !u!1 &1926890567
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1926890568}
-  - component: {fileID: 1926890569}
-  m_Layer: 0
-  m_Name: Player Controller
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1926890568
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1926890567}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -960, y: -540, z: 0}
-  m_LocalScale: {x: 0.75, y: 0.75, z: 0.75}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1156848606}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1926890569
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1926890567}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f9414a639c29a4a72bc2b130336988ad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerTurnController
-  mouseWorld: {fileID: 0}
-  selector: {fileID: 0}
-  moveOverlay: {fileID: 0}
-  mouseOverlay: {fileID: 0}
-  actionResolver: {fileID: 0}
-  occupancy: {fileID: 0}
-  groundMap: {fileID: 0}
-  turnController: {fileID: 139932950}
-  playerList: {fileID: 0}
-  combatMenu: {fileID: 0}
-  healthUI: {fileID: 0}
 --- !u!1 &1933216153
 GameObject:
   m_ObjectHideFlags: 0

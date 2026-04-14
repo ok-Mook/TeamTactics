@@ -70,6 +70,7 @@ public class PlayerTurnController : MonoBehaviour
 		}
 		// check if inventory open
 		bool inventoryOpen = InventoryToggleUI.IsInventoryOpen;
+		Debug.Log(inventoryOpen);
 
 		// The "are you dead" check
 		bool allDead = true;

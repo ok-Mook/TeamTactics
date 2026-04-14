@@ -96,7 +96,6 @@ public class GridActionResolver : MonoBehaviour
 
 		if (tutorialPathOnTile != null)
 		{
-		
 			SceneManager.LoadScene("Tutorial Scene");
 		}
 		// Move first
@@ -114,6 +113,7 @@ public class GridActionResolver : MonoBehaviour
     	// Pick up item if present
     	if (worldItemOnTile != null)
     	{
+			Debug.Log("I found a potion");
         	worldItemOnTile.TryPickUp(unit.Inventory);
     	}
 
