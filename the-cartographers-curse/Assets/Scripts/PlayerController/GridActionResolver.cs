@@ -3,6 +3,9 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 using Combat;
 using UnityEngine.SceneManagement;
+using TMPro;
+using System.Runtime.InteropServices.WindowsRuntime;
+using PrimeTween;
 
 
 // Validates and performs actions
@@ -19,73 +22,102 @@ public class GridActionResolver : MonoBehaviour
     [SerializeField] private LayerMask unitLayerMask;
 	[SerializeField] private CombatSystem Combat;
 	[SerializeField] private HealthUIController healthUI;
+	[SerializeField] private TurnController turnController;
+	[SerializeField] private GlobalTurnController globalController;
+	[SerializeField] private UnityEngine.UI.Image fade;
 
     // implement this a bit more professionally later
     private bool keyCollected = false;
 	public bool lobbyStaircase = false;
 
 
-	// TODO : Should be able to Move AND Attack
+    // TODO : Should be able to Move AND Attack
 
-	public bool TryMove(Unit unit, Vector3Int targetCell, MoveRangeOverlay moveOverlay, bool inLobby = false) {
+    public void Start()
+    {
+        globalController = FindFirstObjectByType<GlobalTurnController>();
+    }
+
+    public bool TryMove(Unit unit, Vector3Int targetCell, MoveRangeOverlay moveOverlay, bool inLobby = false) {
 		
 		if (unit == null) return false;
-		
+
 		Vector3 targetCenter = tilemap.GetCellCenterWorld(targetCell);
 		targetCenter.z = unit.transform.position.z;
-		Collider2D hit = Physics2D.OverlapPoint((Vector2)targetCenter, unitLayerMask);
-		
+
 		// Tile is out of range
 		if (!moveOverlay.IsInRange(targetCell) && !inLobby)
 		{
 			Debug.Log("Tile Out Of Range");
 			return false;
 		}
-		
-		// Empty tile -> move
-		if (hit == null)
+
+		// Check everything on the tile
+		Collider2D[] hits = Physics2D.OverlapPointAll((Vector2)targetCenter);
+
+		Unit unitOnTile = null;
+		Key keyOnTile = null;
+		Staircase staircaseOnTile = null;
+		WorldItem worldItemOnTile = null;
+		TutorialPath tutorialPathOnTile = null;
+
+		foreach (Collider2D hit in hits)
 		{
-			unit.MoveTo(targetCell);
-			unit.hasMoved = true;
-			return true;
+			if (hit == null) continue;
+
+			if (unitOnTile == null)
+				unitOnTile = hit.GetComponent<Unit>();
+
+			if (keyOnTile == null)
+				keyOnTile = hit.GetComponent<Key>();
+
+			if (staircaseOnTile == null)
+				staircaseOnTile = hit.GetComponent<Staircase>();
+
+			if (worldItemOnTile == null)
+				worldItemOnTile = hit.GetComponent<WorldItem>();
+
+			if (tutorialPathOnTile == null)
+				tutorialPathOnTile = hit.GetComponent<TutorialPath>();
 		}
 
-		// Tile contains key
-		if (hit.GetComponent<Key>())
+		// Block movement if another unit is there
+		if (unitOnTile != null && unitOnTile != unit)
+		{
+			Debug.Log("Failed to move");
+			return false;
+		}
+
+		// Staircase interaction
+		if (staircaseOnTile != null)
+		{
+			return ValidateStaircase(staircaseOnTile, inLobby);
+		}
+
+		if (tutorialPathOnTile != null)
+		{
+			SceneManager.LoadScene("Tutorial Scene");
+		}
+		// Move first
+		unit.MoveTo(targetCell);
+		unit.hasMoved = true;
+
+		// Pick up key if present
+		if (keyOnTile != null)
 		{
 			Debug.Log("Key found!");
 			keyCollected = true;
-			Key key = hit.GetComponent<Key>();
-			key.collect();
-			unit.MoveTo(targetCell);
-			unit.hasMoved = true;
-			return true;
-		}
-		
-		// Is it a staircase? We must find out
-		if (hit.GetComponent<Staircase>())
-		{
-			if (keyCollected || !hit.GetComponent<Staircase>().needsKey)
-			{
-				if(inLobby)
-				{
-					lobbyStaircase = true;
-					return true;
-				}
-				SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
-				
-			}
-			return true;
+			keyOnTile.collect();
 		}
 
-		if (hit.GetComponent<TutorialPath>())
-		{
-		
-			SceneManager.LoadScene("Tutorial Scene");
-		}
+    	// Pick up item if present
+    	if (worldItemOnTile != null)
+    	{
+			Debug.Log("I found a potion");
+        	worldItemOnTile.TryPickUp(unit.Inventory);
+    	}
 
-		Debug.Log("Failed to move");
-		return false;
+    	return true;
 	}
 	
     public bool TryAttack(Unit unit, UnitAbility ability, Vector3Int targetCell)
@@ -121,7 +153,8 @@ public class GridActionResolver : MonoBehaviour
 			
 			if (ability.InRange(attackerCell, defenderCell, ability.maxRange))
 			{
-				Combat.Resolve(attacker, defender, ability);
+				StartCoroutine(attacker.AttackAnim(defenderCell));
+				Tween.Delay(0.7f).OnComplete(() => Combat.Resolve(attacker, defender, ability));
 				// add exp if killed
 				if(!defender.IsAlive && defender.Team != attacker.Team)
 				{
@@ -138,6 +171,51 @@ public class GridActionResolver : MonoBehaviour
         Debug.Log("Tile occupied by non-interactable entity.");
         return false;
     }
+
+	private bool ValidateStaircase(Staircase staircase, bool inLobby)
+	{
+		if(globalController.GlobalLevel == 5)
+		{
+			fade.gameObject.SetActive(true);
+			Tween.Alpha(fade, endValue: 1, 0.5f).OnComplete(() => SceneManager.LoadScene(5));
+		}
+		// check if it has conditions in the first place
+		if(staircase.needsKey)
+		{
+			if(!keyCollected)
+			{
+				return false;
+			}
+		}
+		if(staircase.needsAllEnemiesDead)
+		{
+			if(!turnController.allEnemiesDead)
+			{
+				return false;
+			}
+		}
+		
+		if(inLobby)
+		{
+			lobbyStaircase = true;
+			return false;
+		}
+		int currentSceneID = SceneManager.GetActiveScene().buildIndex;
+		int rand;
+		// to make sure you don't just load into the same scene you're in again
+		while(true)
+		{
+			rand = Random.Range(2, 5);
+			if(rand != currentSceneID)
+			{
+				break;
+			}
+		}
+		globalController.GlobalLevel++;
+		fade.gameObject.SetActive(true);
+		Tween.Alpha(fade, endValue: 1, 0.5f).OnComplete(() => SceneManager.LoadScene(Random.Range(2,5)));
+		return false;
+	}
 }
 
 /* Melee Move Logic -- Shelved for now as moving first takes precedence. 

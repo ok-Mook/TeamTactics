@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7846ef9cd3a63574292e1f3c22854904, type: 3}
+  m_Name: HealPotion
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  id: potion_heal
+  displayName: Heal Potion
+  icon: {fileID: 21300000, guid: 60d209bab6ed8bb459a7288b0cff78e6, type: 3}
+  type: 0
+  maxStack: 3
+  description: A basic healing potion.
+  useAbility: {fileID: 11400000, guid: bffe8b7af410ac74aa4049c702d8de0e, type: 2}

@@ -110,7 +110,7 @@ public class TutorialController : MonoBehaviour
         {
             combatMenu.WaitPressed -= OnWaitPressed;
             if(flags[1] == false) TutorialSelect(new Vector3Int(-2, 1, 0), false);
-            if(flags[2] == true) TutorialMove(new Vector3Int(-2, -2, 0));
+            if(flags[2] == true) TutorialMove(new Vector3Int(-1, -1, 0));
 
             if(pressedThisFrame && flags[1] == false)
             {
@@ -249,7 +249,7 @@ public class TutorialController : MonoBehaviour
                 moveOverlay.HideTiles();
 				mode = ActionMode.MainCombatMenu;
 				combatMenu.DisplayMenu();
-				combatMenu.PositionNearUnit(selectedUnit.transform);
+				StartCoroutine(combatMenu.PositionNearUnit(selectedUnit.transform, 0.6f));
                 pressedThisFrame = true;
 
             }
@@ -288,7 +288,7 @@ public class TutorialController : MonoBehaviour
 			// Display Combat Menu
 			combatMenu.DisplayMenu();
 			// combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
-			combatMenu.PositionNearUnit(selectedUnit.transform);
+			StartCoroutine(combatMenu.PositionNearUnit(selectedUnit.transform, 0.0f));
 			hasSelection = true;
 			
 		} else if(selectedUnit.Team == Team.Enemy)
@@ -310,7 +310,7 @@ public class TutorialController : MonoBehaviour
 		mode = ActionMode.MainCombatMenu;
 		combatMenu.DisplayMenu();
 		//combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
-		combatMenu.PositionNearUnit(selectedUnit.transform);
+		StartCoroutine(combatMenu.PositionNearUnit(selectedUnit.transform, 0.6f));
     }
 
     // these are all just copied over from PlayerTurnController and tweaked slightly

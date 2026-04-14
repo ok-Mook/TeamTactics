@@ -24,6 +24,7 @@ public class PlayerTurnController : MonoBehaviour
 	[SerializeField] private GameObject playerList;
 	[SerializeField] private CombatMenu combatMenu;
 	[SerializeField] private HealthUIController healthUI;
+	[SerializeField] private InventoryToggleUI inventoryUI;
 
 	private enum ActionMode { None, MainCombatMenu, ChooseMoveTarget, ChooseAbility, ChooseAttackTarget, ItemMenu }
 	private ActionMode mode = ActionMode.None;
@@ -32,6 +33,8 @@ public class PlayerTurnController : MonoBehaviour
 	private UnitAbility selectedAbility;
 	private int currentTurn;
 	private bool hasSelection = false;
+
+	private Unit currentUnit;
 
 	private void Awake()
 	{
@@ -49,19 +52,27 @@ public class PlayerTurnController : MonoBehaviour
 		combatMenu.AbilitiesPressed += OnAbilitiesPressed;
 		combatMenu.AbilitySelected += OnAbilitySelected;
 		combatMenu.WaitPressed += OnWaitPressed;
+		combatMenu.ItemsPressed += OnItemsPressed;
 		//combatMenu.ItemsPressed += OnItemsPressed; TODO
+
+		foreach(Transform t in playerList.transform)
+		{
+			t.GetComponent<Unit>().RefreshTurnResources();
+		}
 	}
 
     [System.Obsolete]
     private void Update()
 	{  
+
 		// check if a unit has an animation playing
 		foreach(Transform t in playerList.transform)
 		{
 			if (t.GetComponent<Unit>().playingAnim) return;
 		}
 		// check if inventory open
-		if (InventoryToggleUI.IsInventoryOpen) return;
+		bool inventoryOpen = InventoryToggleUI.IsInventoryOpen;
+		Debug.Log(inventoryOpen);
 
 		// The "are you dead" check
 		bool allDead = true;
@@ -103,7 +114,10 @@ public class PlayerTurnController : MonoBehaviour
 			turnController.ProcessTeamStatusEffects(Team.Enemy); // Process Enemy Status Effects
 		}
 
-		if (turnController.turn == Turn.Enemy) {return;}
+		// TEMP: disable turn blocking
+		// if (turnController.turn == Turn.Enemy) {return;}
+
+		if (inventoryOpen) return;
 
 		// Right Click Exit
 		if (Mouse.current.rightButton.wasPressedThisFrame)
@@ -151,9 +165,8 @@ public class PlayerTurnController : MonoBehaviour
 				{
 					moveOverlay.HideTiles();
 					mode = ActionMode.MainCombatMenu;
-					combatMenu.DisplayMenu();
 					//combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
-					combatMenu.PositionNearUnit(selectedUnit.transform);
+					StartCoroutine(combatMenu.PositionNearUnit(selectedUnit.transform, 0.6f));
 				}
 				break;
 			
@@ -164,9 +177,8 @@ public class PlayerTurnController : MonoBehaviour
 					selectedAbility = null;
 					moveOverlay.HideTiles();
 					mode = ActionMode.MainCombatMenu;
-					combatMenu.DisplayMenu();
 					//combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
-					combatMenu.PositionNearUnit(selectedUnit.transform);
+					StartCoroutine(combatMenu.PositionNearUnit(selectedUnit.transform, 0.4f));
 				}
 				break;
 			
@@ -199,10 +211,10 @@ public class PlayerTurnController : MonoBehaviour
 			// Set Combat Menu Mode
 			mode = ActionMode.MainCombatMenu;
 
+			// combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
+			StartCoroutine(combatMenu.PositionNearUnit(selectedUnit.transform, 0.0f));
 			// Display Combat Menu
 			combatMenu.DisplayMenu();
-			// combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
-			combatMenu.PositionNearUnit(selectedUnit.transform);
 			hasSelection = true;
 			
 		} else if(selectedUnit.Team == Team.Enemy)
@@ -267,17 +279,23 @@ public class PlayerTurnController : MonoBehaviour
 	
 	private void OnWaitPressed() {
 		if (!hasSelection || selectedUnit == null) return;
+
 		selectedUnit.hasMoved = true;
 		selectedUnit.hasActed = true;
 		selectedUnit.hasWaited = true;
 		selectedUnit.SetWaited();
+
 		moveOverlay.HideTiles();
+
+		selectedAbility = null;
+		mode = ActionMode.None;
+
 		ClearSelection();
 	}
 	
 	private void OnItemsPressed()
 	{
-		// TODO
+		inventoryUI.ToggleInventory();
 	}
 
 	private void CancelCurrentAction() {
@@ -326,7 +344,8 @@ public class PlayerTurnController : MonoBehaviour
 		Debug.Log("Current Mode After RC: " + mode);
 	}
 
-
-
-
+	public Unit GetSelectedUnit()
+	{
+		return selectedUnit;
+	}
 }

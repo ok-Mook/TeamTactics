@@ -10,10 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7846ef9cd3a63574292e1f3c22854904, type: 3}
-  m_Name: TestPotion
+  m_Name: DamagePotion
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  id: potion_test
-  displayName: Test Potion
-  icon: {fileID: 21300000, guid: ddcc178d69f194f27a50358dbab1e70f, type: 3}
+  id: 
+  displayName: 
+  icon: {fileID: 21300000, guid: 1b07f10f975b29847878c008027a2aa5, type: 3}
   type: 0
-  maxStack: 20
+  maxStack: 1
+  description: A potion that gives a strength buff.
+  useAbility: {fileID: 11400000, guid: f320c79f94f111f4b918e4c0b480183e, type: 2}
