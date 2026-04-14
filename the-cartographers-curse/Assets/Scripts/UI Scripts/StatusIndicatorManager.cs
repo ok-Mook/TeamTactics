@@ -1,13 +1,14 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using System.Linq;
 
 public class StatusIndicatorManager : MonoBehaviour
 {
     [SerializeField] private UIDocument uiDocument;
 
     [Header("Cluster Layout")]
-    [SerializeField] private Vector2 clusterOffset = new Vector2(0f, -28f);
+    [SerializeField] private Vector2 clusterOffset = new Vector2(-12f, -42f);
     [SerializeField] private Vector2 panelOffset = new Vector2(26f, -8f);
 
     private VisualElement root;
@@ -18,6 +19,7 @@ public class StatusIndicatorManager : MonoBehaviour
     // Shared expanded panel
     private VisualElement statusPanel;
     private VisualElement statusCardList;
+    private HashSet<ActiveEffect> activeEffectSet = new();
 
     private void Awake()
     {
@@ -296,14 +298,19 @@ public class StatusIndicatorManager : MonoBehaviour
 
     private void ShowStatusPanel(Unit unit)
     {
-        if (unit == null)
-            return;
+        if (unit == null) return;
 
         statusCardList.Clear();
 
-        foreach (ActiveEffect effect in unit.ActiveEffects)
+        var groupedEffects = unit.ActiveEffects
+            .GroupBy(effect => effect.ability);
+
+        foreach (var group in groupedEffects)
         {
-            VisualElement card = CreateStatusCard(effect);
+            ActiveEffect representative = group.First();
+            int stacks = group.Count();
+
+            VisualElement card = CreateStatusCard(representative, stacks);
             statusCardList.Add(card);
         }
 
@@ -322,7 +329,7 @@ public class StatusIndicatorManager : MonoBehaviour
         statusPanel.style.display = DisplayStyle.None;
     }
 
-    private VisualElement CreateStatusCard(ActiveEffect effect)
+    private VisualElement CreateStatusCard(ActiveEffect effect, int stacks)
     {
         VisualElement card = new VisualElement();
         card.AddToClassList("status-card");
@@ -338,7 +345,11 @@ public class StatusIndicatorManager : MonoBehaviour
         Label name = new Label(effect.ability != null ? effect.ability.abilityName : "Effect");
         name.AddToClassList("status-card-name");
 
-        Label turns = new Label($"{effect.turnsRemaining}T");
+        string turnText = stacks > 1
+            ? $"{effect.turnsRemaining}T  x{stacks}"
+            : $"{effect.turnsRemaining}T";
+
+        Label turns = new Label(turnText);
         turns.AddToClassList("status-card-turns");
 
         header.Add(icon);
