@@ -2571,6 +2571,8 @@ MonoBehaviour:
   inventoryScreen: {fileID: 966116079}
   inventoryUI: {fileID: 1539279717}
   playerController: {fileID: 1734953416}
+  turnController: {fileID: 1734953418}
+  tutorialController: {fileID: 0}
 --- !u!1 &675810303
 GameObject:
   m_ObjectHideFlags: 0
