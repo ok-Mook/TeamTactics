@@ -194,6 +194,7 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         col = GetComponentInChildren<Collider2D>();
         currentHP = maxHP;
+		inventory = GetComponentInChildren<Inventory>();
         mana = maxMana;
         AssignGroundMap();
         Debug.Log(currentHP);
