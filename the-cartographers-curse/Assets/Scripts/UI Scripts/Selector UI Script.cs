@@ -14,6 +14,7 @@ public class SelectorUIScript : MonoBehaviour
         public Button left;
         public Button right;
         public Label label;
+        public Label description;
         public int index;
     }
 
@@ -22,12 +23,12 @@ public class SelectorUIScript : MonoBehaviour
     public readonly List<UnitUI> units = new();
 
     // yknow in hindsight it doesn't really make sense to use a dictionary for this
-    private readonly Dictionary<int, string> classNames = new()
+    private readonly Dictionary<int, (string name, string description)> classNames = new()
     {
-        {0, "Adventurer"},
-        {1, "Fighter"},
-        {2, "Ranger"},
-        {3, "Mage"}
+        {0, ("Adventurer", "An all-rounder. Not bad in any stats but not particularly great either. Starts with a melee and ranged weapon.")},
+        {1, ("Fighter", "Strong, durable, and fierce, but limited in range. Only starts with melee weapon.")},
+        {2, ("Ranger", "Nimble but a little bit frail, provides good support from a backline. Starts with a ranged weapon")},
+        {3, ("Mage", "Gifted in the art of magic, frail but starts with a blast spell and a heal spell.")}
     };
 
     public bool isOpen = false;
@@ -47,9 +48,11 @@ public class SelectorUIScript : MonoBehaviour
                 left = unitRoot.Q<Button>("Left"),
                 right = unitRoot.Q<Button>("Right"),
                 label = unitRoot.Q<Label>("Class"),
+                description = unitRoot.Q<Label>("Description"),
                 index = 0
             };
-            unit.label.text = classNames[unit.index];
+            unit.label.text = classNames[unit.index].name;
+            unit.description.text = classNames[unit.index].description;
 
             unit.left.clicked += () => ChangeIndex(unit, -1);
             unit.right.clicked += () => ChangeIndex(unit, +1);
@@ -64,7 +67,8 @@ public class SelectorUIScript : MonoBehaviour
     private void ChangeIndex(UnitUI unit, int direction)
     {
         unit.index = (unit.index + direction + 4) % 4;
-        unit.label.text = classNames[unit.index];
+        unit.label.text = classNames[unit.index].name;
+        unit.description.text = classNames[unit.index].description;
     }
 
     public void HideUI()

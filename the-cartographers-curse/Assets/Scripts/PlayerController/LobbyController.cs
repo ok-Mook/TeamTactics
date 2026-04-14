@@ -50,6 +50,12 @@ public class LobbyController : MonoBehaviour
         if(ground.HasTile(targetCell))
         {
             resolver.TryMove(player.GetComponent<Unit>(), targetCell, overlay, true);
+            if(resolver.unitMenu)
+            {
+                SelectorUI.ShowUI();
+                resolver.unitMenu = false;
+            }
+
             if(resolver.lobbyStaircase)
             {
                 // Main Unit
