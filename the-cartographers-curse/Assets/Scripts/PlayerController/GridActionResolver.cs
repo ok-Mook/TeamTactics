@@ -154,14 +154,7 @@ public class GridActionResolver : MonoBehaviour
 			if (ability.InRange(attackerCell, defenderCell, ability.maxRange))
 			{
 				StartCoroutine(attacker.AttackAnim(defenderCell));
-				Tween.Delay(0.7f).OnComplete(() => Combat.Resolve(attacker, defender, ability));
-				// add exp if killed
-				if(!defender.IsAlive && defender.Team != attacker.Team)
-				{
-					StartCoroutine(attacker.AddExp(defender.expYield, healthUI));
-				}
-				attacker.actionsRemaining -= 1;
-				if  (attacker.actionsRemaining <= 0) attacker.hasActed = true;
+				Tween.Delay(0.7f).OnComplete(() => AnimCombat(attacker, defender, ability));
 				return true;
 			}
 			Debug.Log("Attacker is not in attack range.");
@@ -171,6 +164,19 @@ public class GridActionResolver : MonoBehaviour
         Debug.Log("Tile occupied by non-interactable entity.");
         return false;
     }
+
+	private void AnimCombat(Unit attacker, Unit defender, UnitAbility ability)
+	{
+		Combat.Resolve(attacker, defender, ability);
+		if(!defender.IsAlive && defender.Team != attacker.Team)
+		{
+			StartCoroutine(attacker.AddExp(defender.expYield, healthUI));
+			Destroy(defender);
+		}
+				
+		attacker.actionsRemaining -= 1;
+		if  (attacker.actionsRemaining <= 0) attacker.hasActed = true;
+	}
 
 	private bool ValidateStaircase(Staircase staircase, bool inLobby)
 	{
