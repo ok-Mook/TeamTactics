@@ -142,6 +142,12 @@ public class CombatMenu : MonoBehaviour
             icon.AddToClassList("unity-image");
             abilityButton.Insert(0, icon); // Inserts before Text
             
+            var textElement = abilityButton.Q<Label>();
+            if (textElement != null)
+            {
+                textElement.style.paddingLeft = 50;
+            }
+            
             //TODO : Add ability images -- fix formatting. 
             abilityButton.RegisterCallback<PointerEnterEvent>(evt =>
             {
@@ -173,6 +179,8 @@ public class CombatMenu : MonoBehaviour
                 tooltipSchedule?.Pause();
                 HideTooltip();
             });
+            
+            
             abilitiesList.Add(abilityButton);
         }
     }

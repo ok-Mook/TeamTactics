@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6cfd2b24463e45bea3e2503527764ed, type: 3}
   m_Name: Crumble
   m_EditorClassIdentifier: Assembly-CSharp::UnitAbility
-  icon: {fileID: 2800000, guid: ad7bcc722b5ea46ad988e02bf938a9d0, type: 3}
-  statusIcon: {fileID: 0}
+  icon: {fileID: 2800000, guid: 90a19852c69424d4c9dff132ec639c26, type: 3}
+  statusIcon: {fileID: 5923138177525885446, guid: 3727ffedc98e9489aa6561949b130833, type: 3}
   abilityName: Crumble
   description: 'Disgentigrates bone into ash. 2 Bone Dmg & Slows by 1 each turn for
     2 turns [Stackable]'
@@ -25,6 +25,7 @@ MonoBehaviour:
   isMelee: 0
   isHeal: 0
   isBuff: 0
+  isDebuff: 0
   damage: 0
   type: 4
   appliesTimedEffect: 1

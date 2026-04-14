@@ -10,21 +10,23 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a6cfd2b24463e45bea3e2503527764ed, type: 3}
-  m_Name: BasicRangedAttack
+  m_Name: Slash
   m_EditorClassIdentifier: Assembly-CSharp::UnitAbility
-  icon: {fileID: 2800000, guid: ad7bcc722b5ea46ad988e02bf938a9d0, type: 3}
-  abilityName: Pew
-  description: It goes pew! 3 Stab Damage!
-  isRanged: 1
+  icon: {fileID: 2800000, guid: 39d844d3ea67e4867a800f35cb9882e0, type: 3}
+  statusIcon: {fileID: 0}
+  abilityName: Slash
+  description: Basic melee attack that does 3 slash damage.
+  isRanged: 0
   requiresLineOfSight: 1
-  minRange: 2
-  maxRange: 4
+  minRange: 1
+  maxRange: 1
   manaCost: 0
-  isMelee: 0
+  isMelee: 1
   isHeal: 0
   isBuff: 0
+  isDebuff: 0
   damage: 3
-  type: 1
+  type: 0
   appliesTimedEffect: 0
   numberOfTurns: 0
   isStackable: 0

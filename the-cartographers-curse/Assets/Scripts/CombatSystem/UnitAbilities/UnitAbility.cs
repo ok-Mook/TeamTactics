@@ -17,6 +17,7 @@ public class UnitAbility : ScriptableObject
 	public bool isMelee;
 	public bool isHeal;
 	public bool isBuff;
+	public bool isDebuff;
 
 	[Header("Direct Damage")]
 	public int damage;
