@@ -208,10 +208,10 @@ public class PlayerTurnController : MonoBehaviour
 			// Set Combat Menu Mode
 			mode = ActionMode.MainCombatMenu;
 
-			// Display Combat Menu
-			combatMenu.DisplayMenu();
 			// combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
 			StartCoroutine(combatMenu.PositionNearUnit(selectedUnit.transform, 0.0f));
+			// Display Combat Menu
+			combatMenu.DisplayMenu();
 			hasSelection = true;
 			
 		} else if(selectedUnit.Team == Team.Enemy)
