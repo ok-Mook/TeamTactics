@@ -6399,9 +6399,22 @@ MonoBehaviour:
     - Right now, you're still not at your maximum HP. There are multiple ways to
       heal, from healing spells, to bonus heals on level ups, to potions, such as
       the one nearby you. Select wait, and then move to the highlighted tile.
-    - Now, select the "Items" menu from your command list in order to open your unit's
-      inventory.
-    - yippee
+    - "Now, select the \"Items\" menu from your command list in order to heal your
+      unit.\t"
+    - Normally, in the game, selecting items will open an inventory screen, but to
+      keep things simple for the tutorial it has just healed you instead.
+    - Congrats, you've learned all the basic mechanics of The Cartographer's Curse.
+      Whenever you're ready, press L to return to the lobby or press continue for
+      additional tips.
+    - The goal of each level is to have one of your units reach the big door at the
+      end of every level. Once you have done this five times, you win.
+    - 'Units have their own type, shown with the icon by their name, that is strong
+      against, weak to, or immune to different attack types. These effects can be
+      seen by clicking on the player type icon. '
+    - 'Be careful to make sure your units are healed! If a unit dies, they''re gone
+      for the rest of your run, and if you lose all five, then you get a game over. '
+    - 'That''s all for this tutorial. Press L to return to the lobby, and set out
+      on your journey through the catacombs. Good luck! '
 --- !u!1 &1607024219
 GameObject:
   m_ObjectHideFlags: 0
