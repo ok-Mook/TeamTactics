@@ -33,6 +33,8 @@ public class PlayerTurnController : MonoBehaviour
 	private int currentTurn;
 	private bool hasSelection = false;
 
+	private Unit currentUnit;
+
 	private void Awake()
 	{
 		interact = InputSystem.actions.FindAction("Interact");

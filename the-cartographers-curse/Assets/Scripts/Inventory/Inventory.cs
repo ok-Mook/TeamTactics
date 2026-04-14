@@ -85,31 +85,54 @@ public class Inventory : MonoBehaviour
     public void UseItem(int index, Unit user, Unit target)
     {
         if (index < 0 || index >= slots.Length) return;
+        if (user == null)
+        {
+            Debug.LogWarning("UseItem: user is null");
+            return;
+        }
+        if (target == null)
+        {
+            Debug.LogWarning("UseItem: target is null");
+            return;
+        }
 
         InventorySlot slot = slots[index];
-
-        if (slot.IsEmpty) return;
+        if (slot.IsEmpty || slot.item == null) return;
 
         ItemData item = slot.item;
+        if (item.useAbility == null) return;
 
-        if (item.useAbility != null)
+        var ability = item.useAbility;
+
+        Debug.Log("Using item " + item.displayName + " on " + target.name);
+
+        if (ability.isHeal)
         {
-            var ability = item.useAbility;
-
-            if (ability.isHeal)
+            if (target.currentHP >= target.maxHP)
             {
-                target.HealDamage(ability.damage);
+                Debug.Log("Cannot use heal potion: HP is already full.");
+                return;
             }
-            else
-            {
-                // TODO: other item types
-            }
-
-            slot.amount--;
-
-            if (slot.amount <= 0)
-                slot.Clear();
+            bool healed = target.HealDamage(ability.damage);
+            if (!healed) return;
         }
+        else if (ability.isBuff)
+        {
+            Debug.Log("Before buff currentStr = " + target.currentStr);
+            target.ApplyEffect(user, ability);
+            Debug.Log("After buff currentStr = " + target.currentStr);
+        }
+        else
+        {
+            Debug.LogWarning("Unhandled item effect for " + item.displayName);
+            return;
+        }
+
+        slot.amount--;
+
+        if (slot.amount <= 0)
+            slot.Clear();
+
         OnChanged?.Invoke();
     }
 }
