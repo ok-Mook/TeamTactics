@@ -52,6 +52,11 @@ public class PlayerTurnController : MonoBehaviour
 		combatMenu.AbilitySelected += OnAbilitySelected;
 		combatMenu.WaitPressed += OnWaitPressed;
 		//combatMenu.ItemsPressed += OnItemsPressed; TODO
+
+		foreach(Transform t in playerList.transform)
+		{
+			t.GetComponent<Unit>().RefreshTurnResources();
+		}
 	}
 
     [System.Obsolete]

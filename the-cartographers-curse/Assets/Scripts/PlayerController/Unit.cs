@@ -384,6 +384,23 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 		playingAnim = false;
 	}
 
+	public IEnumerator AttackAnim(Vector3Int pos)
+	{
+		Vector3 targetWorld = groundMap.GetCellCenterWorld(pos);
+		Vector2 direction = (Vector2)(targetWorld - transform.position);
+		float angle = (Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg) + 90;
+		Debug.Log("Angle before rounding: " + angle);
+		playingAnim = true;
+
+		yield return Tween.Rotation(transform, new Vector3(0, 0, angle), 0.5f).ToYieldInstruction();
+		yield return new WaitForSeconds(0.1f);
+		Vector3 originalPos = transform.position;
+		Vector3 intermediatePos = Vector3.Lerp(transform.position, targetWorld, 0.1f);
+		yield return Tween.Position(transform, intermediatePos, 0.1f);
+		yield return Tween.Position(transform, originalPos, 0.3f);
+		playingAnim = false;
+	}
+
 	private void ReconcileHP(int oldMaxHP, int oldBaseMaxHP)
 	{
 		int newMaxHP = maxHP;
@@ -478,9 +495,7 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 			col.enabled = false;
 
 		DmgNumber.HideHealthBar();
-		Transform sprite = transform.Find("Sprite Renderer");
-		sprite.Rotate(new Vector3(90, 0, 0));
-		sprite.Translate(new Vector3(0, 0, -0.2f));
+		Tween.Scale(this.transform, 0, 0.8f).OnComplete(() => Destroy(this.GameObject()));
 	}
 
 	public IEnumerator AddExp(int exp, HealthUIController hUI)
@@ -546,10 +561,30 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 
 	public void SetWaited()
 	{
-		spriteRenderer.color = Color.darkGray;
+		// set model to gray
+		Tween.Scale(transform, 2.5f, 0.5f);
 	}
 	public void SetUnwaited()
 	{
-		spriteRenderer.color = Color.white;
+		// unset model to gray
+		Tween.Scale(transform, 4.0f, 0.5f);
+	}
+
+	public void DifficultyStatBonus(int globalLevel)
+	{
+		int ctr = 0;
+		while(ctr < globalLevel - 1)
+		{
+			STR += 1;
+			END += 1;
+			INT += 1;
+			AGI += 1;
+			DEX += 1;
+			currentHP = maxHP;
+			// that's just for aesthetic purposes really
+			level += 1;
+			expYield += 50;
+			ctr++;
+		}
 	}
 }
