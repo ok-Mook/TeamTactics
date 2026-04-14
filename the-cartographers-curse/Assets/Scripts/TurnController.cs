@@ -4,6 +4,9 @@ using System.Collections;
 using Unity.VectorGraphics;
 using UnityEngine.SceneManagement;
 using Unity.VisualScripting;
+using System.Linq;
+using System;
+using System.Collections.Generic;
 
 public enum Turn
 {
@@ -56,14 +59,20 @@ public class TurnController : MonoBehaviour
 				numTotalEnemies = 16;
 			}
 			int eCtr = 0;
+			List<int> exclude = new List<int>();
 			while(eCtr < numTotalEnemies)
 			{
-				int spawnPoint = Random.Range(0, enemySpawnPoints.transform.childCount);
-				int enemyIndex = Random.Range(0, 4);
+				int spawnPoint = UnityEngine.Random.Range(0, enemySpawnPoints.transform.childCount);
+				while(exclude.Contains(spawnPoint))
+				{
+					spawnPoint = UnityEngine.Random.Range(0, enemySpawnPoints.transform.childCount);
+				}
+				if(!exclude.Contains(spawnPoint)) exclude.Add(spawnPoint);
+				
+				int enemyIndex = UnityEngine.Random.Range(0, 4);
 				Debug.Log("Spawned index " + enemyIndex + " at spawn" + (spawnPoint + 1));
 				GameObject newEnemy = enemyList.CreateNewEnemy(enemyIndex, enemyList.transform);
 				newEnemy.transform.position = enemySpawnPoints.transform.GetChild(spawnPoint).position;
-				Destroy(enemySpawnPoints.transform.GetChild(spawnPoint).transform.gameObject);
 				eCtr++;
 			}
 			Destroy(enemySpawnPoints);
