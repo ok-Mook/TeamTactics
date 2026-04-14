@@ -59,7 +59,7 @@ public class LobbyController : MonoBehaviour
                     PlayerList.CreateNewUnit(unit.index);
                 }
                 fade.gameObject.SetActive(true);
-                Tween.Alpha(fade, endValue: 1, 0.5f).OnComplete(() => SceneManager.LoadScene(Random.Range(2,5)));
+                Tween.Alpha(fade, endValue: 1, 0.5f).OnComplete(() => SceneManager.LoadScene(2));
             }
         }
     }
