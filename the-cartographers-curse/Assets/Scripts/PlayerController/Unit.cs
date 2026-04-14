@@ -169,7 +169,8 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 	public Sprite deathSprite;
 
 	// Active Effects
-	private readonly List<ActiveEffect> activeEffects = new();
+	private List<ActiveEffect> activeEffects = new();
+	public IReadOnlyList<ActiveEffect> ActiveEffects => activeEffects;
 	private Collider2D col;
 	private SpriteRenderer spriteRenderer;
 	
@@ -326,7 +327,7 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
         Debug.Log($"{name} of unitType {type} took {damage} of damageType {damageType}. CurrentHP is now {currentHP}/{maxHP}");
         //Debug.Log("Name: {" + name + "} of unitType: {" + type + "} took {" + damage + "} damage of type {" + damageType + "}. CurrentHP now {hp}/{MaxHP}");
 
-        DmgNumber.DisplayDamageNum(transform, damage);
+        DmgNumber.DisplayDamageNum(transform, damage, multiplier, damageType);
 
         if (currentHP == 0) Die();
         return true;

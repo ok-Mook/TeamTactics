@@ -106,7 +106,6 @@ public class CombatMenu : MonoBehaviour
         HideTooltip();
     }
     
-    // TODO : FIX
     public IEnumerator PositionNearUnit(Transform unit, float time)
     {
         yield return new WaitForSeconds(time);

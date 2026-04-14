@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Crumble
   m_EditorClassIdentifier: Assembly-CSharp::UnitAbility
   icon: {fileID: 2800000, guid: ad7bcc722b5ea46ad988e02bf938a9d0, type: 3}
+  statusIcon: {fileID: 0}
   abilityName: Crumble
-  description: 'Disgentigrates bone into ash. 2pts bone dmg for 2 turns [Stackable]'
+  description: 'Disgentigrates bone into ash. 2 Bone Dmg & Slows by 1 each turn for
+    2 turns [Stackable]'
   isRanged: 1
   requiresLineOfSight: 0
   minRange: 0
@@ -34,3 +36,4 @@ MonoBehaviour:
   strModifier: 0
   dexModifier: 0
   endModifier: 0
+  actionModifier: 0

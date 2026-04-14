@@ -6,6 +6,7 @@ public class UnitAbility : ScriptableObject
 {
 	[Header("Ability Descriptors")]
 	public Texture2D icon;
+	public Texture2D statusIcon;
 	public string abilityName;
 	public string description;
 	public bool isRanged;
