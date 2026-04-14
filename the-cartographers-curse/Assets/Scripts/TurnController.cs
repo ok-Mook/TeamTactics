@@ -53,10 +53,10 @@ public class TurnController : MonoBehaviour
 			Destroy(spawnPoints);
 
 			// Initialize enemy spawns as well
-			int numTotalEnemies = 6 + (globalTurnController.GlobalLevel * 2);
-			if (numTotalEnemies > 16)
+			int numTotalEnemies = 3 + (globalTurnController.GlobalLevel * 2);
+			if (numTotalEnemies > 10)
 			{
-				numTotalEnemies = 16;
+				numTotalEnemies = 10;
 			}
 			int eCtr = 0;
 			List<int> exclude = new List<int>();
