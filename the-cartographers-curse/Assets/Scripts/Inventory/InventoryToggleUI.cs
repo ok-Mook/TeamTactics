@@ -20,10 +20,10 @@ public class InventoryToggleUI : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+        /*if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
         {
             ToggleInventory();
-        }
+        }*/
     }
 
     public void ToggleInventory()
@@ -64,8 +64,7 @@ public class InventoryToggleUI : MonoBehaviour
     public void CloseInventory()
     {
         if (inventoryScreen == null) return;
-
-        inventoryScreen.SetActive(false);
         IsInventoryOpen = false;
+        inventoryScreen.SetActive(false);
     }
 }

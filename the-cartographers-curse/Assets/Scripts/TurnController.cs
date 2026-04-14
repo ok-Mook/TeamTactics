@@ -1,6 +1,14 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
+using Unity.VectorGraphics;
+using UnityEngine.SceneManagement;
+using Unity.VisualScripting;
+using System.Linq;
+using System;
+using System.Collections.Generic;
+using Microsoft.Unity.VisualStudio.Editor;
+using PrimeTween;
 
 public enum Turn
 {
@@ -17,16 +25,21 @@ public class TurnController : MonoBehaviour
 	[SerializeField] public GameObject spawnPoints = null;
 	[SerializeField] private GameObject playerList;
 	[SerializeField] private GameObject tutorialList;
-	[SerializeField] private GameObject enemyList;
+	[SerializeField] private EnemyListScript enemyList;
+	[SerializeField] private GameObject enemySpawnPoints;
+	[SerializeField] private GlobalTurnController globalTurnController;
+	[SerializeField] private UnityEngine.UI.Image fade;
 	private int enemyCount = 0;
 	public bool allEnemiesDead = false;
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
 	void Start()
 	{
+		Tween.Alpha(fade, 0, 0.4f).OnComplete(() => fade.gameObject.SetActive(false));
 		closeGame = InputSystem.actions.FindAction("CloseGame");
 		// only case this doesn't happen is if the turn is manually set to a different one. Say, in the lobby
 		if(turn == Turn.Player)
 		{
+			globalTurnController = FindFirstObjectByType<GlobalTurnController>();
 			// TODO: Initialize player spawns and turns
 			playerList = GameObject.Find("PlayerList");
 			int ctr = 0;
@@ -42,6 +55,35 @@ public class TurnController : MonoBehaviour
 				ctr++;
 			}
 			Destroy(spawnPoints);
+
+			// Initialize enemy spawns as well
+			int numTotalEnemies = 3 + (globalTurnController.GlobalLevel * 2);
+			if (numTotalEnemies > 10)
+			{
+				numTotalEnemies = 10;
+			}
+			int eCtr = 0;
+			List<int> exclude = new List<int>();
+			while(eCtr < numTotalEnemies)
+			{
+				int spawnPoint = UnityEngine.Random.Range(0, enemySpawnPoints.transform.childCount);
+				while(exclude.Contains(spawnPoint))
+				{
+					spawnPoint = UnityEngine.Random.Range(0, enemySpawnPoints.transform.childCount);
+				}
+				if(!exclude.Contains(spawnPoint)) exclude.Add(spawnPoint);
+				
+				int enemyIndex = UnityEngine.Random.Range(0, 4);
+				Debug.Log("Spawned index " + enemyIndex + " at spawn" + (spawnPoint + 1));
+				GameObject newEnemy = enemyList.CreateNewEnemy(enemyIndex, enemyList.transform);
+				newEnemy.transform.position = enemySpawnPoints.transform.GetChild(spawnPoint).position;
+				eCtr++;
+			}
+			Destroy(enemySpawnPoints);
+			foreach(Transform enemy in enemyList.transform)
+			{
+				enemy.GetComponent<Unit>().DifficultyStatBonus(globalTurnController.GlobalLevel);
+			}
 		}
 
 		if(turn == Turn.Tutorial)
@@ -60,6 +102,14 @@ public class TurnController : MonoBehaviour
 				ctr++;
 			}
 			Destroy(spawnPoints);
+		}
+
+		if(SceneManager.GetActiveScene().buildIndex == 4)
+		{
+			foreach(Transform player in playerList.transform)
+			{
+				player.Rotate(new Vector3(0, 0, 180));
+			}
 		}
         
 	}

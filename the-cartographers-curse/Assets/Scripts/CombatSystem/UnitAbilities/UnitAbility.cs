@@ -1,6 +1,14 @@
 using Combat;
 using UnityEngine;
 
+public enum AbilityEffectType
+{
+	None,
+	DamageBuff,
+	Heal,
+	RestoreMana
+}
+
 [CreateAssetMenu(fileName = "UnitAbility", menuName = "Scriptable Objects/UnitAbility")]
 public class UnitAbility : ScriptableObject
 {
@@ -21,6 +29,12 @@ public class UnitAbility : ScriptableObject
 
 	[Header("Direct Damage")]
 	public int damage;
+
+	[Header("Primary Effect")]
+	public AbilityEffectType effectType = AbilityEffectType.None;
+	public int effectAmount;
+
+	[Header("Direct Damage")]
 	public DamageType type;
 
 	[Header("Timed Effect")]
