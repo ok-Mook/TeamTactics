@@ -204,7 +204,8 @@ public class EnemyTurnController : MonoBehaviour
                     if (bestMove != enemyPos)
                     {
                         Debug.Log("Enemy moving to attack position: " + bestMove);
-                        enemyUnit.MoveTo(bestMove);
+                        List<Vector3Int> path = moveOverlay.GetPath(enemyPos, bestMove);
+                        yield return StartCoroutine(enemyUnit.MoveAlongPath(path));
                     }
 
                     occupancy.Rebuild();
@@ -214,7 +215,7 @@ public class EnemyTurnController : MonoBehaviour
                     int finalDist = Mathf.Abs(finalPos.x - targetPos.x) + Mathf.Abs(finalPos.y - targetPos.y);
 
                     // Attack if target is within ability range after moving
-                    if (foundInRange || (finalDist >= ability.minRange && finalDist <= ability.maxRange))
+                    if (finalDist >= ability.minRange && finalDist <= ability.maxRange)
                     {
                         Debug.Log("Enemy attacking target at: " + targetPos);
                         actionResolver.TryAttack(enemyUnit, ability, targetPos);
