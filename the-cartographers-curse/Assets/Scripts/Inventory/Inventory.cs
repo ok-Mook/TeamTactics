@@ -108,7 +108,13 @@ public class Inventory : MonoBehaviour
 
         if (ability.isHeal)
         {
-            target.HealDamage(ability.damage);
+            if (target.currentHP >= target.maxHP)
+            {
+                Debug.Log("Cannot use heal potion: HP is already full.");
+                return;
+            }
+            bool healed = target.HealDamage(ability.damage);
+            if (!healed) return;
         }
         else if (ability.isBuff)
         {
