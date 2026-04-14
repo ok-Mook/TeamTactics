@@ -56,7 +56,7 @@ MonoBehaviour:
   INT: 5
   AGI: 3
   DEX: 2
-  unitActions: 1
+  unitActions: 4
   actionsRemaining: 0
   strGrowth: 25
   endGrowth: 40
@@ -70,6 +70,10 @@ MonoBehaviour:
   abilities:
   - {fileID: 11400000, guid: 1b764e1dc43034dfd96cdc97273c8b31, type: 2}
   - {fileID: 11400000, guid: bc87321620dda4fce98771f220cd1038, type: 2}
+  - {fileID: 11400000, guid: 9de2551955db74e6ab53d6f607e5407f, type: 2}
+  - {fileID: 11400000, guid: f1d9ec05d76a546108334bca2b9e23fd, type: 2}
+  - {fileID: 11400000, guid: 7f8b1a71327e64af78d8f2b6c91f869d, type: 2}
+  - {fileID: 11400000, guid: b89b44afc18744a88964e7cd29ba3b49, type: 2}
   groundMap: {fileID: 0}
   DmgNumber: {fileID: 8827072014466727281}
   team: 0
