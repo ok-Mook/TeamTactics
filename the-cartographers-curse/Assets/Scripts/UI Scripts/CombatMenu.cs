@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.Tilemaps;
+using System.Collections;
 
 
 public class CombatMenu : MonoBehaviour
@@ -85,8 +86,10 @@ public class CombatMenu : MonoBehaviour
     }
     
     // TODO : FIX
-    public void PositionNearUnit(Transform unit)
+    public IEnumerator PositionNearUnit(Transform unit, float time)
     {
+        yield return new WaitForSeconds(time);
+        DisplayMenu();
         Camera cam = Camera.main;
         Vector3 viewPos = RuntimePanelUtils.CameraTransformWorldToPanel(root.panel, unit.position, cam);
         menuContainer.style.translate = new Translate(viewPos.x, viewPos.y - 20, 0);

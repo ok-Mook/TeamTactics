@@ -57,6 +57,7 @@ public class PlayerTurnController : MonoBehaviour
     [System.Obsolete]
     private void Update()
 	{  
+
 		// check if a unit has an animation playing
 		foreach(Transform t in playerList.transform)
 		{
@@ -156,9 +157,8 @@ public class PlayerTurnController : MonoBehaviour
 				{
 					moveOverlay.HideTiles();
 					mode = ActionMode.MainCombatMenu;
-					combatMenu.DisplayMenu();
 					//combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
-					combatMenu.PositionNearUnit(selectedUnit.transform);
+					StartCoroutine(combatMenu.PositionNearUnit(selectedUnit.transform, 0.6f));
 				}
 				break;
 			
@@ -169,9 +169,8 @@ public class PlayerTurnController : MonoBehaviour
 					selectedAbility = null;
 					moveOverlay.HideTiles();
 					mode = ActionMode.MainCombatMenu;
-					combatMenu.DisplayMenu();
 					//combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
-					combatMenu.PositionNearUnit(selectedUnit.transform);
+					StartCoroutine(combatMenu.PositionNearUnit(selectedUnit.transform, 0.4f));
 				}
 				break;
 			
@@ -207,7 +206,7 @@ public class PlayerTurnController : MonoBehaviour
 			// Display Combat Menu
 			combatMenu.DisplayMenu();
 			// combatMenu.PositionNearUnit(selectedUnit.transform, Camera.main);
-			combatMenu.PositionNearUnit(selectedUnit.transform);
+			StartCoroutine(combatMenu.PositionNearUnit(selectedUnit.transform, 0.0f));
 			hasSelection = true;
 			
 		} else if(selectedUnit.Team == Team.Enemy)

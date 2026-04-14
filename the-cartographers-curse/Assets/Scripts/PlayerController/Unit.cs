@@ -6,6 +6,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Random = UnityEngine.Random;
+using PrimeTween;
 
 public enum Team
 { Player, Enemy, Neutral }
@@ -356,9 +357,26 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 		}
 
 		var pos = groundMap.GetCellCenterWorld(cell);
-		pos.z = transform.position.z;
-		transform.position = pos;
+		pos.z = transform.position.z + 0.8f;
+		Vector2 direction = new Vector2(pos.x, pos.y) - new Vector2(transform.position.x, transform.position.y);
+		float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+		Debug.Log("Angle before rounding: " + angle);
+		angle = ((float)Mathf.Round(angle / 90.0f) * 90.0f) + 90f;
+		Debug.Log("Angle after rounding: " + angle);
+		StartCoroutine(Move(pos, angle));
 		//Debug.Log($"{name} moved to {pos}");
+	}
+
+	private IEnumerator Move(Vector3 pos, float angle)
+	{
+		playingAnim = true;
+		Tween.Rotation(transform, new Vector3(0, 0, angle), 0.5f);
+		Tween.Position(transform, transform.position + new Vector3(0,0,0.8f), 0.1f);
+		Tween.Position(transform, pos, 0.5f);
+		yield return new WaitForSeconds(0.5f);
+		Tween.Position(transform, transform.position + new Vector3(0,0,-0.8f), 0.1f);
+		yield return new WaitForSeconds(0.15f);
+		playingAnim = false;
 	}
 
 	private void ReconcileHP(int oldMaxHP, int oldBaseMaxHP)

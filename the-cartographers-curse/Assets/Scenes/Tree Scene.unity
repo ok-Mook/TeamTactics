@@ -15,9 +15,9 @@ RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
   m_Fog: 0
-  m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  m_FogColor: {r: 0.049488544, g: 0.04117576, b: 0.04117576, a: 1}
   m_FogMode: 3
-  m_FogDensity: 0.01
+  m_FogDensity: 0.0073
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
   m_AmbientSkyColor: {r: 0.47253734, g: 0.13919906, b: 0.13523075, a: 1}
@@ -93,7 +93,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 112000000, guid: a0796c2102c49a11caea59a8a98af926, type: 2}
+  m_LightingDataAsset: {fileID: 112000000, guid: 9056ec0ef7a98d6edb25d6e5c0a2e319, type: 2}
   m_LightingSettings: {fileID: 4890085278179872738, guid: bee48267ed80f0aa2956afae8d058664, type: 2}
 --- !u!196 &4
 NavMeshSettings:
@@ -472,6 +472,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: EnemySkeleBoi
       objectReference: {fileID: 0}
+    - target: {fileID: 1803223270118591546, guid: 4bae806b38a127c399cbbcc0a5920d4b, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8593744210519309912, guid: 4bae806b38a127c399cbbcc0a5920d4b, type: 3}
       propertyPath: END
       value: 1
@@ -549,7 +553,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &35361581
 Transform:
   m_ObjectHideFlags: 0
@@ -795,6 +799,7 @@ MonoBehaviour:
     m_Bits: 4294967295
   Combat: {fileID: 178169225}
   healthUI: {fileID: 1625511389}
+  turnController: {fileID: 1734953418}
   lobbyStaircase: 0
 --- !u!1 &57214891
 GameObject:
@@ -1360,7 +1365,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1803223270118591546, guid: 4bae806b38a127c399cbbcc0a5920d4b, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8600148889123212311, guid: 4bae806b38a127c399cbbcc0a5920d4b, type: 3}
       propertyPath: m_LocalScale.x
@@ -2459,7 +2464,7 @@ MonoBehaviour:
   m_RequiresOpaqueTextureOption: 2
   m_CameraType: 0
   m_Cameras: []
-  m_RendererIndex: -1
+  m_RendererIndex: 0
   m_VolumeLayerMask:
     serializedVersion: 2
     m_Bits: 1
@@ -2504,7 +2509,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.09896392, g: 0, b: 0.0018615854, a: 0}
+  m_BackGroundColor: {r: 0, g: 0.077391446, b: 0.055100765, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -2935,7 +2940,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1902067337322191979, guid: 01c4188757f7ff80283b3e8e4584b30f, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6593440522845538383, guid: 01c4188757f7ff80283b3e8e4584b30f, type: 3}
       propertyPath: m_LocalScale.x
@@ -3116,7 +3121,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1038851971318482636, guid: 2321814397a7765a9a5fa26e34975a92, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3460013947851208828, guid: 2321814397a7765a9a5fa26e34975a92, type: 3}
       propertyPath: m_LocalScale.x
@@ -3803,7 +3808,7 @@ Light:
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
-    m_Bias: 0.05
+    m_Bias: 0
     m_NormalBias: 0.4
     m_NearPlane: 0.1
     m_CullingMatrixOverride:
@@ -3836,8 +3841,8 @@ Light:
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
-  m_ColorTemperature: 6570
-  m_UseColorTemperature: 0
+  m_ColorTemperature: 6333
+  m_UseColorTemperature: 1
   m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
@@ -7607,7 +7612,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.08443689, y: 0.5665294}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -7617,7 +7622,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 6.696306, y: 2.1330588}
   m_EdgeRadius: 0
 --- !u!4 &1543774400
 Transform:
@@ -7628,7 +7633,7 @@ Transform:
   m_GameObject: {fileID: 1543774397}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 50.8, y: -40.1, z: 0.5}
+  m_LocalPosition: {x: 37.6, y: -40.1, z: 0.5}
   m_LocalScale: {x: 3.5, y: 3.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -7648,6 +7653,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Staircase
   needsKey: 0
+  needsAllEnemiesDead: 0
 --- !u!1001 &1560857298
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7662,7 +7668,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2534101558731193670, guid: 5e2a02fc68a2522ac9ca8caec269af8c, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4964381174087336669, guid: 5e2a02fc68a2522ac9ca8caec269af8c, type: 3}
       propertyPath: m_LocalScale.x
@@ -8716,7 +8722,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1038851971318482636, guid: 2321814397a7765a9a5fa26e34975a92, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3460013947851208828, guid: 2321814397a7765a9a5fa26e34975a92, type: 3}
       propertyPath: m_LocalScale.x
@@ -9339,7 +9345,6 @@ SceneRoots:
   - {fileID: 1108748514}
   - {fileID: 969995423}
   - {fileID: 162022833}
-  - {fileID: 1759210826}
   - {fileID: 177031987}
   - {fileID: 1652370492}
   - {fileID: 1512612449}
