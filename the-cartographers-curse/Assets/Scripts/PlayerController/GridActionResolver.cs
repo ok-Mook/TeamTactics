@@ -24,6 +24,7 @@ public class GridActionResolver : MonoBehaviour
 	[SerializeField] private HealthUIController healthUI;
 	[SerializeField] private TurnController turnController;
 	[SerializeField] private GlobalTurnController globalController;
+	[SerializeField] private UnityEngine.UI.Image fade;
 
     // implement this a bit more professionally later
     private bool keyCollected = false;
@@ -175,7 +176,8 @@ public class GridActionResolver : MonoBehaviour
 	{
 		if(globalController.GlobalLevel == 5)
 		{
-			SceneManager.LoadScene(5);
+			fade.gameObject.SetActive(true);
+			Tween.Alpha(fade, endValue: 1, 0.5f).OnComplete(() => SceneManager.LoadScene(5));
 		}
 		// check if it has conditions in the first place
 		if(staircase.needsKey)
@@ -210,7 +212,8 @@ public class GridActionResolver : MonoBehaviour
 			}
 		}
 		globalController.GlobalLevel++;
-		SceneManager.LoadScene(2);
+		fade.gameObject.SetActive(true);
+		Tween.Alpha(fade, endValue: 1, 0.5f).OnComplete(() => SceneManager.LoadScene(Random.Range(2,5)));
 		return false;
 	}
 }
