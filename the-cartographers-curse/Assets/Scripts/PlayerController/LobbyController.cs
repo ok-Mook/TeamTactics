@@ -50,6 +50,12 @@ public class LobbyController : MonoBehaviour
         if(ground.HasTile(targetCell))
         {
             resolver.TryMove(player.GetComponent<Unit>(), targetCell, overlay, true);
+            if(resolver.unitMenu)
+            {
+                SelectorUI.ShowUI();
+                resolver.unitMenu = false;
+            }
+
             if(resolver.lobbyStaircase)
             {
                 // Main Unit
@@ -59,7 +65,7 @@ public class LobbyController : MonoBehaviour
                     PlayerList.CreateNewUnit(unit.index);
                 }
                 fade.gameObject.SetActive(true);
-                Tween.Alpha(fade, endValue: 1, 0.5f).OnComplete(() => SceneManager.LoadScene(2));
+                Tween.Alpha(fade, endValue: 1, 0.5f).OnComplete(() => SceneManager.LoadScene(Random.Range(2, 5)));
             }
         }
     }

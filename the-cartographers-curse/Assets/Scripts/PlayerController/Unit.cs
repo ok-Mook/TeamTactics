@@ -509,9 +509,9 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 
 		if (col != null)
 			col.enabled = false;
-
+	
 		DmgNumber.HideHealthBar();
-		Tween.Scale(this.transform, 0, 0.8f).OnComplete(() => Destroy(this.GameObject()));
+		Tween.Scale(this.transform, 0, 0.8f);
 	}
 
 	public IEnumerator AddExp(int exp, HealthUIController hUI)
@@ -556,7 +556,7 @@ public class Unit : MonoBehaviour, IMovable, IDamageable
 		hUI.SetPlayerHP(this);
 		yield return new WaitForSeconds(0.6f); }
 		if (Random.Range(0, 100) < endGrowth) { END++; hUI.ShowPlus("END"); // end
-		currentHP = maxHP; // Heal on lvl up
+		currentHP += 3; // Heal on lvl up
 		hUI.SetPlayerHP(this);
 		yield return new WaitForSeconds(0.6f); }
 		if (Random.Range(0, 100) < intGrowth) { INT++; hUI.ShowPlus("INT"); // int

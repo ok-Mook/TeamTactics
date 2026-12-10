@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: HealPotionAbility
   m_EditorClassIdentifier: Assembly-CSharp::UnitAbility
   icon: {fileID: 0}
+  statusIcon: {fileID: 0}
   abilityName: Heal Potion
   description: A basic healing potion that heals 5 HP.
   isRanged: 0
@@ -21,9 +22,10 @@ MonoBehaviour:
   maxRange: 0
   manaCost: 0
   isMelee: 0
-  isBuff: 0
   isHeal: 1
-  damage: 5
+  isBuff: 0
+  isDebuff: 0
+  damage: 4
   effectType: 0
   effectAmount: 0
   type: 0

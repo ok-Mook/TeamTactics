@@ -55,6 +55,8 @@ public class InventoryUI : MonoBehaviour
     {
         if (currentInventory == null || gridParent == null || slotPrefab == null) return;
 
+        Debug.Log("Right before clear existing children");
+
         // clear existing children
         for (int i = gridParent.childCount - 1; i >= 0; i--)
             Destroy(gridParent.GetChild(i).gameObject);
@@ -62,6 +64,7 @@ public class InventoryUI : MonoBehaviour
         int total = currentInventory.columns * currentInventory.rows;
         slotUIs = new InventorySlotUI[total];
 
+        Debug.Log("Right before clear existing children");
         for (int i = 0; i < total; i++)
         {
             var ui = Instantiate(slotPrefab, gridParent);
@@ -78,6 +81,7 @@ public class InventoryUI : MonoBehaviour
 
         if (currentInventory == null || slotUIs == null) return;
 
+        Debug.Log("Before slot UI rendering");
         for (int i = 0; i < slotUIs.Length; i++)
         {
             slotUIs[i].Render(currentInventory.GetSlot(i));
@@ -124,6 +128,7 @@ public class InventoryUI : MonoBehaviour
                 System.Text.StringBuilder sb = new System.Text.StringBuilder();
                 sb.AppendLine("Equipped Spells:");
 
+                Debug.Log("Before abilities");
                 foreach (var ability in currentUnit.Abilities)
                 {
                     if (ability == null) continue;

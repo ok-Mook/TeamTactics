@@ -30,6 +30,8 @@ public class GridActionResolver : MonoBehaviour
     private bool keyCollected = false;
 	public bool lobbyStaircase = false;
 
+	public bool unitMenu = false;
+
 
     // TODO : Should be able to Move AND Attack
 
@@ -60,6 +62,7 @@ public class GridActionResolver : MonoBehaviour
 		Staircase staircaseOnTile = null;
 		WorldItem worldItemOnTile = null;
 		TutorialPath tutorialPathOnTile = null;
+		UnitMenu unitMenuOnTile = null;
 
 		foreach (Collider2D hit in hits)
 		{
@@ -79,6 +82,9 @@ public class GridActionResolver : MonoBehaviour
 
 			if (tutorialPathOnTile == null)
 				tutorialPathOnTile = hit.GetComponent<TutorialPath>();
+
+			if (unitMenuOnTile == null)
+				unitMenuOnTile = hit.GetComponent<UnitMenu>();
 		}
 
 		// Block movement if another unit is there
@@ -97,6 +103,12 @@ public class GridActionResolver : MonoBehaviour
 		if (tutorialPathOnTile != null)
 		{
 			SceneManager.LoadScene("Tutorial Scene");
+		}
+
+		if (unitMenuOnTile != null)
+		{
+			unitMenu = true;
+			return false;
 		}
 		// Move first
 		unit.MoveTo(targetCell);
@@ -154,14 +166,7 @@ public class GridActionResolver : MonoBehaviour
 			if (ability.InRange(attackerCell, defenderCell, ability.maxRange))
 			{
 				StartCoroutine(attacker.AttackAnim(defenderCell));
-				Tween.Delay(0.7f).OnComplete(() => Combat.Resolve(attacker, defender, ability));
-				// add exp if killed
-				if(!defender.IsAlive && defender.Team != attacker.Team)
-				{
-					StartCoroutine(attacker.AddExp(defender.expYield, healthUI));
-				}
-				attacker.actionsRemaining -= 1;
-				if  (attacker.actionsRemaining <= 0) attacker.hasActed = true;
+				Tween.Delay(0.7f).OnComplete(() => AnimCombat(attacker, defender, ability));
 				return true;
 			}
 			Debug.Log("Attacker is not in attack range.");
@@ -171,6 +176,18 @@ public class GridActionResolver : MonoBehaviour
         Debug.Log("Tile occupied by non-interactable entity.");
         return false;
     }
+
+	private void AnimCombat(Unit attacker, Unit defender, UnitAbility ability)
+	{
+		Combat.Resolve(attacker, defender, ability);
+		if(!defender.IsAlive && defender.Team != attacker.Team)
+		{
+			StartCoroutine(attacker.AddExp(defender.expYield, healthUI));
+		}
+				
+		attacker.actionsRemaining -= 1;
+		if  (attacker.actionsRemaining <= 0) attacker.hasActed = true;
+	}
 
 	private bool ValidateStaircase(Staircase staircase, bool inLobby)
 	{

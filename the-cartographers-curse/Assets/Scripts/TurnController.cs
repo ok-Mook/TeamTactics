@@ -7,7 +7,6 @@ using Unity.VisualScripting;
 using System.Linq;
 using System;
 using System.Collections.Generic;
-using Microsoft.Unity.VisualStudio.Editor;
 using PrimeTween;
 
 public enum Turn
@@ -21,6 +20,7 @@ public enum Turn
 public class TurnController : MonoBehaviour
 {
 	private InputAction closeGame;
+	private InputAction lobby;
 	[SerializeField] public Turn turn = Turn.Player;
 	[SerializeField] public GameObject spawnPoints = null;
 	[SerializeField] private GameObject playerList;
@@ -34,12 +34,24 @@ public class TurnController : MonoBehaviour
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
 	void Start()
 	{
+
+		globalTurnController = FindFirstObjectByType<GlobalTurnController>();
+
+		if(turn == Turn.Lobby)
+		{
+			playerList = GameObject.Find("PlayerList");
+			globalTurnController.GlobalLevel = 1;
+			foreach(Transform unit in playerList.transform)
+			{
+                Destroy(unit.gameObject);
+			}
+		}
 		Tween.Alpha(fade, 0, 0.4f).OnComplete(() => fade.gameObject.SetActive(false));
 		closeGame = InputSystem.actions.FindAction("CloseGame");
+		lobby = InputSystem.actions.FindAction("SwitchToLobby");
 		// only case this doesn't happen is if the turn is manually set to a different one. Say, in the lobby
 		if(turn == Turn.Player)
 		{
-			globalTurnController = FindFirstObjectByType<GlobalTurnController>();
 			// TODO: Initialize player spawns and turns
 			playerList = GameObject.Find("PlayerList");
 			int ctr = 0;
@@ -57,10 +69,10 @@ public class TurnController : MonoBehaviour
 			Destroy(spawnPoints);
 
 			// Initialize enemy spawns as well
-			int numTotalEnemies = 3 + (globalTurnController.GlobalLevel * 2);
-			if (numTotalEnemies > 10)
+			int numTotalEnemies = 6 + (globalTurnController.GlobalLevel * 2);
+			if (numTotalEnemies > 16)
 			{
-				numTotalEnemies = 10;
+				numTotalEnemies = 16;
 			}
 			int eCtr = 0;
 			List<int> exclude = new List<int>();
@@ -121,6 +133,11 @@ public class TurnController : MonoBehaviour
         if(closeGame.WasPressedThisFrame())
 		{
 			Application.Quit();
+		}
+
+		if(lobby.WasPressedThisFrame() && turn != Turn.Lobby)
+		{
+			SceneManager.LoadScene("Lobby Scene");
 		}
 
 		if(turn == Turn.Enemy)

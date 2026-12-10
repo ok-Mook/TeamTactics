@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,6 +9,8 @@ public class InventoryToggleUI : MonoBehaviour
 
     [SerializeField] private InventoryUI inventoryUI;
     [SerializeField] private PlayerTurnController playerController;
+    [SerializeField] private TurnController turnController;
+    [SerializeField] private TutorialController tutorialController;
 
     private void Start()
     {
@@ -36,7 +39,14 @@ public class InventoryToggleUI : MonoBehaviour
             return;
         }
 
-        Unit selectedUnit = playerController.GetSelectedUnit();
+        Unit selectedUnit;
+        if(turnController.turn == Turn.Tutorial)
+        {
+            selectedUnit = tutorialController.GetSelectedUnit();
+        } else
+        {
+            selectedUnit = playerController.GetSelectedUnit();
+        }
 
         if (selectedUnit == null)
         {

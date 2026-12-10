@@ -1,0 +1,28 @@
+:root {
+}
+
+.unity-progress-bar__container {
+    position: absolute;
+    height: 10px;
+    min-height: 0;
+    width: 40px;
+}
+
+.unity-progress-bar__background {
+    background-color: rgb(0, 0, 0);
+    height: 10px;
+    min-height: 0;
+    width: 40px;
+}
+
+.unity-progress-bar__progress {
+    color: rgb(255, 0, 0);
+    background-color: rgb(255, 0, 0);
+    height: 4px;
+    width: 40px;
+}
+
+.unity-progress-bar__title {
+    display: flex;
+    color: rgba(27, 27, 27, 0);
+}
