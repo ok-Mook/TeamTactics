@@ -1,53 +1,37 @@
-_TeamTactics_
+# The Cartographer's Curse (TeamTactics)
 
-## Setup
-### 1.) Install Prerequisites
-Git
-- Mac OS: Can be installed in the terminal via <mark>brew install git</mark>
-- Windows: Install from [git-scm](https://git-scm.com/install/windows)
+A collaborative, grid-based, turn-based tactical RPG developed in Unity and C#. The project explores tactical combat, character control, exploration and game systems through iterative team development.
 
-Git LFS (Large File Storage)
-- Used for binary assets (audio, source art files, etc.) to keep repo manageable. 
-	- Mac: Can be installed in the terminal via <mark>brew install git-lfs</mark>
-	- Windows: Install from [git-lfs](https://github.com/git-lfs/git-lfs?tab=readme-ov-file#installing)
+## Project overview
 
-### 2.) Clone Repository
-Recommended: GitHub Desktop -> [download](https://desktop.github.com/download/)
-- Clone repository TeamTactics
+The Unity project contains gameplay scripts for combat, turn management, player and enemy controllers, grid snapping, inventory, interactable objects, tutorials and UI. The repository also contains scenes, models and supporting assets.
 
-### 3.) Initialize Git LFS (one-time per)
-From the repo root:
-- <mark>git lfs install</mark>
+This is a team project; individual contributions should be attributed through the commit history and pull requests. This README does not claim that any one contributor implemented every system.
 
-If assets don't appear correctly after cloning:
-- <mark> git lfs pull</mark>
+## Getting started
 
-Note: If you add new binary file types (images/music), update <mark>.gitattributes</mark>.
-Currently supported: Audio (<mark>.wav .mp3 .ogg</mark>), Image source files (<mark>.psd .aseprite</mark>)
+1. Install Git, Git LFS and Unity Hub.
+2. Clone the repository, using GitHub Desktop or the command line:
+   ```sh
+   git clone https://github.com/ok-Mook/TeamTactics.git
+   cd TeamTactics
+   git lfs install
+   git lfs pull
+   ```
+3. Open `the-cartographers-curse/` in Unity Hub using Unity **6000.3.8f1**, as specified in `ProjectSettings/ProjectVersion.txt`.
+4. In Unity's Project Settings, use Force Text asset serialization, visible meta files and disable Unity Version Control for the Git workflow. Exact setting locations may differ by editor version.
 
-### 4.) Open the Unity Project
-In Unity Hub, open the project folder:
-- the-cartographers-curse/ (the folder that contains Assets/, Packages/, ProjectSettings/)
-- Library/, Temp/, and Logs/ will be generated locally and should **never** be committed.
- 
-### 5.) Unity settings (required)
-Within Unity:
-- Edit -> Project Settings -> Editor
-	- Asset Serialization: Force Text
-- Edit -> Project Settings -> Version Control
-	- Version Control: Visible Meta Files (required for Git)
-	- Unity Version Control: Disabled
+If binary assets are missing, run `git lfs pull` again. Git LFS currently tracks audio (`.wav`, `.mp3`, `.ogg`) and source art (`.psd`, `.aseprite`); update `.gitattributes` when introducing new large asset types. Do not commit generated `Library/`, `Temp/` or `Logs/` directories.
 
- 
-## Workflow Rules:
-### Branching
-- <mark>main</mark> should always stay in a working/playable state.
-- Create branches per task:
-  - feature/menu
-  - feature/player-controller
-  - bugfix/player-movement
-### Merging
-- Open a PR into <mark>main</mark> when your change runs and the project opens cleanly.
-- Pull latest <mark>main</mark> before you start work and before opening a PR.
-### Features
-- Any worked on or planned feature(s) should be either modified|added in _Issues_ or _Projects_
+## Repository structure
+
+- `the-cartographers-curse/Assets/Scripts/` — gameplay and UI logic.
+- `the-cartographers-curse/Assets/Scenes/` — Unity scenes.
+- `the-cartographers-curse/Packages/` — package configuration.
+- `the-cartographers-curse/ProjectSettings/` — editor and project configuration.
+
+## Team workflow
+
+Keep `main` in a working state. Create feature or bug-fix branches, pull the latest `main` before work and before opening a PR, and open a PR when the project opens cleanly and the change runs. Track planned and active features in Issues or Projects.
+
+This README describes the repository as inspected; a fresh editor import, playable build and asset-license audit have not been performed for this documentation update.
